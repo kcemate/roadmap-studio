@@ -24,6 +24,7 @@ STEPS = [
     ('Audit fixes Firefox', ['tasks/audit_fixes_tests.py'], {'ROADMAP_BROWSER': 'firefox'}),
     ('Consistency and features', ['tasks/audit_consistency_tests.py'], {}),
     ('Workspace', ['tasks/audit_workspace_tests.py'], {}),
+    ('Executive upgrade', ['tasks/audit_upgrade_tests.py'], {}),
     ('Selection WebKit', ['tasks/audit_workspace_tests.py', 'WorkspaceAuditTests.test_selection_column_tracks_row_center_and_height', 'WorkspaceAuditTests.test_selection_checkbox_keyboard_and_header_state'], {'ROADMAP_BROWSER': 'webkit'}),
     ('Selection Firefox', ['tasks/audit_workspace_tests.py', 'WorkspaceAuditTests.test_selection_column_tracks_row_center_and_height', 'WorkspaceAuditTests.test_selection_checkbox_keyboard_and_header_state'], {'ROADMAP_BROWSER': 'firefox'}),
     ('Accessibility', ['tasks/audit_accessibility_tests.py'], {}),

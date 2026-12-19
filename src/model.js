@@ -22,7 +22,7 @@ function checkedPercent(value,label,fraction=false){
 /* Typed percentages: validated like stored points, then read with the documented shorthand (0.5 = 50%). */
 function checkedTypedPercent(raw,label){
   const s=String(raw??'').trim();if(!s)return'';
-  checkedPercent(s.replace(/%$/,'').startsWith('.')?parsePercent(s):s,label);
+  checkedPercent(s,label);
   return parsePercent(s);
 }
 /* One date rule for input and loading: a valid calendar date between 1900 and 2200. Quarter labels resolve to the
@@ -73,7 +73,19 @@ function sanitizeBrand(raw){
 }
 function sanitizeExportPrefs(raw){
   const p=projectObject(raw)?raw:{};
-  return{scope:p.scope==='current'?'current':'full',includeRegister:p.includeRegister===true,applyFilters:p.applyFilters===true,sinceReview:p.sinceReview!==false};
+  return{
+    scope:p.scope==='current'?'current':'full',
+    includeRegister:p.includeRegister===true,
+    applyFilters:p.applyFilters===true,
+    sinceReview:p.sinceReview!==false,
+    preset:['board','steerco','full'].includes(p.preset)?p.preset:'full',
+    deckSubtitle:projectText(p.deckSubtitle,140),
+    deckAuthor:projectText(p.deckAuthor,100),
+    deckOrg:projectText(p.deckOrg,100),
+    deckConfidential:projectText(p.deckConfidential,100),
+    hideToolFooter:p.hideToolFooter===true,
+    sortContribution:p.sortContribution==='value'?'value':'structure'
+  };
 }
 function sanitizeProject(raw,opts={}){
   if(!projectObject(raw))throw new Error('Choose a Roadmap Studio project file.');
@@ -195,9 +207,18 @@ function invalidField(input,message){
 function clearInvalid(input){ input.removeAttribute('aria-invalid');input.setCustomValidity?.('');input.removeAttribute('title'); }
 function validateNumericInput(input,percent=false){
   const raw=input.value.trim();if(!raw){clearInvalid(input);return true;}
-  try{percent?checkedPercent(raw.replace(/%$/,'').startsWith('.')?parsePercent(raw):raw,'Percentage'):checkedMoney(raw,'Value');}
+  try{percent?checkedTypedPercent(raw,'Percentage'):checkedMoney(raw,'Value');}
   catch(error){return invalidField(input,error.message);}
   clearInvalid(input);return true;
+}
+function draftProblem(field,value,it){
+  if(value==='')return'';
+  try{
+    if(field==='value')checkedMoney(value,'Value');
+    else if(field==='realizedPct')checkedTypedPercent(value,'Percentage');
+    else if(field==='start'||field==='end')checkedDate(value,field==='start'?'Start':'End',S.fyStart,field);
+  }catch(error){return error.message;}
+  return'';
 }
 /* Deletion markers stop a stored scenario or the working plan from bringing deleted work back. Markers are only
    needed while some stored plan still contains the identifier, so they are pruned to that set. */

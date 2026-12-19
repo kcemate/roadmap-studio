@@ -26,7 +26,7 @@ function registerCells(it){
     `${it.name||'Untitled initiative'}${excluded?`\n${excluded}`:''}`,
     `${approvalLabel(approvalStatus(it))}\n${status}`,
     `${normValueType(it.valueType)}\n${registerValueText(it)}`,
-    fmtMoneyExact(Math.max(0,realizedItemValue(it,reportingDate())))||'$0',
+    fmtMoneyExact(Math.max(0,totalRealizedItemValue(it,reportingDate())))||'$0',
     registerTiming(it),
     `${it.owner||'Unassigned'}${it.nextStep?`\nNext: ${it.nextStep}`:''}`
   ];
@@ -97,27 +97,39 @@ function addPptInitiativeRegister(pptx){
   if(!pages.length)pages.push({group:{name:'All pillars',totals:data.totals},rows:[]});
   pages.forEach((page,index)=>{
     const slide=pptSlide(pptx);
+    if(typeof pptKicker==='function')pptKicker(slide,'APPENDIX · INITIATIVE REGISTER');
     addPptContext(slide,'Initiative Register',`Register ${index+1}/${pages.length}`);
     pptTitle(slide,`Initiative Register: ${page.group.name}`);
     const t=page.group.totals;
     pptText(slide,pptBoundText(registerTotalsText(t),12.3,PPT_TYPE.body),.5,1.35,12.33,.3,PPT_TYPE.body,{color:PPT_COLOR.muted});
+    if(typeof pptTalkingPoints==='function')pptTalkingPoints(slide,[
+      `${page.group.name}: ${fmtMoneyShort(t.Total)} identified (${fmtMoneyShort(t.Realized)} realized) across ${countLabel(page.group.items?.length||page.rows.length,'initiative')}.`,
+      'Exact-dollar reference schedule for audit and finance sign-off; excluded rows are flagged and omitted from portfolio totals.'
+    ]);
     if(page.detail){
       const it=page.detail,cells=registerCells(it),nameLines=registerPptLines(cells[0],12.2,font,true);
-      pptText(slide,nameLines.join('\n'),.56,1.85,12.2,nameLines.length*lineH+.12,font,{bold:true,wrap:true,valign:'top',objectName:`register-row:${it.id}:0`});
+      const nameH=Math.min(2.15,nameLines.length*lineH+.12);
+      pptText(slide,nameLines.join('\n'),.56,1.8,12.2,nameH,font,{bold:true,wrap:true,valign:'top',objectName:`register-row:${it.id}:0`});
+      const midY=Math.max(3.25,1.8+nameH+.22);
       const detailWidths=[2.1,3,3,4.2];let dx=.5;
       cells.slice(1,5).forEach((value,i)=>{
-        pptText(slide,REGISTER_HEADINGS[i+1],dx+.06,4.3,detailWidths[i]-.2,.3,PPT_TYPE.caption,{bold:true,color:PPT_COLOR.muted});
-        pptText(slide,registerPptLines(value,detailWidths[i]-.2,font).join('\n'),dx+.06,4.65,detailWidths[i]-.2,.8,font,{wrap:true,valign:'top',objectName:`register-row:${it.id}:${i+1}`});dx+=detailWidths[i];
+        pptText(slide,REGISTER_HEADINGS[i+1],dx+.06,midY,detailWidths[i]-.2,.28,PPT_TYPE.caption,{bold:true,color:PPT_COLOR.muted});
+        pptText(slide,registerPptLines(value,detailWidths[i]-.2,font).join('\n'),dx+.06,midY+.32,detailWidths[i]-.2,.9,font,{wrap:true,valign:'top',objectName:`register-row:${it.id}:${i+1}`});dx+=detailWidths[i];
       });
-      pptText(slide,REGISTER_HEADINGS[5],.56,5.6,2,.26,PPT_TYPE.caption,{bold:true,color:PPT_COLOR.muted});
-      pptText(slide,registerPptLines(cells[5],12.2,font).join('\n'),.56,5.9,12.2,.7,font,{wrap:true,valign:'top',objectName:`register-row:${it.id}:5`});
+      const ownerY=Math.min(5.32,midY+1.36),ownerBodyY=ownerY+.28,availH=Math.max(.34,6.6-ownerBodyY);
+      const maxOwnerLines=Math.max(1,Math.floor(availH/lineH));
+      const rawOwnerLines=registerPptLines(cells[5],12.2,font);
+      const ownerShown=rawOwnerLines.length>maxOwnerLines?[...rawOwnerLines.slice(0,maxOwnerLines-1),pptBoundText(rawOwnerLines.slice(maxOwnerLines-1).join(' '),12.0,font)]:rawOwnerLines;
+      pptText(slide,REGISTER_HEADINGS[5],.56,ownerY,2.5,.24,PPT_TYPE.caption,{bold:true,color:PPT_COLOR.muted});
+      pptText(slide,ownerShown.join('\n'),.56,ownerBodyY,12.2,Math.min(availH,ownerShown.length*lineH+.08),font,{wrap:true,valign:'top',objectName:`register-row:${it.id}:5`});
       pptText(slide,'Excluded initiatives do not count. Cancelled initiatives count only recorded actuals.',.5,6.68,8.5,.24,PPT_TYPE.caption,{color:PPT_COLOR.muted});
       pptItemNotes(slide,[it]);return;
     }
     let x=.5;
     REGISTER_HEADINGS.forEach((label,i)=>{pptText(slide,registerPptLines(label,widths[i]-.18,PPT_TYPE.caption,true).join('\n'),x+.06,1.78,widths[i]-.18,.36,PPT_TYPE.caption,{bold:true,wrap:true,color:PPT_COLOR.muted,valign:'bottom'});x+=widths[i];});
     let y=bodyTop;addPptSafeLine(slide,.5,y,12.83,y,PPT_COLOR.hair);
-    page.rows.forEach(row=>{
+    page.rows.forEach((row,rowIndex)=>{
+      if(rowIndex%2)slide.addShape('rect',{x:.5,y,w:12.33,h:row.h,fill:{color:'F7F8FA'},line:{transparency:100}});
       x=.5;
       row.cells.forEach((lines,i)=>{pptText(slide,lines.join('\n'),x+.06,y+.08,widths[i]-.18,row.h-.12,font,{bold:i===0,wrap:true,valign:'top',breakLine:false,objectName:`register-row:${row.it.id}:${i}`,paraSpaceAfterPt:0,lineSpacingMultiple:1});x+=widths[i];});
       y+=row.h;addPptSafeLine(slide,.5,y,12.83,y,PPT_COLOR.hair,.5);

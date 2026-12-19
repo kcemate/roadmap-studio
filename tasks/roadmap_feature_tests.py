@@ -1290,8 +1290,9 @@ def run_tests():
             # Owner-approved in 1.7.0: marks use the value-type colour everywhere; status is a labelled pill (was black Not Started bars).
             not_started_fill == "#188038"
             and page.locator("#tlSvg .tl-item[data-item='i3'] .status-pill[data-status='Not Started'] text").text_content() == "Not Started"
-            and "Pill = status" in text(page, ".legend")
-            and "Savings realized" in text(page, ".legend"),
+            and "Status pill" in text(page, ".legend")
+            and "Realized" in text(page, ".legend")
+            and "At risk / Blocked" in text(page, ".legend"),
             "Not Started items keep their Savings/Avoidance colour, carry a 'Not Started' pill, and the legend explains both.",
             f"Not Started roadmap styling was wrong; observed fill {not_started_fill}.",
         )
@@ -2424,7 +2425,7 @@ def run_tests():
         page.wait_for_timeout(550)
         persistence_state = {
             "warning": page.locator("#saveWarning").is_visible() if page.locator("#saveWarning").count() else False,
-            "download": page.locator("#saveWarning button").count() == 1,
+            "download": page.locator("#saveWarning #recoveryDownload").count() == 1,
             "status": text(page, "#saveStatus") if page.locator("#saveStatus").count() else "",
         }
         runner.check(

@@ -134,7 +134,9 @@ class RegisterTests(unittest.TestCase):
         self.assertFalse(any('register-row:' in s['object_name'] for slide in base['slides'] for s in slide['shapes']))
         self.page.check('#registerAppendix')
         extended=self.export('full-appendix.pptx')
-        self.assertEqual(len(extended['slides']),len(base['slides'])+len(deck['slides']))
-        for slide in extended['slides'][len(base['slides']):]:self.assertIn('Initiative Register',slide['text'])
+        # 1.8.0: a branded Appendix divider precedes the register pages.
+        self.assertEqual(len(extended['slides']),len(base['slides'])+1+len(deck['slides']))
+        self.assertIn('APPENDIX',extended['slides'][len(base['slides'])]['text'])
+        for slide in extended['slides'][len(base['slides'])+1:]:self.assertIn('Initiative Register',slide['text'])
 
 if __name__=='__main__':unittest.main(verbosity=2)

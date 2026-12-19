@@ -114,18 +114,37 @@ table.grid td.rownum input,#wsSelectAll{width:16px;height:16px;accent-color:var(
 .ws-drill-group th,.ws-drill-group td{padding:9px 8px;border-top:1px solid var(--hairline);text-align:left;vertical-align:top}
 .ws-drill-group thead th{color:var(--ink2);font-size:10px;text-transform:uppercase;letter-spacing:0}
 .ws-drill-group tbody th{width:34%;font-weight:600}.ws-drill-group tbody th button{color:var(--accent);font-weight:600;text-align:left}.ws-drill-group tbody th small{display:block;margin-top:2px;color:var(--ink2);font-weight:400}
-.ws-drill-target{cursor:pointer}.ws-drill-target:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ws-drill-target{cursor:pointer;transition:background-color .15s,box-shadow .15s,border-color .15s}
+.ws-drill-target:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+div.ws-drill-target:hover,.rollup-metric .ws-drill-target:hover,.projection-card .ws-drill-target:hover,.exec-hero-block .ws-drill-target:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.stack-segment.ws-drill-target:hover,.rollup-bar.ws-drill-target:hover,.exec-segment.ws-drill-target:hover{filter:brightness(1.06)}
+
+/* Validation, drafts, excluded styling, and sticky detail trigger */
+[aria-invalid="true"]{border-color:var(--danger,#b91c1c)!important;background:var(--risk-bg,#fff7ed)!important;box-shadow:0 0 0 1px rgba(185,28,28,.22)}
+[aria-invalid="true"]:focus{outline:2px solid var(--danger,#b91c1c);outline-offset:1px}
+table.grid input[data-draft="true"]:not([aria-invalid="true"]){box-shadow:inset 3px 0 0 var(--accent);background:rgba(0,113,227,.04)}
+table.grid tr.excluded-from-totals input[data-f="value"]{color:var(--ink3);text-decoration:line-through}
+.cell-name-wrap{display:flex;align-items:center;gap:4px;min-width:0}
+.cell-name-wrap input[data-f="name"]{flex:1;min-width:0}
+.cell-detail-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;color:var(--ink2);font-size:12px;opacity:.35;transition:opacity .15s,background .15s,color .15s}
+tr:hover .cell-detail-btn,tr:focus-within .cell-detail-btn,.cell-detail-btn:hover,.cell-detail-btn:focus-visible{opacity:1}
+.cell-detail-btn:hover{background:rgba(0,113,227,.1);color:var(--accent)}
+@media (hover:none){.cell-detail-btn,.row-tools,.pillar-head .tools,.ws-row .tools{opacity:1}}
+
+/* Copy TSV / Exec Brief controls & Review toggle */
+.ws-copy-tools{display:inline-flex;align-items:center;gap:6px;padding-inline-start:6px;border-inline-start:1px solid var(--hairline)}
+#wsReviewToggle{white-space:nowrap}
 
 /* Readability and resilient geometry across existing views. */
-.meta,.outline-hint,.ws-count,.stack-card p,.projection-card .note,.driver-meta,.health-card .hm{color:#66666b}
-input::placeholder,textarea::placeholder{color:#6e6e73;opacity:1}
+.meta,.outline-hint,.ws-count,.stack-card p,.projection-card .note,.driver-meta,.health-card .hm{color:var(--ink2)}
+input::placeholder,textarea::placeholder{color:var(--ink3);opacity:1}
 .projection-card,.rollup-metric,.stack-card,.health-card{min-width:0}
 .projection-card .value,.rollup-metric .value,.stack-total{overflow-wrap:anywhere}
-.seg button,.road-seg button,.ws-review-tabs button{color:#5f5f64}
+.seg button,.road-seg button,.ws-review-tabs button{color:var(--ink2)}
 .seg button.on,.road-seg button.on,.ws-review-tabs button.on{color:var(--ink)}
-.scenario-bar .baseline-pill.off{color:#646469}
-.legend .impact-realized,.legend .impact-realized .label{color:#646469}
-.ws-fy-label{color:#5f5f64;font-size:11px;font-weight:600;white-space:nowrap}
+.scenario-bar .baseline-pill.off{color:var(--ink2)}
+.legend .impact-realized,.legend .impact-realized .label{color:var(--ink2)}
+.ws-fy-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
 @media (max-width:860px){
   .workspace-tools{align-items:stretch;flex-direction:column}
@@ -175,7 +194,7 @@ input::placeholder,textarea::placeholder{color:#6e6e73;opacity:1}
 .grid-foot{display:flex;gap:8px}
 @media (max-width:860px){.ws-exception-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-exception-summary button:nth-child(n){border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}}
 .deck-options{position:relative}
-.deck-options>summary{display:flex;align-items:center;min-height:32px;padding:6px 10px;border-radius:7px;color:var(--ink2);font-size:12px;font-weight:600;cursor:pointer;list-style:none;white-space:nowrap}
+.deck-options>summary{display:flex;align-items:center;min-height:32px;padding:5px 8px;border-radius:7px;color:var(--ink2);font-size:12px;font-weight:600;cursor:pointer;list-style:none;white-space:nowrap}
 .deck-options>summary::-webkit-details-marker{display:none}
 .deck-options>summary:hover,.deck-options[open]>summary{background:#f1f1f3;color:var(--ink)}
 .deck-options-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:30;display:grid;gap:8px;width:320px;padding:12px;background:var(--surface);border:1px solid var(--hairline);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.12);font-size:12px;color:var(--ink)}
@@ -183,6 +202,32 @@ input::placeholder,textarea::placeholder{color:#6e6e73;opacity:1}
 .deck-options-panel small{color:var(--ink2)}
 .deck-options-panel hr{border:0;border-top:1px solid var(--hairline);margin:2px 0}
 .deck-options-panel select,.deck-options-panel input[type=color]{min-height:30px}
-@media (max-width:560px){.deck-options-panel{position:fixed;inset:auto 16px 16px;width:auto}}
-#pptScope{max-width:118px}
+@media (max-width:860px){.deck-options-panel{position:fixed;inset:auto 16px 16px;width:auto;max-height:70vh;overflow:auto;z-index:80}}
+#pptScope{max-width:98px}
 .workspace-tools[hidden],.baseline-pill[hidden]{display:none!important}
+
+/* Presentation mode dark-theme polish & multi-view switcher */
+body.presenting .pres-controls:focus-within{opacity:1}
+body.presenting.dark{--paper:#070708;--surface:#141417;--surface-muted:#1e1e23;--ink:#f5f5f7;--ink2:#b0b0b8;--ink3:#8e8e98;--hairline:rgba(255,255,255,.14)}
+body.presenting.dark .presentation-context,body.presenting.dark #presentationContext{background:rgba(24,24,28,.94)!important;color:#f5f5f7!important;border-color:rgba(255,255,255,.16)!important;box-shadow:0 4px 20px rgba(0,0,0,.45)!important}
+body.presenting.dark .pres-controls .btn{background:#1c1c21;color:#f5f5f7;border-color:rgba(255,255,255,.18)}
+body.presenting.dark .pres-controls .btn:hover{background:#2a2a32}
+body.presenting.dark .pres-nav{background:rgba(24,24,28,.94);border-color:rgba(255,255,255,.16)}
+body.presenting.dark .pres-nav button{color:#b0b0b8}
+body.presenting.dark .pres-nav button.on{background:#2c2c34;color:#fff}
+
+/* General print cleanup for non-register views */
+@media print{
+  body:not(.register-print) .toolbar,
+  body:not(.register-print) .grid-toolbar,
+  body:not(.register-print) .workspace-tools,
+  body:not(.register-print) .pres-controls,
+  body:not(.register-print) .toast,
+  body:not(.register-print) .save-warning,
+  body:not(.register-print) .road-zoom-bar,
+  body:not(.register-print) .road-unscheduled,
+  body:not(.register-print) .drawer,
+  body:not(.register-print) .drawer-backdrop,
+  body:not(.register-print) .tip{display:none!important}
+  body:not(.register-print) .stage{padding:0!important;overflow:visible!important}
+}
