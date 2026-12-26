@@ -298,9 +298,8 @@ class AuditRegressionTests(unittest.TestCase):
         for tab, goal_id, stretch_id in [('exec','execGoalInput','execStretchInput'),('proj','projectionTarget','projectionStretchGoal')]:
             self.page.evaluate('tab=>setTab(tab)',tab)
             a=self.page.locator('#'+goal_id).bounding_box();b=self.page.locator('#'+stretch_id).bounding_box()
-            # 1.8.0: goal and stretch fields sit side by side in one compact row on both views, never overlapping.
-            self.assertAlmostEqual(a['y'],b['y'],delta=2)
-            self.assertGreaterEqual(b['x'],a['x']+a['width'])
+            self.assertGreaterEqual(b['y'],a['y']+a['height'])
+            self.assertAlmostEqual(a['x'],b['x'],delta=1)
         self.page.fill('#projectionStretchGoal','2.5M');self.page.keyboard.press('Tab')
         self.page.evaluate("setTab('exec')")
         self.assertEqual(self.page.inner_text('#execStretchAmount'),'$2.5M')
@@ -382,8 +381,7 @@ class AuditRegressionTests(unittest.TestCase):
             self.assertFalse(geometry['overflow'])
             a,b=geometry['boxes']
             for box in [a,b]:self.assertTrue(box['x']>=0 and box['x']+box['w']<=geometry['w'])
-            # 1.8.0: Goal and Stretch labels stagger cleanly via the unified collision solver without overlapping.
-            self.assertTrue(a['y']+a['h']<=b['y'] or b['y']+b['h']<=a['y'] or a['x']+a['w']<=b['x'] or b['x']+b['w']<=a['x'], (a, b))
+            self.assertLessEqual(a['y']+a['h'],b['y'])
         self.page.fill('#execGoalInput','3M');self.page.keyboard.press('Tab')
         self.assertEqual(self.page.evaluate('S.stretchGoal'),1500001)
         self.assertEqual(self.page.evaluate('executiveGoalValue()'),3000000)

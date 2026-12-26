@@ -9,13 +9,11 @@
 <template id="pptRuntime"><script src="vendor/pptxgen.bundle.js"></script></template>
 <style>
 :root{
-  --ink:#1d1d1f; --ink2:#59595e; --ink3:#6c6c72;
-  --paper:#fbfbfd; --surface:#ffffff; --surface-muted:#f4f4f6;
+  --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#aeaeb2;
+  --paper:#fbfbfd; --surface:#ffffff;
   --hairline:rgba(0,0,0,.09);
   --accent:#0071e3; --accent-hover:#0077ed;
-  --savings:#188038; --savings-dark:#0e5a27; --savings-light:#a8d5b5;
-  --avoidance:#2563eb; --avoidance-dark:#1e3a8a; --avoidance-light:#a9c1f5;
-  --risk:#b45309; --risk-bg:#fff7ed; --danger:#b91c1c;
+  --risk:#b45309;
   --radius:8px; --radius-card:14px;
   --shadow-card:0 1px 2px rgba(0,0,0,.04), 0 8px 32px rgba(0,0,0,.06);
   --spring:cubic-bezier(.32,.72,0,1);
@@ -43,10 +41,7 @@ input,select{font:inherit;color:inherit}
 
 .screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px}
 .card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);
-  box-shadow:var(--shadow-card);padding:48px;max-width:560px;width:100%;animation:rise .36s var(--spring);transition:border-color .18s,box-shadow .18s,background .18s}
-.card.drag-over{border:2px dashed var(--accent);background:#f4f9ff;box-shadow:0 0 0 4px rgba(0,113,227,.12)}
-.start-session-meta{font-size:12px;color:var(--ink2);margin:-4px 0 6px;display:none}
-.start-drop-hint{font-size:12px;color:var(--ink3);margin-top:2px}
+  box-shadow:var(--shadow-card);padding:48px;max-width:560px;width:100%;animation:rise .36s var(--spring)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .h-display{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
 .sub{color:var(--ink2);margin-bottom:28px}
@@ -63,16 +58,14 @@ input,select{font:inherit;color:inherit}
   flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 .brand{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .project-shell{display:flex;align-items:center;gap:8px;min-width:0;flex:none}
-.project-name{width:124px;min-width:84px;border:1px solid transparent;border-radius:6px;background:transparent;padding:5px 7px;font-size:13px;font-weight:600}
+.project-name{width:148px;min-width:92px;border:1px solid transparent;border-radius:6px;background:transparent;padding:5px 7px;font-size:13px;font-weight:600}
 .project-name:hover{background:rgba(0,0,0,.035)}
 .project-name:focus{background:var(--surface);border-color:var(--accent);outline:none}
-.save-status{font-size:11px;color:var(--ink2);white-space:nowrap;min-width:0}
+.save-status{font-size:11px;color:var(--ink2);white-space:nowrap;min-width:70px}
 .spacer{flex:1}
-.seg{display:flex;align-items:center;background:rgba(0,0,0,.05);border-radius:9px;padding:2px;gap:1px}
-.seg button{padding:5px 13px;border-radius:7px;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:all .18s var(--spring)}
+.seg{display:flex;background:rgba(0,0,0,.05);border-radius:9px;padding:2px}
+.seg button{padding:5px 15px;border-radius:7px;font-size:13px;font-weight:500;color:var(--ink2);transition:all .18s var(--spring)}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-#segExec{margin-left:14px;position:relative}
-#segExec::before{content:"";position:absolute;left:-8px;top:6px;bottom:6px;width:1px;background:rgba(0,0,0,.16);pointer-events:none}
 .icon-btn{padding:7px;border-radius:var(--radius);color:var(--ink2);display:inline-flex;transition:background .18s}
 .icon-btn:hover{background:rgba(0,0,0,.05);color:var(--ink)}
 .icon-btn:disabled{opacity:.3;cursor:default}
@@ -156,25 +149,13 @@ svg text{user-select:none}
 .projection-main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}
 .projection-panel{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:18px}
 .projection-panel h3{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
-.driver-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 6px;margin:0 -6px;width:calc(100% + 12px);border-top:1px solid var(--hairline);text-align:left;border-radius:6px;transition:background .15s}
-.driver-row:first-of-type{border-top:none;padding-top:4px}
-button.driver-row:hover{background:rgba(0,113,227,.06)}
+.driver-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-top:1px solid var(--hairline)}
+.driver-row:first-of-type{border-top:none;padding-top:0}
 .driver-name{font-size:13px;font-weight:600;color:var(--ink);line-height:1.25}
 .driver-meta{font-size:11px;color:var(--ink2);margin-top:3px}
 .driver-value{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
 .projection-inspect{border-top:1px solid var(--hairline);margin-top:14px;padding-top:14px;color:var(--ink2);font-size:12px;line-height:1.5}
 .projection-inspect b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.fy-phasing-card{margin-top:14px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px 20px}
-.fy-phasing-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.fy-phasing-head h3{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.fy-phasing-head span{font-size:12px;color:var(--ink2)}
-.fy-phasing-scroll{overflow-x:auto}
-.fy-phasing-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-.fy-phasing-table th,.fy-phasing-table td{padding:8px 10px;border-top:1px solid var(--hairline);text-align:right;white-space:nowrap}
-.fy-phasing-table th:first-child,.fy-phasing-table td:first-child{text-align:left}
-.fy-phasing-table thead th{border-top:none;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);font-weight:650}
-.fy-phasing-table tbody th{font-weight:600;color:var(--ink)}
-.fy-phasing-table tr.fy-total-row th,.fy-phasing-table tr.fy-total-row td{font-weight:700;border-top:1.5px solid rgba(0,0,0,.18)}
 
 .stack-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .stack-card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden}
@@ -186,11 +167,7 @@ button.driver-row:hover{background:rgba(0,113,227,.06)}
 .stack-chart-body{display:grid;grid-template-columns:minmax(220px,310px) minmax(0,1fr);gap:18px;padding:18px 20px 20px;align-items:center}
 .stack-svg{width:100%;height:auto;display:block}
 .stack-detail{display:flex;flex-direction:column;border-top:1px solid var(--hairline)}
-.stack-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;padding:10px 8px;margin:0 -8px;border-bottom:1px solid var(--hairline);text-align:left;border-radius:6px;transition:background .15s}
-button.stack-row:hover,button.stack-row.hl{background:rgba(0,113,227,.07)}
-.stack-segment{transition:opacity .15s}
-.stack-segment.dim{opacity:.32}
-.stack-segment.hl{stroke:#1d1d1f;stroke-width:2}
+.stack-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hairline)}
 .stack-swatch{width:13px;height:13px;border-radius:4px;display:inline-block}
 .stack-name{font-size:13px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stack-value{font-size:12px;color:var(--ink2);margin-top:2px}
@@ -234,43 +211,22 @@ tr:focus-within .row-tools{transition:none}
 #gridStage .grid-wrap .grid-foot{position:sticky;bottom:0;left:0;background:var(--surface);border-top:1px solid var(--hairline);z-index:4}
 .empty-note{padding:64px;text-align:center;color:var(--ink2)}
 
-body.presenting{background:var(--pbg,var(--paper))}
-body.presenting .toolbar,body.presenting .stage-head,body.presenting .health-panel,body.presenting .drawer,body.presenting .drawer-backdrop,body.presenting .scenario-bar,body.presenting .road-unscheduled,body.presenting .goal-fields,body.presenting .projection-controls{display:none!important}
-body.presenting .stage{padding:62px 36px 96px!important;overflow:auto;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;height:100vh}
-body.presenting #execStage,body.presenting #rollupStage,body.presenting #projStage,body.presenting #stackStage{width:min(1260px,100%);margin:0 auto}
-body.presenting #roadStage{margin:0 auto}
-body.presenting .exec-story{margin-bottom:8px}
-body.presenting .exec-story h3{font-size:25px;margin-top:4px}
-body.presenting .exec-hero-blocks{margin-bottom:12px;gap:14px}
-body.presenting .exec-hero-block{padding:14px 20px 12px}
-body.presenting .exec-hero-block .hb-primary{font-size:34px;margin-top:4px}
-body.presenting .exec-tracker-panel{padding:14px 20px 12px;margin-bottom:12px}
-body.presenting .exec-breakdown-group{padding:8px 14px 0}
-body.presenting .exec-health-card{padding:10px 13px}
-body.presenting .exec-health-card .value{font-size:19px;margin-top:4px}
-body.presenting .rollup-metric{padding:10px 15px}
-body.presenting .rollup-metric .value{font-size:22px;margin-top:4px}
+body.presenting{background:var(--pbg,#fbfbfd)}
+body.presenting .toolbar,body.presenting .stage-head,body.presenting .health-panel,body.presenting .drawer,body.presenting .drawer-backdrop,body.presenting .scenario-bar{display:none!important}
+body.presenting .stage{padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;height:100vh}
 body.presenting .tl-scroll{border:none;box-shadow:none;background:transparent;overflow:visible}
-.pres-controls{position:fixed;bottom:16px;right:20px;z-index:62;display:none;align-items:center;gap:8px;opacity:.88;transition:opacity .22s}
-.pres-controls:hover,.pres-controls:focus-within{opacity:1}
+.pres-controls{position:fixed;bottom:24px;right:24px;z-index:60;display:none;gap:8px;opacity:.2;transition:opacity .25s}
+.pres-controls:hover{opacity:1}
 body.presenting .pres-controls{display:flex}
 .pres-controls .btn{box-shadow:var(--shadow-card)}
-.pres-nav{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.94);border:1px solid var(--hairline);box-shadow:var(--shadow-card)}
-.pres-nav button{padding:5px 9px;border-radius:7px;font-size:12px;font-weight:500;color:var(--ink2);white-space:nowrap}
-.pres-nav button:hover{background:rgba(0,0,0,.06);color:var(--ink)}
-.pres-nav button.on{background:var(--ink);color:#fff}
 body.presenting.dark{--pbg:#070708}
-body.presenting.dark .exec-tracker-panel,body.presenting.dark .rollup-summary,body.presenting.dark .rollup-scroll,body.presenting.dark .projection-card,body.presenting.dark .projection-chart-wrap,body.presenting.dark .projection-panel,body.presenting.dark .fy-phasing-card,body.presenting.dark .stack-card,body.presenting.dark .exec-health-card{background:#141417;border-color:rgba(255,255,255,.14);box-shadow:none}
-body.presenting.dark .exec-health-card.risk-alert{background:rgba(180,83,9,.16);border-color:rgba(245,158,11,.38)}
-body.presenting.dark .exec-health-card.risk-alert .value{color:#fbbf24}
-body.presenting.dark .exec-summary .rollup-metric:first-child .kicker i{background:#e5e5ea!important}
 .brand:hover{opacity:.62}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(12px);z-index:75;
-  background:rgba(29,29,31,.96);color:#f5f5f7;border-radius:11px;padding:10px 16px;font-size:13px;
-  display:flex;align-items:center;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-width:min(560px,calc(100vw - 32px));
-  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%) translateY(-12px);z-index:70;
+  background:rgba(29,29,31,.96);color:#f5f5f7;border-radius:11px;padding:9px 14px;font-size:13px;
+  display:flex;align-items:center;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-.toast button{color:#2997ff;font-weight:600;font-size:13px;white-space:nowrap}
+.toast button{color:#2997ff;font-weight:600;font-size:13px}
 .save-warning{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px;background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;font-size:13px;font-weight:500}
 .save-warning[hidden]{display:none}
 .save-warning button{color:#9a3412;text-decoration:underline;font-weight:700}
@@ -300,59 +256,37 @@ table.grid tr.excluded-from-totals td[data-total-cell]{background:#f5f5f7}
 .grid-meta-row{display:flex;align-items:baseline;gap:14px;margin-bottom:12px;flex-wrap:wrap}
 .grid-meta-row h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
 
-/* ---------- health panel & roadmap tools ---------- */
+/* ---------- health panel ---------- */
 .legend-pill{display:inline-block;padding:1px 7px;border-radius:8px;background:#eef0f3;color:#4b5058;font-size:10px;font-weight:650;margin-right:4px}
-.health-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
-.health-card{background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:11px 14px;box-shadow:var(--shadow-card);min-width:0;text-align:left;transition:border-color .16s,background .16s,box-shadow .16s}
-button.health-card:hover{border-color:rgba(0,113,227,.38);background:#fafcff}
-button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shadow:0 0 0 2px rgba(0,113,227,.18)}
+.health-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.health-card{background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-card);min-width:0}
 .health-card .hk{font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px;display:flex;align-items:center;gap:6px}
 .health-card .hk i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .health-card .hv{font-size:20px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .health-card .hm{font-size:11px;color:var(--ink2);margin-top:2px}
-.road-controls{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.road-controls{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
 .road-seg{display:flex;background:rgba(0,0,0,.05);border-radius:9px;padding:2px;margin:0}
-.road-seg button{padding:5px 11px;border-radius:7px;font-size:12px;font-weight:500;color:var(--ink2);transition:all .18s var(--spring)}
+.road-seg button{padding:5px 12px;border-radius:7px;font-size:12px;font-weight:500;color:var(--ink2);transition:all .18s var(--spring)}
 .road-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-#roadStage .stage-head{flex-wrap:wrap;gap:10px}
-.road-filter-banner{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:7px 12px;border-radius:8px;background:#eff6ff;border:1px solid rgba(0,113,227,.22);font-size:12px;color:var(--ink)}
-.road-filter-banner[hidden]{display:none}
-.road-filter-banner button{margin-left:auto;color:var(--accent);font-weight:600;font-size:12px}
-.tl-item.dimmed{opacity:.18}
-.drag-hud{position:fixed;z-index:72;pointer-events:none;display:none;background:rgba(29,29,31,.94);color:#fff;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.28);white-space:nowrap}
-.road-unscheduled{margin-top:14px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:10px 16px}
-.road-unscheduled[hidden]{display:none}
-.road-unscheduled summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between}
-.road-unscheduled summary::-webkit-details-marker{display:none}
-.road-unscheduled-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--hairline)}
-.unsched-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:8px;border:1px solid var(--hairline);background:var(--paper);font-size:12px;color:var(--ink);transition:border-color .15s,background .15s}
-.unsched-chip:hover{border-color:var(--accent);background:#f0f7ff}
-.unsched-chip small{color:var(--ink2);font-variant-numeric:tabular-nums}
+#roadStage .stage-head{flex-wrap:wrap;gap:12px}
 @media (max-width:900px){.health-panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .exec-beyond{grid-column:1/-1;font-size:12px;color:var(--ink2);margin-top:4px}
 
 /* ---------- drawer ---------- */
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
 .drawer-backdrop.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100vh;width:min(520px,100vw);background:var(--surface);z-index:90;
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(420px,100vw);background:var(--surface);z-index:90;
   box-shadow:-12px 0 40px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .24s var(--spring);
   display:flex;flex-direction:column}
 .drawer.on{transform:none}
-.drawer-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--hairline)}
-.drawer-head h3{flex:1;font-size:16px;font-weight:650;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.drawer-stepper{display:inline-flex;align-items:center;gap:2px}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--hairline)}
+.drawer-head h3{flex:1;font-size:16px;font-weight:650;letter-spacing:-.01em}
 .drawer-body{flex:1;overflow:auto;padding:16px 18px 32px}
-.drawer-section{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--hairline)}
-.drawer-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-.drawer-section-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
-.drawer-field{margin-bottom:11px}
-.drawer-field label{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
-.drawer-field input:not([type=checkbox]),.drawer-field select,.drawer-field textarea{width:100%;border:1px solid var(--hairline);border-radius:8px;padding:8px 10px;background:var(--paper)}
+.drawer-field{margin-bottom:12px}
+.drawer-field label{display:block;font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
+.drawer-field input,.drawer-field select,.drawer-field textarea{width:100%;border:1px solid var(--hairline);border-radius:8px;padding:8px 10px;background:var(--paper)}
 .drawer-field textarea{min-height:64px;resize:vertical}
-.drawer-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid var(--hairline);border-radius:8px;background:var(--paper);margin-bottom:11px}
-.drawer-toggle-row label.drawer-toggle-label{margin:0;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer}
 .drawer-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.drawer-runrate{font-size:12px;color:var(--ink2);padding:8px 10px;border-radius:8px;background:var(--surface-muted);font-variant-numeric:tabular-nums}
 .drawer-phases{border:1px solid var(--hairline);border-radius:10px;overflow:hidden}
 .drawer-phases table{width:100%;border-collapse:collapse;font-size:12px}
 .drawer-phases th,.drawer-phases td{padding:6px 8px;border-bottom:1px solid var(--hairline);text-align:left}
@@ -361,8 +295,7 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
 .drawer-phases input:focus{border-color:var(--accent);outline:none;background:#fff}
 .phase-add{width:100%;padding:8px;font-size:12px;color:var(--accent);font-weight:500}
 .phase-add:hover{background:#f0f7ff}
-.drawer-foot{padding:12px 18px;border-top:1px solid var(--hairline);display:flex;gap:8px;align-items:center;justify-content:flex-end}
-.drawer-foot-hint{margin-right:auto;font-size:11px;color:var(--ink3)}
+.drawer-foot{padding:12px 18px;border-top:1px solid var(--hairline);display:flex;gap:8px;justify-content:flex-end}
 
 /* ---------- scenarios (compact toolbar cluster) ---------- */
 .scenario-bar{display:inline-flex;align-items:stretch;flex:none;flex-wrap:nowrap;height:32px;
@@ -370,33 +303,28 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
 .scenario-bar select,.scenario-bar .scenario-action,.scenario-bar .baseline-pill{
   height:100%;border:none;border-radius:0;background:transparent;font-size:12px;line-height:1;
   white-space:nowrap;box-shadow:none}
-.scenario-bar select{padding:0 7px;color:var(--ink2);max-width:106px;min-width:82px;cursor:pointer}
+.scenario-bar select{padding:0 10px;color:var(--ink2);max-width:118px;min-width:96px;cursor:pointer}
 .scenario-bar select:hover,.scenario-bar .scenario-action:hover{background:rgba(0,0,0,.04);color:var(--ink)}
 .scenario-bar select:focus-visible,.scenario-bar .scenario-action:focus-visible,.scenario-bar .baseline-pill:focus-visible{
   outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
-.scenario-bar .scenario-action{padding:0 8px;font-weight:500;color:var(--ink2);border-left:1px solid var(--hairline)}
-.scenario-bar .baseline-pill{display:inline-flex;align-items:center;padding:0 8px;font-weight:600;
+.scenario-bar .scenario-action{padding:0 10px;font-weight:500;color:var(--ink2);border-left:1px solid var(--hairline)}
+.scenario-bar .baseline-pill{display:inline-flex;align-items:center;padding:0 10px;font-weight:600;
   color:#0f766e;background:#ecfdf5;border-left:1px solid #a7f3d0;cursor:pointer;user-select:none}
 .scenario-bar .baseline-pill.off{color:var(--ink3);background:transparent;border-left-color:var(--hairline);cursor:default}
 .scenario-bar .baseline-pill:not(.off):hover{background:#d1fae5}
 
 @media (min-width:861px){
-  .toolbar{height:auto;min-height:94px;flex-wrap:wrap;overflow:visible;padding:6px 14px;gap:6px}
-  .toolbar .btn{padding:5px 10px;font-size:12.5px}
-  .toolbar .icon-btn{padding:5px}
-  .toolbar .fy-select{padding:3px 2px}
+  .toolbar{height:auto;min-height:96px;flex-wrap:wrap;overflow:visible;padding-top:8px;padding-bottom:8px}
   .toolbar>.spacer{display:none}
   .toolbar>.seg{order:2;flex:1 0 100%;justify-content:center}
   .toolbar>.seg button{flex:none}
 }
-@media (min-width:1240px){
-  .toolbar #undoBtn{margin-left:auto}
-}
 @media (max-width:860px){
   .project-name{width:118px}
   .save-status{display:none}
-  .toast{bottom:16px;max-width:calc(100vw - 32px)}
+  .toast{top:auto;bottom:16px;max-width:calc(100vw - 32px)}
 }
+@media (min-width:861px){.toast{top:106px}}
 
 /* ---------- structure dnd ---------- */
 .pillar.dragging,.ws-row.dragging{opacity:.45}
@@ -412,34 +340,29 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
 @media (max-width:1100px){.projection-summary.cols-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .proj-toggles{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 
-/* ---------- executive summary (two centered hero blocks + continuous 6-segment bar) ---------- */
-.exec-head{justify-content:space-between;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.exec-head-copy{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.exec-goal{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink2)}
-.exec-goal input{width:136px;background:var(--surface);border:1px solid var(--hairline);border-radius:7px;padding:6px 10px;font-weight:600;font-variant-numeric:tabular-nums}
-.goal-fields{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:100%}
-.goal-fields .money-in{width:136px}
+/* ---------- executive summary ---------- */
+.exec-head{justify-content:space-between;flex-wrap:wrap}
+.exec-head-copy{display:flex;align-items:baseline;gap:14px}
+.exec-goal{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:650;color:var(--ink2)}
+.exec-goal input{width:148px;background:var(--surface);border:1px solid var(--hairline);border-radius:7px;padding:8px 10px;font-weight:650;font-variant-numeric:tabular-nums}
+.goal-fields{display:grid;gap:8px;max-width:100%}
+.goal-fields label{display:grid;grid-template-columns:100px 148px;gap:10px;align-items:center}
+.goal-fields .money-in{width:148px}
 .goal-fields input{min-width:0;max-width:100%}
-.exec-story{margin-bottom:14px;text-align:center}
-.exec-story .kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.exec-story h3{font-size:28px;font-weight:650;line-height:1.14;letter-spacing:-.025em;margin:6px auto 0;max-width:920px;color:var(--ink)}
-.exec-story p{font-size:13px;color:var(--ink2);margin-top:6px}
-.exec-hero-blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:0 auto 16px}
-.exec-hero-block{border-radius:var(--radius-card);padding:20px 24px 18px;text-align:center;color:#fff;box-shadow:var(--shadow-card);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.exec-hero-block.identified{background:#1d1d1f}
-.exec-hero-block.realized{background:var(--savings-dark)}
-.exec-hero-block .hb-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#d1d1d6}
-.exec-hero-block.realized .hb-label{color:#dcfce7}
-.exec-hero-block .hb-primary{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-top:6px;font-variant-numeric:tabular-nums}
-.exec-hero-block .hb-sub{font-size:13px;color:#f2f2f7;margin-top:5px;font-variant-numeric:tabular-nums}
-.exec-hero-block .hb-meta{font-size:11.5px;color:#c7c7cc;margin-top:4px;font-variant-numeric:tabular-nums}
-.exec-hero-block.realized .hb-meta{color:#bbf7d0}
-.exec-hero-block .hb-stretch{font-size:11.5px;color:#d1d1d6;margin-top:4px;font-variant-numeric:tabular-nums}
-.exec-hero-block .hb-stretch[hidden]{display:none}
-.exec-tracker-panel{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:18px 22px 16px;overflow:hidden;margin-bottom:14px}
-.exec-tracker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:6px}
-.exec-tracker-head h3{font-size:15px;font-weight:650}
-.exec-tracker-head p{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.exec-goal-measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:0 0 20px;padding:16px 0;border-bottom:1px solid var(--hairline)}
+.exec-goal-measures dt{font-size:12px;color:var(--ink2);font-weight:650}
+.exec-goal-measures dd{margin:6px 0 0;font-variant-numeric:tabular-nums}
+.exec-goal-measures .amount{font-size:24px;font-weight:650}
+.exec-goal-measures .progress{font-size:13px;color:var(--ink2)}
+.exec-insight{padding:22px 24px 24px;background:#1d1d1f;color:#fff;border-radius:var(--radius-card);margin-bottom:14px}
+.exec-insight .kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a1a1a6}
+.exec-insight h3{font-size:32px;line-height:1.08;letter-spacing:-.02em;margin-top:8px;max-width:940px}
+.exec-insight p{font-size:13px;color:#d1d1d6;margin-top:9px}
+.exec-summary{margin-bottom:14px}
+.exec-tracker-panel{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:20px 22px 18px;overflow:hidden}
+.exec-tracker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:8px}
+.exec-tracker-head h3{font-size:16px;font-weight:650}
+.exec-tracker-head p{font-size:11px;color:var(--ink2);margin-top:4px}
 .exec-key{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:11px;color:var(--ink2)}
 .exec-key span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .exec-key i{display:inline-block;width:12px;height:9px;border-radius:2px}
@@ -447,30 +370,14 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
 .exec-tracker-scroll{overflow-x:auto;overflow-y:hidden}
 .exec-tracker-svg{display:block;width:100%;height:auto}
 .exec-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hairline);margin-top:4px}
-.exec-breakdown-group{padding:12px 16px 2px;border-left:1px solid var(--hairline)}
+.exec-breakdown-group{padding:14px 16px 2px;border-left:1px solid var(--hairline)}
 .exec-breakdown-group:first-child{border-left:none}
-.exec-breakdown-group h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin-bottom:7px}
-.exec-breakdown-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;margin:5px 0;font-variant-numeric:tabular-nums}
+.exec-breakdown-group h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin-bottom:9px}
+.exec-breakdown-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;margin:7px 0;font-variant-numeric:tabular-nums}
 .exec-breakdown-row span{display:flex;align-items:center;gap:7px;color:var(--ink2)}
 .exec-breakdown-row i{width:9px;height:9px;border-radius:2px;display:inline-block}
-.exec-lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:stretch}
-.exec-summary{margin-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.exec-goal-strip{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:18px;margin-top:6px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.exec-goal-strip dt{display:inline;font-weight:600;color:var(--ink2);margin-right:4px}
-.exec-goal-strip dd{display:inline;margin:0}
-.exec-goal-strip .amount{font-weight:700;color:var(--ink);margin-right:6px}
-.exec-health-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.exec-health-card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:13px 15px;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.exec-health-card .kicker{font-size:10.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:6px}
-.exec-health-card .kicker i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.exec-health-card .value{font-size:21px;font-weight:650;line-height:1.12;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--ink)}
-.exec-health-card .note{font-size:11px;color:var(--ink2);margin-top:4px;line-height:1.35}
-.exec-health-card.risk-alert{border-color:rgba(180,83,9,.32);background:#fffcf7}
-.exec-health-card.risk-alert .value{color:var(--risk)}
-.exec-empty{margin-top:0;margin-bottom:14px}
-@media (max-width:1020px){.exec-lower-grid{grid-template-columns:1fr}.exec-health-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.exec-story h3{font-size:22px}.exec-hero-blocks{grid-template-columns:1fr}.exec-hero-block .hb-primary{font-size:32px}.exec-breakdown{grid-template-columns:1fr}.exec-breakdown-group{border-left:none;border-top:1px solid var(--hairline)}.exec-breakdown-group:first-child{border-top:none}.exec-tracker-head{display:block}.exec-key{justify-content:flex-start;margin-top:10px}}
-@media (max-width:560px){.exec-health-strip{grid-template-columns:1fr}}
+.exec-empty{margin-top:0}
+@media (max-width:860px){.exec-insight h3{font-size:25px}.exec-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.exec-breakdown{grid-template-columns:1fr}.exec-breakdown-group{border-left:none;border-top:1px solid var(--hairline)}.exec-breakdown-group:first-child{border-top:none}.exec-tracker-head{display:block}.exec-key{justify-content:flex-start;margin-top:12px}}
 
 /* ---------- portfolio rollup ---------- */
 .rollup-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-card);margin-bottom:14px;overflow:hidden}
@@ -491,7 +398,7 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
 <body>
 
 <section class="screen" id="scr-start">
-  <div class="card" id="startCard" style="text-align:left">
+  <div class="card" style="text-align:left">
     <div style="margin-bottom:26px">
       <svg width="116" height="44" viewBox="0 0 116 44" fill="none" aria-hidden="true">
         <rect x="0" y="3" width="40" height="9" rx="4.5" fill="#1d1d1f"/>
@@ -505,12 +412,10 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
     <p class="sub">Author your pillars and workstreams as a clean outline. The roadmap draws itself underneath — ready for owners to drop in dates.</p>
     <div class="start-actions">
       <button class="btn btn-primary" id="btnResume" style="display:none">Resume last session</button>
-      <p class="start-session-meta" id="startSessionMeta"></p>
       <button class="btn btn-primary" id="btnBlank">Start from a blank outline</button>
       <button class="btn" id="btnSample" type="button">Explore a sample portfolio</button>
       <p style="font-size:13px;color:var(--ink2);margin-top:4px">Already have work saved? <button class="linkish" id="btnOpenProj">Open a project file</button>
         <input type="file" id="projIn" accept=".json,application/json" hidden></p>
-      <p class="start-drop-hint">Tip: drag and drop a <code>.roadmap.json</code> file onto this card to open it.</p>
     </div>
     <p class="err" id="err"></p>
     <p class="privacy">
@@ -521,7 +426,7 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
 </section>
 
 <section id="studio">
-  <header class="toolbar">
+  <div class="toolbar">
     <button class="brand" id="brandHome" title="Start a new roadmap (your session stays saved)">Roadmap Studio</button>
     <div class="project-shell">
       <input id="projectName" class="project-name" aria-label="Project name" value="" placeholder="Untitled roadmap" maxlength="120">
@@ -554,15 +459,14 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
     <button class="btn" id="pngBtn">PNG</button>
     <button class="btn" id="pptBtn">PowerPoint</button>
     <button class="btn btn-primary" id="presentBtn">Present</button>
-  </header>
+  </div>
 
   <div id="saveWarning" class="save-warning" role="alert" hidden>
     <span id="saveWarningText">Autosave failed. Download a project file now to protect your work.</span>
     <button type="button" id="recoveryDownload">Download project</button>
-    <button type="button" id="staleReloadBtn" hidden>Reload latest</button>
   </div>
 
-  <main class="stage">
+  <div class="stage">
     <!-- STRUCTURE -->
     <div id="structStage">
       <div class="stage-head"><h2>Structure</h2><span class="meta" id="structMeta"></span></div>
@@ -588,62 +492,45 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
             <button type="button" id="groupStruct" class="on">By structure</button>
             <button type="button" id="groupOwner">By owner</button>
           </div>
-          <div class="road-seg road-zoom-bar" role="group" aria-label="Timeline zoom">
-            <button type="button" id="zoomCompact" data-zoom="compact">Compact</button>
-            <button type="button" id="zoomStandard" data-zoom="standard" class="on">Standard</button>
-            <button type="button" id="zoomWide" data-zoom="wide">Wide</button>
-          </div>
-          <button type="button" class="btn btn-quiet" id="roadExpandToggle">Collapse all</button>
           <div class="legend">
-            <span class="impact-stack" data-impact="savings"><i style="background:linear-gradient(90deg,#0e5a27 45%,#188038 45%)"></i><span class="impact-main"><b class="total" id="savingsTotal">$0</b><span class="label">Savings</span></span><span class="impact-realized"><b class="total" id="realizedSavingsTotal">$0</b><span class="label">Realized (dark)</span></span></span>
-            <span class="impact-stack" data-impact="avoidance"><i style="background:linear-gradient(90deg,#1e3a8a 45%,#2563eb 45%)"></i><span class="impact-main"><b class="total" id="avoidanceTotal">$0</b><span class="label">Avoidance</span></span><span class="impact-realized"><b class="total" id="realizedAvoidanceTotal">$0</b><span class="label">Realized (dark)</span></span></span>
-            <span><i style="background:#fff;border:2px solid #b45309"></i>At risk / Blocked</span>
-            <span><b class="legend-pill">Status</b>Status pill</span>
+            <span class="impact-stack" data-impact="savings"><i style="background:#188038"></i><span class="impact-main"><b class="total" id="savingsTotal">$0</b><span class="label">Savings</span></span><span class="impact-realized"><b class="total" id="realizedSavingsTotal">$0</b><span class="label">Realized</span></span></span>
+            <span class="impact-stack" data-impact="avoidance"><i style="background:#2563eb"></i><span class="impact-main"><b class="total" id="avoidanceTotal">$0</b><span class="label">Avoidance</span></span><span class="impact-realized"><b class="total" id="realizedAvoidanceTotal">$0</b><span class="label">Realized</span></span></span>
+            <span><i style="background:#188038"></i>Savings planned</span>
+            <span><i style="background:#0e5a27"></i>Savings realized</span>
+            <span><i style="background:#2563eb"></i>Avoidance planned</span>
+            <span><i style="background:#1e3a8a"></i>Avoidance realized</span>
+            <span><i style="background:#fff;border:2px solid #b45309"></i>Amber outline = at risk or blocked</span>
+            <span><b class="legend-pill">Status</b>Pill = status</span>
           </div>
         </div>
       </div>
       <div class="health-panel" id="healthPanel" aria-label="Health and risk summary"></div>
-      <div class="road-filter-banner" id="roadFilterBanner" hidden><span id="roadFilterText"></span><button type="button" id="roadFilterClear">Clear filter</button></div>
       <div class="tl-scroll" id="tlScroll"><div id="tlBox"></div></div>
-      <details class="road-unscheduled" id="roadUnscheduled" hidden>
-        <summary><span id="roadUnscheduledTitle">Unscheduled initiatives</span><span style="font-size:12px;color:var(--ink2);font-weight:500">Click any item to add dates</span></summary>
-        <div class="road-unscheduled-list" id="roadUnscheduledList"></div>
-      </details>
     </div>
     <!-- EXECUTIVE SUMMARY -->
     <div id="execStage" style="display:none">
       <div class="stage-head exec-head">
         <div class="exec-head-copy"><h2>Executive Summary</h2><span class="meta" id="execMeta"></span></div>
         <div class="goal-fields">
-          <label class="exec-goal">Portfolio goal <input id="execGoalInput" inputmode="decimal" placeholder="Optional" aria-label="Portfolio dollar goal"></label>
+          <label class="exec-goal">Portfolio goal <input id="execGoalInput" inputmode="decimal" aria-label="Portfolio dollar goal"></label>
           <label class="exec-goal">Stretch goal <input id="execStretchInput" inputmode="decimal" placeholder="Optional" aria-label="Stretch dollar goal"></label>
         </div>
       </div>
-      <div class="exec-story">
+      <div class="exec-insight">
         <div class="kicker">Path to portfolio goal</div>
         <h3 id="execHeadline">Build the portfolio to see progress.</h3>
         <p id="execSubhead">Every dollar appears once across realized, active remaining, and proposed remaining value.</p>
-        <dl class="exec-goal-strip" aria-label="Progress against goals">
-          <div><dt>Portfolio goal:</dt><dd class="amount" id="execGoalAmount"></dd><dd class="progress" id="execGoalProgress"></dd></div>
-          <div id="execStretchMetric" hidden><dt>Stretch goal:</dt><dd class="amount" id="execStretchAmount"></dd><dd class="progress" id="execStretchProgress"></dd></div>
-        </dl>
       </div>
-      <div class="exec-hero-blocks" aria-label="Primary executive measures">
-        <div class="exec-hero-block identified">
-          <div class="hb-label">Identified Opportunity</div>
-          <div class="hb-primary" id="execIdentifiedHero">$0</div>
-          <div class="hb-sub"><span class="value" id="execTotal">$0</span> <span id="execIdentifiedSub">identified</span></div>
-          <div class="hb-meta" id="execTotalNote">Savings $0 · Avoidance $0</div>
-          <div class="hb-stretch" id="execIdentifiedStretch" hidden></div>
-        </div>
-        <div class="exec-hero-block realized">
-          <div class="hb-label">Realized to Date</div>
-          <div class="hb-primary" id="execRealizedHero">$0</div>
-          <div class="hb-sub"><span class="value" id="execRealized">$0</span> realized</div>
-          <div class="hb-meta" id="execRealizedNote">Captured to date</div>
-          <div class="hb-stretch" id="execRealizedStretch" hidden></div>
-        </div>
+      <div class="rollup-summary exec-summary" aria-label="Executive portfolio totals">
+        <div class="rollup-metric"><div class="kicker"><i style="background:#1d1d1f"></i>Total portfolio</div><div class="value" id="execTotal">$0</div><div class="note" id="execTotalNote">Savings + Avoidance</div></div>
+        <div class="rollup-metric"><div class="kicker"><i style="background:#0a84ff"></i>Active</div><div class="value" id="execApproved">$0</div><div class="note" id="execApprovedNote">Selected as active</div></div>
+        <div class="rollup-metric"><div class="kicker"><i style="background:#aeaeb2"></i>Proposed</div><div class="value" id="execProposed">$0</div><div class="note" id="execProposedNote">Selected as proposed</div></div>
+        <div class="rollup-metric"><div class="kicker"><i style="background:#166534"></i>Realized</div><div class="value" id="execRealized">$0</div><div class="note" id="execRealizedNote">Captured to date</div></div>
       </div>
+      <dl class="exec-goal-measures" aria-label="Progress against goals">
+        <div><dt>Portfolio goal</dt><dd class="amount" id="execGoalAmount"></dd><dd class="progress" id="execGoalProgress"></dd></div>
+        <div id="execStretchMetric" hidden><dt>Stretch goal</dt><dd class="amount" id="execStretchAmount"></dd><dd class="progress" id="execStretchProgress"></dd></div>
+      </dl>
       <div id="execEmpty" class="stack-empty exec-empty" style="display:none"><b>No portfolio value yet</b>Add Savings or Avoidance values to initiatives to build the dollar tracker.</div>
       <div class="exec-tracker-panel" id="execTrackerPanel">
         <div class="exec-tracker-head">
@@ -653,22 +540,15 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
         <div class="exec-tracker-scroll" id="execTrackerScroll"><div id="execTrackerBody"></div></div>
         <div class="exec-breakdown" id="execBreakdown"></div>
       </div>
-      <div class="exec-lower-grid">
-        <div class="rollup-summary exec-summary" aria-label="Active and proposed breakdown">
-          <div class="rollup-metric"><div class="kicker"><i style="background:#1d1d1f"></i>Active</div><div class="value" id="execApproved">$0</div><div class="note" id="execApprovedNote">Selected as active</div></div>
-          <div class="rollup-metric"><div class="kicker"><i style="background:#8e8e93"></i>Proposed</div><div class="value" id="execProposed">$0</div><div class="note" id="execProposedNote">Selected as proposed</div></div>
-        </div>
-        <div class="exec-health-strip" id="execHealthStrip" aria-label="Executive health and economics"></div>
-      </div>
     </div>
     <!-- PORTFOLIO ROLLUP -->
     <div id="rollupStage" style="display:none">
       <div class="stage-head"><h2>Portfolio Rollup</h2><span class="meta" id="rollupMeta"></span></div>
       <div class="rollup-summary" aria-label="Portfolio approval totals">
         <div class="rollup-metric"><div class="kicker"><i style="background:#1d1d1f"></i>Total portfolio</div><div class="value" id="rollupTotal">$0</div><div class="note">Savings + Avoidance</div></div>
-        <div class="rollup-metric"><div class="kicker"><i style="background:#33415c"></i>Active</div><div class="value" id="rollupApproved">$0</div><div class="note">Selected as active</div></div>
-        <div class="rollup-metric"><div class="kicker"><i style="background:#c9cdd4"></i>Proposed</div><div class="value" id="rollupProposed">$0</div><div class="note">Selected as proposed</div></div>
-        <div class="rollup-metric"><div class="kicker"><i style="background:#0e5a27"></i>Realized</div><div class="value" id="rollupRealized">$0</div><div class="note">Recorded actuals and realization schedule</div></div>
+        <div class="rollup-metric"><div class="kicker"><i style="background:#0a84ff"></i>Active</div><div class="value" id="rollupApproved">$0</div><div class="note">Selected as active</div></div>
+        <div class="rollup-metric"><div class="kicker"><i style="background:#aeaeb2"></i>Proposed</div><div class="value" id="rollupProposed">$0</div><div class="note">Selected as proposed</div></div>
+        <div class="rollup-metric"><div class="kicker"><i style="background:#30a46c"></i>Realized</div><div class="value" id="rollupRealized">$0</div><div class="note">Recorded actuals and realization schedule</div></div>
       </div>
       <div id="rollupEmpty" class="stack-empty" style="display:none"><b>No dated initiatives</b>Add initiative dates to build the portfolio approval outlook.</div>
       <div class="rollup-scroll" id="rollupScroll"><div id="rollupBody"></div></div>
@@ -706,17 +586,17 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
           <div class="note" id="projAvoidanceNote">Planned avoidance</div>
         </div>
         <div class="projection-card">
-          <div class="kicker"><i class="swatch" style="background:linear-gradient(90deg,#188038 50%,#2563eb 50%)"></i>Savings + Avoidance</div>
+          <div class="kicker"><i class="swatch" style="background:#2563eb"></i>Savings + Avoidance</div>
           <div class="value" id="projCombined">$0</div>
           <div class="note" id="projCombinedNote">Planned total</div>
         </div>
         <div class="projection-card">
-          <div class="kicker"><i class="swatch" style="background:#475569"></i><span id="projExpectedLabel">Unweighted</span></div>
+          <div class="kicker"><i class="swatch" style="background:#0f766e"></i><span id="projExpectedLabel">Unweighted</span></div>
           <div class="value" id="projExpected">$0</div>
           <div class="note" id="projExpectedNote">Planned value before confidence</div>
         </div>
         <div class="projection-card">
-          <div class="kicker"><i class="swatch" style="background:#0f766e"></i>Annual run-rate</div>
+          <div class="kicker"><i class="swatch" style="background:#d97706"></i>Annual run-rate</div>
           <div class="value" id="projAnnualized">$0</div>
           <div class="note" id="projAnnualizedNote">Annual run-rate of recurring benefits</div>
         </div>
@@ -729,7 +609,6 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
           <div class="projection-inspect" id="projectionInspect"></div>
         </div>
       </div>
-      <div class="fy-phasing-card" id="projFyPhasing" hidden></div>
     </div>
     <!-- STACKED BAR CHART -->
     <div id="stackStage" style="display:none">
@@ -767,21 +646,16 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
       </div>
       <div id="gridBody"></div>
     </div>
-  </main>
+  </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="itemDrawer" aria-hidden="true" role="dialog" aria-label="Edit initiative">
     <div class="drawer-head">
-      <div class="drawer-stepper" role="group" aria-label="Switch initiative">
-        <button class="icon-btn" id="drawerPrev" aria-label="Previous initiative" title="Previous initiative" type="button">‹</button>
-        <button class="icon-btn" id="drawerNext" aria-label="Next initiative" title="Next initiative" type="button">›</button>
-      </div>
       <h3 id="drawerTitle">Edit initiative</h3>
       <button class="icon-btn" id="drawerClose" aria-label="Close drawer" type="button">✕</button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-foot">
-      <span class="drawer-foot-hint">⌘/Ctrl+Enter to save</span>
       <button class="btn btn-quiet" id="drawerDelete" type="button">Delete</button>
       <button class="btn btn-primary" id="drawerDone" type="button">Save changes</button>
     </div>
@@ -789,31 +663,21 @@ button.health-card.active{border-color:var(--accent);background:#eff6ff;box-shad
 
   <div id="toast" class="toast" role="status"></div>
   <div class="pres-controls">
-    <div class="pres-nav" id="presNav" role="group" aria-label="Presentation slides">
-      <button type="button" id="presPrev" aria-label="Previous slide" title="Previous view (←)">‹</button>
-      <button type="button" data-pres-tab="exec">Summary</button>
-      <button type="button" data-pres-tab="rollup">Rollup</button>
-      <button type="button" data-pres-tab="proj">Projection</button>
-      <button type="button" data-pres-tab="stack">Contribution</button>
-      <button type="button" data-pres-tab="road">Roadmap</button>
-      <button type="button" id="presNext" aria-label="Next slide" title="Next view (→)">›</button>
-    </div>
     <button class="btn" id="darkBtn">Dark</button>
     <button class="btn" id="exitPres">Exit · esc</button>
   </div>
 </section>
 
 <div class="tip" id="tip"></div>
-<div class="drag-hud" id="dragHud" aria-hidden="true"></div>
 <datalist id="ownerList"></datalist>
 
 <script>
 "use strict";
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.7.2';
 const DEFAULT_COL_WIDTHS = {name:260,pillar:150,ws:150,start:128,end:128,mile:52,status:118,approval:112,valueType:120,value:120,include:88,realized:90,confidence:88,owner:110};
 const emptyFilters = () => ({q:'',status:'',owner:'',pillarId:'',valueType:''});
 const S = { view:'start', structure:[], items:[], collapsedPillars:{}, fyStart:6, tab:'struct', projectionEnd:null, projectionTarget:'', stretchGoal:'', projectionShowRealized:true,
-  weightConfidence:true, showBaseline:true, roadmapGroup:'structure', roadmapZoom:'standard', roadmapStatusFilter:'',
+  weightConfidence:true, showBaseline:true, roadmapGroup:'structure',
   filters:emptyFilters(), tableDensity:'comfortable', colWidths:{...DEFAULT_COL_WIDTHS},
   scenarios:[], baseline:null, activeScenarioId:null, drawerId:null, drawerDirty:false, drawerReturnFocus:null,
   history:[], future:[], presenting:false, dark:false, fileName:null,
@@ -822,24 +686,14 @@ const S = { view:'start', structure:[], items:[], collapsedPillars:{}, fyStart:6
 const APPROVAL_STATES = ['Approved','Proposed'];
 const VALUE_TYPES = ['Savings','Avoidance'];
 const CONFIDENCE_PRESETS = [{label:'High',pct:100},{label:'Med',pct:70},{label:'Low',pct:40}];
-const PRES_TABS = ['exec','rollup','proj','stack','road'];
 const $ = id => document.getElementById(id);
 const MS_DAY = 86400000;
-function safeUUID(){
-  if(typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')return crypto.randomUUID();
-  const b=new Uint8Array(16);
-  if(typeof crypto!=='undefined'&&typeof crypto.getRandomValues==='function')crypto.getRandomValues(b);
-  else for(let i=0;i<16;i++)b[i]=Math.floor(Math.random()*256);
-  b[6]=(b[6]&0x0f)|0x40; b[8]=(b[8]&0x3f)|0x80;
-  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
-  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
-}
-const uid = p => p+'_'+safeUUID();
+const uid = p => p+'_'+crypto.randomUUID();
 /* @include finance.js */
 
 /* ---------- date helpers (unit-tested) ---------- */
 function utc(y,m,d){ return new Date(Date.UTC(y,m,d)); }
-function serialToDate(n){ const d=new Date(Math.round((n-25569)*MS_DAY)); return utc(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()); }
+function serialToDate(n){ return new Date(Math.round((n-25569)*MS_DAY)); }
 function addDays(d,n){ return new Date(d.getTime()+n*MS_DAY); }
 function isoDate(d){ return d instanceof Date&&Number.isFinite(d.getTime()) ? d.toISOString().slice(0,10) : ''; }
 function fmtDate(d){ return d ? d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}) : ''; }
@@ -860,17 +714,17 @@ function parseAnyDate(v,which,fyStart){
   const checked=(y,m,d)=>{const out=utc(y,m-1,d);return out.getUTCFullYear()===y&&out.getUTCMonth()===m-1&&out.getUTCDate()===d?out:null;};
   let m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s); if(m)return checked(+m[1],+m[2],+m[3]);
   m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(s); if(m){let y=+m[3];if(y<100)y+=2000;return checked(y,+m[1],+m[2]);}
-  const t=Date.parse(s); if(!isNaN(t)){const d=new Date(t);return utc(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());}
+  const t=Date.parse(s); if(!isNaN(t)){const d=new Date(t);return utc(d.getFullYear(),d.getMonth(),d.getDate());}
   return null;
 }
 function parseMoney(v){
   if(typeof v==='number')return Number.isFinite(v)?v:'';
   if(typeof v!=='string')return'';
   let s=v.trim();if(!s)return'';
-  const neg=/^\(.*\)$/.test(s);if(neg){s=s.slice(1,-1).trim();if(/^[+-]/.test(s))return'';}
-  const m=/^\$?\s*([+-]?(?:\d{1,3}(?:,\d{3})+|\d+|)(?:\.\d+)?)\s*([kmbt])?$/i.exec(s);
+  const neg=/^\(.*\)$/.test(s);if(neg)s=s.slice(1,-1).trim();
+  const m=/^\$?\s*([+-]?(?:\d{1,3}(?:,\d{3})+|\d+|)(?:\.\d+)?)\s*([kmb])?$/i.exec(s);
   if(!m||!m[1]||!/[0-9]/.test(m[1]))return'';
-  const n=Number(m[1].replaceAll(',',''))*({k:1e3,m:1e6,b:1e9,t:1e12}[m[2]?.toLowerCase()]||1);
+  const n=Number(m[1].replaceAll(',',''))*({k:1e3,m:1e6,b:1e9}[m[2]?.toLowerCase()]||1);
   return Number.isFinite(n)?(neg?-n:n):'';
 }
 function fmtMoney(v){ return fmtMoneyExact(v); }
@@ -1084,8 +938,7 @@ function resetProject(){
   S.weightConfidence=true; S.showBaseline=true; S.roadmapGroup='structure'; S.fyStart=6; S.colWidths={...DEFAULT_COL_WIDTHS};
   S.filters=emptyFilters(); S.tableDensity='comfortable';
   S.scenarios=[]; S.baseline=null; S.activeScenarioId=null; S.drawerId=null; S.drawerDirty=false;
-  S.deletedIds=[];S.deletedStructureIds=[];S.editDrafts={};S.drawerDraft=null;S.workingDraft=null;S.workspace={};S.asOfDate='';S.projectId=safeUUID();
-  S.roadmapStatusFilter=''; S.roadmapZoom='standard';
+  S.deletedIds=[];S.deletedStructureIds=[];S.editDrafts={};S.drawerDraft=null;S.workingDraft=null;S.workspace={};S.asOfDate='';S.projectId=crypto.randomUUID();
   S.brand={};S.exportPrefs={};S.fileName=DEFAULT_PROJECT_NAME;
 }
 $('btnBlank').onclick = () => { clearErr(); resetProject(); enterStudio(); };
@@ -1183,14 +1036,9 @@ function renderAll(opts={}){ if(S.view!=='studio')return;
   const undated=S.items.filter(isUndated).length;
   $('roadMeta').textContent=`${countLabel(S.items.length,'initiative')} · ${undated} undated · ${asOfLabel()}`;
   if(S.tab==='road'||S.presenting)renderLegendTotals();
-  syncPresNav();
   refreshWorkspace();
   syncExportControls();
   scheduleSave();
-}
-function syncPresNav(){
-  const nav=$('presNav'); if(!nav)return;
-  nav.querySelectorAll('[data-pres-tab]').forEach(b=>b.classList.toggle('on',b.dataset.presTab===S.tab));
 }
 function countLabel(n,noun){ return `${n} ${n===1?noun:noun+'s'}`; }
 function asOfLabel(){ return `As of ${fmtDate(reportingDate())}`; }
@@ -1368,12 +1216,12 @@ function projectionInspectHtml(point,items){
 function bindProjectionInspect(svg,data,X,Y){
   const inspect=$('projectionInspect'); if(!svg||!inspect||!data.points.length)return;
   let current=null;
-  const setPoint=pt=>{ if(pt===current)return; current=pt; const dIso=isoDate(pt.date); inspect.dataset.date=dIso; inspect.innerHTML=projectionInspectHtml(pt,data.items);
+  const setPoint=pt=>{ if(pt===current)return; current=pt; inspect.innerHTML=projectionInspectHtml(pt,data.items);
     svg.querySelector('#projectionHoverLine')?.setAttribute('x1',X(pt.date));
     svg.querySelector('#projectionHoverLine')?.setAttribute('x2',X(pt.date));
-    const combined=svg.querySelector('#projectionHoverCombined'); if(combined){combined.setAttribute('cx',X(pt.date));combined.setAttribute('cy',Y(pt.Combined));combined.dataset.date=dIso;}
-    const savings=svg.querySelector('#projectionHoverSavings'); if(savings){savings.setAttribute('cx',X(pt.date));savings.setAttribute('cy',Y(pt.Savings));savings.dataset.date=dIso;}
-    const realized=svg.querySelector('#projectionHoverRealized'); if(realized){realized.setAttribute('cx',X(pt.date));realized.setAttribute('cy',Y(pt.Realized));realized.dataset.date=dIso;}
+    const combined=svg.querySelector('#projectionHoverCombined'); if(combined){combined.setAttribute('cx',X(pt.date));combined.setAttribute('cy',Y(pt.Combined));}
+    const savings=svg.querySelector('#projectionHoverSavings'); if(savings){savings.setAttribute('cx',X(pt.date));savings.setAttribute('cy',Y(pt.Savings));}
+    const realized=svg.querySelector('#projectionHoverRealized'); if(realized){realized.setAttribute('cx',X(pt.date));realized.setAttribute('cy',Y(pt.Realized));}
   };
   setPoint(data.points[data.points.length-1]);
   const move=e=>{ const r=svg.getBoundingClientRect(), viewX=(e.clientX-r.left)*(svg.viewBox.baseVal.width/r.width);
@@ -1439,21 +1287,7 @@ function renderProjection(){
   const undated=S.items.filter(it=>isIncludedInTotals(it)&&itemValue(it)>0&&isUndated(it)).length;
   $('projMeta').textContent=`${countLabel(data.items.length,'dated financial initiative')}${undated?` · ${undated} undated not projected`:''} · through ${fmtDate(end)} · ${asOfLabel()}`;
   const drivers=projectionDrivers(data.items,end);
-  $('projectionDrivers').innerHTML=drivers.length?drivers.map(d=>`<button type="button" class="driver-row" data-driver-id="${esc(d.item.id)}"><div><div class="driver-name">${esc(d.item.name)}</div><div class="driver-meta">${esc(d.type)}${d.realized?` · Realized ${esc(fmtMoneyShort(d.realized))}`:''}${d.item.confidence!=null&&parseConfidence(d.item.confidence)<100?` · ${esc(fmtConfidence(d.item.confidence))} conf`:''}</div></div><div class="driver-value">${esc(fmtMoneyShort(d.value))}</div></button>`).join(''):`<div class="empty-note" style="padding:20px 0">No contributing initiatives by this date.</div>`;
-  $('projectionDrivers').querySelectorAll('[data-driver-id]').forEach(btn=>{btn.onclick=()=>{if(!S.presenting)openDrawer(btn.dataset.driverId);};});
-  const fyCard=$('projFyPhasing');
-  if(fyCard){
-    const fyRows=typeof fiscalYearPhasing==='function'?fiscalYearPhasing(S.items,S.fyStart):[];
-    if(fyRows.length){
-      const sum=k=>fyRows.reduce((s,r)=>s+(r[k]||0),0);
-      const hasCost=fyRows.some(r=>(r.cost||0)>0);
-      fyCard.hidden=false;
-      fyCard.innerHTML=`<div class="fy-phasing-head"><h3>In-Year Fiscal Phasing</h3><span>Prorated included planned value across fiscal years (unweighted)</span></div>
-        <div class="fy-phasing-scroll"><table class="fy-phasing-table"><thead><tr><th>Fiscal year</th><th>Savings</th><th>Avoidance</th><th>Total</th><th>Realized</th>${hasCost?'<th>Cost</th><th>Net</th>':''}</tr></thead>
-        <tbody>${fyRows.map(r=>`<tr><th scope="row">${esc(r.label)}</th><td>${esc(fmtMoneyShort(r.savings))}</td><td>${esc(fmtMoneyShort(r.avoidance))}</td><td>${esc(fmtMoneyShort(r.total))}</td><td>${esc(fmtMoneyShort(r.realized))}</td>${hasCost?`<td>${esc(fmtMoneyShort(r.cost))}</td><td>${esc(fmtMoneyShort(r.net))}</td>`:''}</tr>`).join('')}
-        <tr class="fy-total-row"><th scope="row">Total</th><td>${esc(fmtMoneyShort(sum('savings')))}</td><td>${esc(fmtMoneyShort(sum('avoidance')))}</td><td>${esc(fmtMoneyShort(sum('total')))}</td><td>${esc(fmtMoneyShort(sum('realized')))}</td>${hasCost?`<td>${esc(fmtMoneyShort(sum('cost')))}</td><td>${esc(fmtMoneyShort(sum('net')))}</td>`:''}</tr></tbody></table></div>`;
-    } else { fyCard.hidden=true; fyCard.innerHTML=''; }
-  }
+  $('projectionDrivers').innerHTML=drivers.length?drivers.map(d=>`<div class="driver-row"><div><div class="driver-name">${esc(d.item.name)}</div><div class="driver-meta">${esc(d.type)}${d.realized?` · Realized ${esc(fmtMoneyShort(d.realized))}`:''}${d.item.confidence!=null&&parseConfidence(d.item.confidence)<100?` · ${esc(fmtConfidence(d.item.confidence))} conf`:''}</div></div><div class="driver-value">${esc(fmtMoneyShort(d.value))}</div></div>`).join(''):`<div class="empty-note" style="padding:20px 0">No contributing initiatives by this date.</div>`;
   $('projectionInspect').innerHTML='';
   const body=$('projectionBody');
   if(!data.items.length){
@@ -1468,39 +1302,32 @@ function renderProjection(){
   const span=Math.max(1,data.axis.end-data.axis.start);
   const X=d=>L+((d-data.axis.start)/span)*PW;
   const Y=v=>T+PH-(v/maxY)*PH;
-  const dark=!!(S.presenting&&S.dark);
-  const svgBg=dark?'#141417':'#fff', svgInk=dark?'#f5f5f7':'#1d1d1f', svgMuted=dark?'#b0b0b8':'#59595e', svgGrid=dark?'rgba(255,255,255,.1)':'rgba(0,0,0,.07)', svgAxis=dark?'rgba(255,255,255,.22)':'rgba(0,0,0,.18)';
-  let svg=`<div class="projection-legend"><span><i style="background:#188038"></i>Savings only</span><span><i style="background:#2563eb"></i>Savings + Avoidance</span><span><i style="background:rgba(37,99,235,.18);height:8px"></i>Avoidance lift</span>${S.projectionShowRealized!==false?`<span><i style="background:${svgMuted}"></i>Realized</span>`:''}${baseline?`<span><i style="background:${svgMuted};height:2px"></i>Baseline</span>`:''}${target!==''?'<span><i style="background:#d97706"></i>Goal</span>':''}</div>`;
+  let svg=`<div class="projection-legend"><span><i style="background:#188038"></i>Savings only</span><span><i style="background:#2563eb"></i>Savings + Avoidance</span><span><i style="background:rgba(37,99,235,.18);height:8px"></i>Avoidance lift</span>${S.projectionShowRealized!==false?'<span><i style="background:#8e8e93"></i>Realized</span>':''}${baseline?'<span><i style="background:#a1a1a6;height:2px"></i>Baseline</span>':''}${target!==''?'<span><i style="background:#d97706"></i>Goal</span>':''}</div>`;
   svg+=`<svg id="projectionSvg" class="projection-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Projected Savings and Avoidance chart" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif">`;
-  svg+=`<rect width="${W}" height="${H}" fill="${svgBg}"/>`;
-  axisY.ticks.forEach(v=>{ const y=Y(v); svg+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${svgGrid}"/>`;
-    svg+=`<text x="${L-12}" y="${y+4}" text-anchor="end" font-size="11" fill="${svgMuted}">${esc(fmtMoneyShort(v))}</text>`; });
+  svg+=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  axisY.ticks.forEach(v=>{ const y=Y(v); svg+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="rgba(0,0,0,.07)"/>`;
+    svg+=`<text x="${L-12}" y="${y+4}" text-anchor="end" font-size="11" fill="#6e6e73">${esc(fmtMoneyShort(v))}</text>`; });
   for(let q=quarterStart(data.axis.start,S.fyStart); q<=data.axis.end; q=nextQuarter(q)){
     const x=X(q), fq=fqOf(q,S.fyStart);
     const annual=fq.q===1||q.getTime()===quarterStart(data.axis.start,S.fyStart).getTime();
-    svg+=`<line x1="${x}" y1="${annual?T:T+PH-7}" x2="${x}" y2="${T+PH}" stroke="${svgGrid}"/>`;
-    if(annual){ svg+=`<text x="${x+4}" y="${H-28}" font-size="11" fill="${svgMuted}">Q${fq.q}</text>`;
-      svg+=`<text x="${x+4}" y="${H-13}" font-size="10" font-weight="600" fill="${svgMuted}">${fyLabel(fq.fy)}</text>`; }
+    svg+=`<line x1="${x}" y1="${annual?T:T+PH-7}" x2="${x}" y2="${T+PH}" stroke="rgba(0,0,0,${annual?'.055':'.08'})"/>`;
+    if(annual){ svg+=`<text x="${x+4}" y="${H-28}" font-size="11" fill="#6e6e73">Q${fq.q}</text>`;
+      svg+=`<text x="${x+4}" y="${H-13}" font-size="10" font-weight="600" fill="#aeaeb2">${fyLabel(fq.fy)}</text>`; }
   }
-  svg+=`<line x1="${L}" y1="${T+PH}" x2="${W-R}" y2="${T+PH}" stroke="${svgAxis}"/>`;
-  const ty=target!==''?Y(target):null;
-  if(target!==''){ svg+=`<line id="projectionTargetLine" x1="${L}" y1="${ty}" x2="${W-R}" y2="${ty}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 7"/><text x="${W-R}" y="${Math.max(14,ty-6)}" text-anchor="end" font-size="11" font-weight="650" fill="${dark?'#fbbf24':'#b45309'}">Goal ${esc(fmtMoneyShort(target))}</text>`; }
-  if(baseline&&baseline.points.length)svg+=`<path data-series="baseline" d="${projectionPath(baseline.points,'Combined',X,Y)}" fill="none" stroke="${svgMuted}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>`;
-  svg+=`<path data-series="avoidance-band" d="${projectionBandPath(data.points,X,Y)}" fill="rgba(37,99,235,${dark?'.22':'.12'})" stroke="none"/>`;
-  svg+=`<path data-series="combined" d="${projectionPath(data.points,'Combined',X,Y)}" fill="none" stroke="${dark?'#60a5fa':'#2563eb'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-  svg+=`<path data-series="savings" d="${projectionPath(data.points,'Savings',X,Y)}" fill="none" stroke="${dark?'#34d399':'#188038'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-  if(S.projectionShowRealized!==false)svg+=`<path data-series="realized" d="${projectionPath(data.points,'Realized',X,Y)}" fill="none" stroke="${svgMuted}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>`;
+  svg+=`<line x1="${L}" y1="${T+PH}" x2="${W-R}" y2="${T+PH}" stroke="rgba(0,0,0,.18)"/>`;
+  if(target!==''){ const ty=Y(target); svg+=`<line id="projectionTargetLine" x1="${L}" y1="${ty}" x2="${W-R}" y2="${ty}" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 7"/><text x="${W-R}" y="${ty-6}" text-anchor="end" font-size="11" font-weight="650" fill="#b45309">Goal ${esc(fmtMoneyShort(target))}</text>`; }
+  if(baseline&&baseline.points.length)svg+=`<path data-series="baseline" d="${projectionPath(baseline.points,'Combined',X,Y)}" fill="none" stroke="#a1a1a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>`;
+  svg+=`<path data-series="avoidance-band" d="${projectionBandPath(data.points,X,Y)}" fill="rgba(37,99,235,.12)" stroke="none"/>`;
+  svg+=`<path data-series="combined" d="${projectionPath(data.points,'Combined',X,Y)}" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg+=`<path data-series="savings" d="${projectionPath(data.points,'Savings',X,Y)}" fill="none" stroke="#188038" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(S.projectionShowRealized!==false)svg+=`<path data-series="realized" d="${projectionPath(data.points,'Realized',X,Y)}" fill="none" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>`;
   const last=data.points[data.points.length-1];
-  svg+=`<circle cx="${X(last.date)}" cy="${Y(last.Combined)}" r="4.5" fill="${dark?'#60a5fa':'#2563eb'}"/><circle cx="${X(last.date)}" cy="${Y(last.Savings)}" r="4" fill="${dark?'#34d399':'#188038'}"/>`;
-  svg+=`<line id="projectionHoverLine" x1="${X(last.date)}" y1="${T}" x2="${X(last.date)}" y2="${T+PH}" stroke="${svgAxis}" stroke-width="1"/><circle id="projectionHoverCombined" cx="${X(last.date)}" cy="${Y(last.Combined)}" r="5.5" fill="${svgBg}" stroke="${dark?'#60a5fa':'#2563eb'}" stroke-width="2"/><circle id="projectionHoverSavings" cx="${X(last.date)}" cy="${Y(last.Savings)}" r="5" fill="${svgBg}" stroke="${dark?'#34d399':'#188038'}" stroke-width="2"/>`;
-  if(S.projectionShowRealized!==false)svg+=`<circle id="projectionHoverRealized" cx="${X(last.date)}" cy="${Y(last.Realized)}" r="4.5" fill="${svgBg}" stroke="${svgMuted}" stroke-width="2"/>`;
-  // Avoid right-edge collisions between Combined, Savings, and Goal labels.
-  let combY=Math.max(16,Y(last.Combined)-10), savY=Math.min(T+PH-4,Y(last.Savings)+18);
-  if(ty!=null&&Math.abs(combY-(ty-6))<16)combY=Math.min(T+PH-20,combY+22);
-  if(Math.abs(savY-combY)<16)savY=Math.min(T+PH-4,combY+16);
-  svg+=`<text x="${W-R}" y="${combY}" text-anchor="end" font-size="12" font-weight="650" fill="${dark?'#60a5fa':'#2563eb'}">${esc(fmtMoneyShort(last.Combined))}</text>`;
-  if(Math.abs(last.Combined-last.Savings)>=.01)svg+=`<text x="${W-R}" y="${savY}" text-anchor="end" font-size="12" font-weight="650" fill="${dark?'#34d399':'#188038'}">${esc(fmtMoneyShort(last.Savings))}</text>`;
-  svg+=`<text x="${W-R}" y="${H-13}" text-anchor="end" font-size="10" font-weight="600" fill="${svgMuted}">${esc(fmtDate(end))}</text>`;
+  svg+=`<circle cx="${X(last.date)}" cy="${Y(last.Combined)}" r="4.5" fill="#2563eb"/><circle cx="${X(last.date)}" cy="${Y(last.Savings)}" r="4" fill="#188038"/>`;
+  svg+=`<line id="projectionHoverLine" x1="${X(last.date)}" y1="${T}" x2="${X(last.date)}" y2="${T+PH}" stroke="rgba(0,0,0,.18)" stroke-width="1"/><circle id="projectionHoverCombined" cx="${X(last.date)}" cy="${Y(last.Combined)}" r="5.5" fill="#fff" stroke="#2563eb" stroke-width="2"/><circle id="projectionHoverSavings" cx="${X(last.date)}" cy="${Y(last.Savings)}" r="5" fill="#fff" stroke="#188038" stroke-width="2"/>`;
+  if(S.projectionShowRealized!==false)svg+=`<circle id="projectionHoverRealized" cx="${X(last.date)}" cy="${Y(last.Realized)}" r="4.5" fill="#fff" stroke="#8e8e93" stroke-width="2"/>`;
+  svg+=`<text x="${W-R}" y="${Y(last.Combined)-10}" text-anchor="end" font-size="12" font-weight="650" fill="#2563eb">${esc(fmtMoneyShort(last.Combined))}</text>`;
+  svg+=`<text x="${W-R}" y="${Y(last.Savings)+18}" text-anchor="end" font-size="12" font-weight="650" fill="#188038">${esc(fmtMoneyShort(last.Savings))}</text>`;
+  svg+=`<text x="${W-R}" y="${H-13}" text-anchor="end" font-size="10" font-weight="600" fill="#aeaeb2">${esc(fmtDate(end))}</text>`;
   svg+=`</svg>`;
   body.innerHTML=svg;
   bindProjectionInspect($('projectionSvg'),data,X,Y);
@@ -1529,45 +1356,21 @@ function renderStackedChart(bodyId,svgId,series,data,emptyTitle){
     body.innerHTML=`<div class="projection-empty"><b>${esc(emptyTitle)}</b>Add dollar values to initiatives to build this view.</div>`;
     return;
   }
-  const dark=!!(S.presenting&&S.dark);
   const W=300,H=430,T=32,B=40,barX=98,barW=104,barH=H-T-B;
   let y=T+barH, svg=`<svg id="${svgId}" class="stack-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${series==='savings'?'Savings only':'Savings plus Avoidance'} pillar contribution" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif">`;
-  svg+=`<rect width="${W}" height="${H}" fill="${dark?'#141417':'#fff'}"/>`;
-  svg+=`<line x1="${barX-22}" y1="${T+barH}" x2="${barX+barW+22}" y2="${T+barH}" stroke="${dark?'rgba(255,255,255,.2)':'rgba(0,0,0,.14)'}"/>`;
+  svg+=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  svg+=`<line x1="${barX-22}" y1="${T+barH}" x2="${barX+barW+22}" y2="${T+barH}" stroke="rgba(0,0,0,.14)"/>`;
   data.segments.forEach((seg,i)=>{
     const h=Math.max(.5,barH*seg.value/data.total), sy=y-h;
     svg+=`<rect class="stack-segment" data-series="${series}" data-pillar="${esc(seg.p.id)}" x="${barX}" y="${sy}" width="${barW}" height="${h}" fill="#${seg.color}"><title>${esc(stackSegmentLabel(seg))}</title></rect>`;
     if(h>=29)svg+=`<text x="${barX+barW/2}" y="${sy+h/2+4}" text-anchor="middle" font-size="13" font-weight="700" fill="#${inkOn(seg.color)}" pointer-events="none">${esc(fmtPct(seg.pct))}</text>`;
     y=sy;
   });
-  svg+=`<text x="${barX+barW/2}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="${dark?'#f5f5f7':'#1d1d1f'}">${esc(fmtMoneyShort(data.total))}</text>`;
-  svg+=`<text x="${barX+barW/2}" y="${H-10}" text-anchor="middle" font-size="12" fill="${dark?'#b0b0b8':'#59595e'}">${series==='savings'?'Savings only':'Savings + Avoidance'}</text>`;
+  svg+=`<text x="${barX+barW/2}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1d1f">${esc(fmtMoneyShort(data.total))}</text>`;
+  svg+=`<text x="${barX+barW/2}" y="${H-10}" text-anchor="middle" font-size="12" fill="#6e6e73">${series==='savings'?'Savings only':'Savings + Avoidance'}</text>`;
   svg+=`</svg>`;
-  const rows=`<div class="stack-detail">${data.segments.map(seg=>`<button type="button" class="stack-row" data-series="${series}" data-pillar="${esc(seg.p.id)}" aria-label="Inspect ${esc(seg.p.name)} contribution"><i class="stack-swatch" style="background:#${seg.color}"></i><div><div class="stack-name">${esc(seg.p.name)}</div><div class="stack-value">${esc(fmtMoneyShort(seg.value))}</div></div><div class="stack-share">${esc(fmtPct(seg.pct))}</div></button>`).join('')}</div>`;
+  const rows=`<div class="stack-detail">${data.segments.map(seg=>`<div class="stack-row"><i class="stack-swatch" style="background:#${seg.color}"></i><div><div class="stack-name">${esc(seg.p.name)}</div><div class="stack-value">${esc(fmtMoneyShort(seg.value))}</div></div><div class="stack-share">${esc(fmtPct(seg.pct))}</div></div>`).join('')}</div>`;
   body.innerHTML=svg+rows;
-}
-function bindStackCrossHighlight(){
-  const stage=$('stackBody'); if(!stage)return;
-  const setHover=pid=>{
-    stage.querySelectorAll('.stack-segment').forEach(el=>{
-      el.classList.toggle('hl',!!pid&&el.dataset.pillar===pid);
-      el.classList.toggle('dim',!!pid&&el.dataset.pillar!==pid);
-    });
-    stage.querySelectorAll('.stack-row').forEach(el=>el.classList.toggle('hl',!!pid&&el.dataset.pillar===pid));
-  };
-  stage.querySelectorAll('.stack-row,.stack-segment').forEach(el=>{
-    el.addEventListener('pointerenter',()=>setHover(el.dataset.pillar));
-    el.addEventListener('pointerleave',()=>setHover(''));
-    el.addEventListener('focus',()=>setHover(el.dataset.pillar));
-    el.addEventListener('blur',()=>setHover(''));
-  });
-  stage.querySelectorAll('button.stack-row').forEach(btn=>{
-    btn.onclick=()=>{
-      if(typeof openWorkspaceDrilldown==='function'){
-        openWorkspaceDrilldown({title:'Pillar contribution',metric:'planned',pillarId:btn.dataset.pillar,type:btn.dataset.series==='savings'?'Savings':null},btn);
-      }
-    };
-  });
 }
 function renderStackedCharts(){
   const savings=stackedBreakdown('savings'), combined=stackedBreakdown('combined');
@@ -1580,7 +1383,6 @@ function renderStackedCharts(){
   if(empty)return;
   renderStackedChart('stackSavingsBody','stackSavingsSvg','savings',savings,'No Savings values');
   renderStackedChart('stackCombinedBody','stackCombinedSvg','combined',combined,'No Savings or Avoidance values');
-  bindStackCrossHighlight();
 }
 
 /* ============ EXECUTIVE SUMMARY ============ */
@@ -1629,9 +1431,6 @@ function renderExecutiveSummary(){
   $('execApproved').textContent=fmtMoneyShort(t.Approved);
   $('execProposed').textContent=fmtMoneyShort(t.Proposed);
   $('execRealized').textContent=fmtMoneyShort(t.Realized);
-  $('execIdentifiedHero').textContent=gs.set?fmtGoalProgress(total,goal):fmtMoneyShort(total);
-  $('execIdentifiedSub').textContent=gs.set?'identified toward goal':'identified · no goal set';
-  $('execRealizedHero').textContent=gs.set?fmtGoalProgress(t.Realized,goal):fmtMoneyShort(t.Realized);
   $('execTotalNote').textContent=`Savings ${fmtMoneyShort(t.Savings)} · Avoidance ${fmtMoneyShort(t.Avoidance)}`;
   $('execApprovedNote').textContent=`${share(t.Approved)} of portfolio`;
   $('execProposedNote').textContent=`${share(t.Proposed)} of portfolio`;
@@ -1643,103 +1442,58 @@ function renderExecutiveSummary(){
   $('execStretchMetric').hidden=stretch==='';
   $('execStretchAmount').textContent=fmtGoalMoney(stretch);
   $('execStretchProgress').textContent=stretch===''?'':`${fmtGoalProgress(total,stretch)} identified · ${fmtGoalProgress(t.Realized,stretch)} realized`;
-  $('execIdentifiedStretch').hidden=stretch==='';
-  $('execIdentifiedStretch').textContent=stretch===''?'':`${fmtGoalProgress(total,stretch)} of ${fmtGoalMoney(stretch)} stretch goal`;
-  $('execRealizedStretch').hidden=stretch==='';
-  $('execRealizedStretch').textContent=stretch===''?'':`${fmtGoalProgress(t.Realized,stretch)} of stretch goal`;
   $('execHeadline').textContent=goalHeadline(gs);
   const approvedRemaining=t.buckets.approved.Savings+t.buckets.approved.Avoidance;
   const proposedRemaining=t.buckets.proposed.Savings+t.buckets.proposed.Avoidance;
   $('execSubhead').textContent=`${fmtMoneyShort(t.RealizedInPlan)} realized · ${fmtMoneyShort(approvedRemaining)} active remaining · ${fmtMoneyShort(proposedRemaining)} proposed remaining`;
   $('execTrackerTitle').textContent=`How the portfolio builds to ${fmtMoneyShort(total)}`;
-  const healthStrip=$('execHealthStrip');
-  if(healthStrip){
-    if(typeof portfolioHealthSummary==='function'){
-      const h=portfolioHealthSummary(S.items,reportingDate());
-      const hasRisk=h.exposureCount>0;
-      const roiText=h.cost>0?(h.roi!=null?`${fmtMoneyShort(h.cost)} cost · ${Math.round(h.roi*100)}% ROI`:`${fmtMoneyShort(h.cost)} cost`):'No impl. cost entered';
-      healthStrip.innerHTML=`
-        <div class="exec-health-card${hasRisk?' risk-alert':''}"><div class="kicker"><i style="background:${hasRisk?'#b45309':'#188038'}"></i>At Risk / Blocked</div><div class="value">${esc(fmtMoneyShort(h.exposureValue))}</div><div class="note">${hasRisk?`${countLabel(h.exposureCount,'initiative')} exposed (${h.atRiskCount} risk · ${h.blockedCount} blocked)`:'No at-risk or blocked work'}</div></div>
-        <div class="exec-health-card"><div class="kicker"><i style="background:#475569"></i>Expected Value</div><div class="value">${esc(fmtMoneyShort(h.expectedValue))}</div><div class="note">Confidence-weighted portfolio</div></div>
-        <div class="exec-health-card"><div class="kicker"><i style="background:#0e5a27"></i>Net Benefit</div><div class="value">${esc(fmtMoneyShort(h.net))}</div><div class="note">${esc(roiText)}</div></div>
-        <div class="exec-health-card"><div class="kicker"><i style="background:#0f766e"></i>Recurring Run-Rate</div><div class="value">${esc(fmtMoneyShort(h.annualizedRunRate))}</div><div class="note">${esc(fmtMoneyShort(h.recurringValue))} recurring · ${esc(fmtMoneyShort(h.oneTimeValue))} one-time</div></div>`;
-    } else {
-      healthStrip.innerHTML=`
-        <div class="exec-health-card"><div class="kicker"><i style="background:#475569"></i>Expected Value</div><div class="value">${esc(fmtMoneyShort(t.Expected))}</div><div class="note">Confidence-weighted portfolio</div></div>
-        <div class="exec-health-card"><div class="kicker"><i style="background:#0e5a27"></i>Net Benefit</div><div class="value">${esc(fmtMoneyShort(t.Net))}</div><div class="note">${t.Cost>0?`${fmtMoneyShort(t.Cost)} impl. cost`:'No impl. cost entered'}</div></div>`;
-    }
-  }
   $('execEmpty').style.display=total?'none':'';
   $('execTrackerPanel').style.display=total?'':'none';
   if(!total){ $('execTrackerBody').innerHTML=''; $('execBreakdown').innerHTML=''; return; }
 
-  const dark=!!(S.presenting&&S.dark);
-  const trackFill=dark?'#26262c':'#f1f1f3', inkPrimary=dark?'#f5f5f7':'#1d1d1f', inkSecondary=dark?'#b0b0b8':'#59595e';
-  const tickColor=dark?'#8e8e98':'#6c6c72', axisColor=dark?'rgba(255,255,255,.22)':'#c9cdd4';
   const available=$('execTrackerScroll').clientWidth||960, compact=available<700;
-  const W=Math.max(300,available), L=compact?36:54, R=compact?20:34, plotW=W-L-R;
+  const W=Math.max(300,available), H=222, L=compact?40:54, R=compact?20:34, plotW=W-L-R;
   const axisMax=executiveMeasurementMax(total,goal,stretch), X=value=>L+Math.max(0,Math.min(1,value/axisMax))*plotW;
-  const barY=36, barH=52, totalX=X(total);
-  const labelX=(text,x,size=11.5)=>{const half=measureTextPx(text,size,700)/2+4;return Math.max(L+half,Math.min(W-R-half,x));};
-  // Unified bottom-annotation first-fit collision solver for Goal, Current, and Stretch markers.
-  const annotations=[];
-  if(gs.set)annotations.push({kind:'goal',id:'execGoalMarker',value:goal,x:X(goal),text:`${fmtGoalMoney(goal)} ${goal>axisMax?'goal (off scale)':'goal'}`,color:inkPrimary,size:11.5,inScale:goal<=axisMax,dashed:false});
-  if(total<axisMax)annotations.push({kind:'current',id:'',value:total,x:totalX,text:`Current ${fmtMoneyShort(total)}`,color:inkPrimary,size:11,inScale:true,dashed:false});
-  if(stretch)annotations.push({kind:'stretch',id:'execStretchMarker',value:stretch,x:X(stretch),text:`${fmtGoalMoney(stretch)} stretch goal`,color:inkSecondary,size:11.5,inScale:stretch<=axisMax,dashed:true});
-  annotations.forEach(a=>{ a.w=measureTextPx(a.text,a.size,700)+8; a.cx=labelX(a.text,a.x,a.size); a.row=0; });
-  const rowRights=[];
-  [...annotations].sort((a,b)=>a.cx-b.cx||a.x-b.x).forEach(a=>{
-    const left=a.cx-a.w/2, right=a.cx+a.w/2;
-    let r=0;
-    while(r<rowRights.length&&left<rowRights[r]+16)r++;
-    a.row=r; rowRights[r]=right;
-  });
-  const maxRow=annotations.reduce((m,a)=>Math.max(m,a.row),0);
-  const axisY=Math.max(162,barY+barH+48+maxRow*20), H=axisY+34;
-  const markerXs=[];
-  if(gs.set&&goal<=axisMax)markerXs.push(X(goal));
-  if(stretch&&stretch<=axisMax)markerXs.push(X(stretch));
+  const barY=84, barH=58, axisY=174;
   let svg=`<svg id="execTrackerSvg" class="exec-tracker-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(gs.set?`Portfolio dollar tracker toward ${fmtMoneyShort(goal)}`:'Portfolio dollar tracker, no goal set')}" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif">`;
   svg+=`<defs><clipPath id="execBarClip"><rect x="${L}" y="${barY}" width="${plotW}" height="${barH}" rx="11"/></clipPath></defs>`;
-  svg+=`<rect x="${L}" y="${barY}" width="${plotW}" height="${barH}" rx="11" fill="${trackFill}"/>`;
+  svg+=`<rect x="${L}" y="${barY}" width="${plotW}" height="${barH}" rx="11" fill="#f1f1f3"/>`;
   let cursor=0;
   data.segments.forEach(segment=>{
     const x=X(cursor), width=Math.max(0,X(cursor+segment.value)-x), shown=Math.min(segment.value,axisMax-cursor), ink=segment.stage==='proposed'?'#1d1d1f':'#fff';
     const tip=`${segment.name} · ${segment.type}\n${fmtMoneyShort(segment.value)} · ${share(segment.value)} of portfolio`;
     svg+=`<rect class="exec-segment" data-stage="${segment.stage}" data-type="${segment.type}" data-value="${segment.value}" x="${x}" y="${barY}" width="${width}" height="${barH}" fill="${segment.color}" clip-path="url(#execBarClip)"><title>${esc(tip)}</title></rect>`;
-    const fullLabel=`${segment.type} ${fmtMoneyShort(shown)}`, shortLabel=fmtMoneyShort(shown);
-    // Place segment text only in the widest gap between marker lines; fall back to compact $ label on narrower spans.
-    const cuts=markerXs.filter(mx=>mx>x+4&&mx<x+width-4).sort((a,b)=>a-b);
-    const edges=[x,...cuts,x+width];
-    let bestStart=x,bestW=0;
-    for(let i=0;i<edges.length-1;i++){const wGap=edges[i+1]-edges[i];if(wGap>bestW){bestW=wGap;bestStart=edges[i];}}
-    const chosen=shown>0?(bestW>=measureTextPx(fullLabel,11,700)+12?fullLabel:bestW>=measureTextPx(shortLabel,11,700)+10?shortLabel:''):'';
-    if(chosen)svg+=`<text x="${bestStart+bestW/2}" y="${barY+barH/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${ink}" pointer-events="none">${esc(chosen)}</text>`;
+    const label=`${segment.type} ${fmtMoneyShort(shown)}`;
+    if(shown>0&&width>=measureTextPx(label,11,700)+12)svg+=`<text x="${x+width/2}" y="${barY+34}" text-anchor="middle" font-size="11" font-weight="700" fill="${ink}" pointer-events="none">${esc(label)}</text>`;
     cursor+=segment.value;
   });
   let stageCursor=0;
   ['realized','approved','proposed'].forEach(stage=>{
     const value=t.buckets[stage].Savings+t.buckets[stage].Avoidance, x1=X(stageCursor), x2=X(stageCursor+value), shown=Math.min(value,axisMax-stageCursor);
     const label=`${EXEC_STAGE_NAMES[stage]} · ${fmtMoneyShort(shown)}`;
-    if(shown>0&&x2-x1>=measureTextPx(label,11,650)+10)svg+=`<text x="${(x1+x2)/2}" y="${barY-11}" text-anchor="middle" font-size="11" font-weight="650" fill="${inkSecondary}">${esc(label)}</text>`;
+    if(shown>0&&x2-x1>=measureTextPx(label,11,650)+10)svg+=`<text x="${(x1+x2)/2}" y="${barY-15}" text-anchor="middle" font-size="11" font-weight="650" fill="#6e6e73">${esc(label)}</text>`;
     stageCursor+=value;
   });
-  annotations.forEach(a=>{
-    const ly=barY+barH+24+(a.row*20);
-    if(a.kind==='current'){
-      svg+=`<line x1="${a.x}" y1="${barY+barH}" x2="${a.x}" y2="${ly-12}" stroke="${a.color}" stroke-width="1.5" stroke-opacity=".75"/>`;
-      svg+=`<text x="${a.cx}" y="${ly}" text-anchor="middle" font-size="${a.size}" font-weight="700" fill="${a.color}">${esc(a.text)}</text>`;
-    } else {
-      const marker=a.inScale?`<line x1="${a.x}" y1="${barY-4}" x2="${a.x}" y2="${ly-12}" stroke="${a.color}" stroke-width="${a.row?1.5:2}"${a.dashed?' stroke-dasharray="5 4"':''}/><path d="M ${a.x-4.5} ${barY-4} L ${a.x+4.5} ${barY-4} L ${a.x} ${barY+2} Z" fill="${a.color}"/>`:'';
-      svg+=`<g id="${a.id}" data-goal="${a.value}">${marker}<text x="${a.cx}" y="${ly}" text-anchor="middle" font-size="${a.size}" font-weight="700" fill="${a.color}">${esc(a.text)}</text></g>`;
-    }
+  const totalX=X(total);
+  const labelX=(text,x,size=12)=>{const half=measureTextPx(text,size,750)/2+4;return Math.max(half,Math.min(W-half,x));};
+  const targets=[];
+  if(gs.set)targets.push({id:'execGoalMarker',value:goal,label:goal>axisMax?'goal (off scale)':'goal',color:'#1d1d1f',y:stretch?18:25});
+  if(stretch)targets.push({id:'execStretchMarker',value:stretch,label:'stretch goal',color:'#5d6168',y:gs.set?40:25});
+  targets.forEach(target=>{
+    const x=X(target.value),label=`${fmtGoalMoney(target.value)} ${target.label}`,top=targets.length>1?55:36;
+    const marker=target.value<=axisMax?`<line x1="${x}" y1="${top}" x2="${x}" y2="${barY+barH+18}" stroke="${target.color}" stroke-width="2"${target.id==='execStretchMarker'?' stroke-dasharray="5 4"':''}/><path d="M ${x-5} ${top} L ${x+5} ${top} L ${x} ${top+7} Z" fill="${target.color}"/>`:'';
+    svg+=`<g id="${target.id}" data-goal="${target.value}">${marker}<text x="${labelX(label,x)}" y="${target.y}" text-anchor="middle" font-size="12" font-weight="750" fill="${target.color}">${esc(label)}</text></g>`;
   });
+  if(total<axisMax){
+    const label=`Current ${fmtMoneyShort(total)}`;
+    svg+=`<line x1="${totalX}" y1="${barY+barH}" x2="${totalX}" y2="${barY+barH+11}" stroke="#1d1d1f" stroke-width="2"/><text x="${labelX(label,totalX,11)}" y="${barY+barH+27}" text-anchor="middle" font-size="11" font-weight="700" fill="#1d1d1f">${esc(label)}</text>`;
+  }
   const tickCount=compact?2:4;
   for(let i=0;i<=tickCount;i++){ const value=axisMax*i/tickCount, x=X(value);
     const label=stretch&&i===tickCount?fmtGoalMoney(stretch):fmtMoneyShort(value);
-    svg+=`<line x1="${x}" y1="${axisY-5}" x2="${x}" y2="${axisY}" stroke="${tickColor}"/><text x="${labelX(label,x,10.5)}" y="${axisY+17}" text-anchor="middle" font-size="10.5" fill="${inkSecondary}">${esc(label)}</text>`;
+    svg+=`<line x1="${x}" y1="${axisY-5}" x2="${x}" y2="${axisY}" stroke="#aeaeb2"/><text x="${labelX(label,x,10.5)}" y="${axisY+17}" text-anchor="middle" font-size="10.5" fill="#6e6e73">${esc(label)}</text>`;
   }
-  svg+=`<line x1="${L}" y1="${axisY}" x2="${W-R}" y2="${axisY}" stroke="${axisColor}"/></svg>`;
+  svg+=`<line x1="${L}" y1="${axisY}" x2="${W-R}" y2="${axisY}" stroke="#d1d1d6"/></svg>`;
   $('execTrackerBody').innerHTML=svg;
 
   const groupHtml=(stage,label)=>{ const rows=data.segments.filter(segment=>segment.stage===stage), value=rows.reduce((sum,row)=>sum+row.value,0);
@@ -1810,86 +1564,58 @@ function renderPortfolioRollup(){
   const H=top+data.groups.length*groupH+18;
   const span=data.axisEnd-data.axisStart;
   const X=date=>L+Math.max(0,Math.min(1,(date-data.axisStart)/span))*plotW;
-  const dark=!!(S.presenting&&S.dark);
-  const rBg=dark?'#141417':'#fff', rBand=dark?'#1a1a1f':'#fafafa', rHair=dark?'rgba(255,255,255,.12)':'#e5e5ea', rInk=dark?'#f5f5f7':'#1d1d1f', rMuted=dark?'#b0b0b8':'#59595e';
   let svg=`<svg id="rollupSvg" class="rollup-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Portfolio approval rollup by pillar and fiscal year" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif">`;
-  svg+=`<rect width="${W}" height="${H}" fill="${rBg}"/>`;
-  svg+=`<circle cx="24" cy="20" r="4" fill="${dark?'#64748b':'#33415c'}"/><text x="34" y="24" font-size="11" fill="${rMuted}">Active</text>`;
-  svg+=`<circle cx="100" cy="20" r="4" fill="#c9cdd4" stroke="#8e8e93" stroke-width="1"/><text x="110" y="24" font-size="11" fill="${rMuted}">Proposed</text>`;
-  svg+=`<circle cx="192" cy="20" r="4" fill="${dark?'#e5e5ea':'#1d1d1f'}"/><text x="202" y="24" font-size="11" fill="${rMuted}">Realized share</text>`;
+  svg+=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  svg+=`<circle cx="24" cy="20" r="4" fill="#0a84ff"/><text x="34" y="24" font-size="11" fill="#6e6e73">Active</text>`;
+  svg+=`<circle cx="108" cy="20" r="4" fill="#aeaeb2"/><text x="118" y="24" font-size="11" fill="#6e6e73">Proposed</text>`;
+  svg+=`<circle cx="196" cy="20" r="4" fill="#30a46c"/><text x="206" y="24" font-size="11" fill="#6e6e73">Realized share</text>`;
   data.years.forEach((year,index)=>{
     const x=X(year), next=X(utc(year.getUTCFullYear()+1,year.getUTCMonth(),1));
-    if(index%2===1)svg+=`<rect x="${x}" y="${top}" width="${next-x}" height="${H-top}" fill="${rBand}"/>`;
-    svg+=`<line x1="${x}" y1="36" x2="${x}" y2="${H}" stroke="${rHair}"/>`;
-    svg+=`<text x="${(x+next)/2}" y="29" text-anchor="middle" font-size="12" font-weight="650" fill="${rInk}">${esc(data.fyName(year))}</text>`;
+    if(index%2===1)svg+=`<rect x="${x}" y="${top}" width="${next-x}" height="${H-top}" fill="#fafafa"/>`;
+    svg+=`<line x1="${x}" y1="36" x2="${x}" y2="${H}" stroke="#e5e5ea"/>`;
+    svg+=`<text x="${(x+next)/2}" y="29" text-anchor="middle" font-size="12" font-weight="650" fill="#1d1d1f">${esc(data.fyName(year))}</text>`;
   });
-  svg+=`<line x1="${W-R}" y1="36" x2="${W-R}" y2="${H}" stroke="${rHair}"/>`;
+  svg+=`<line x1="${W-R}" y1="36" x2="${W-R}" y2="${H}" stroke="#e5e5ea"/>`;
 
   let y=top;
   data.groups.forEach((group,groupIndex)=>{
     const approved=group.summary.Approved, proposed=group.summary.Proposed;
     svg+=`<g class="rollup-pillar" data-pillar="${esc(group.p.id)}">`;
-    svg+=`<rect x="0" y="${y}" width="${W}" height="${pillarH}" fill="${dark?(groupIndex%2?'#1d1d22':'#18181d'):(groupIndex%2?'#f8f8fa':'#f4f4f6')}"/>`;
-    svg+=`<text x="24" y="${y+22}" font-size="15" font-weight="700" fill="${rInk}">${esc(fitSvgText(group.p.name,W-48,15,700))}</text>`;
-    svg+=`<text x="24" y="${y+41}" font-size="11" fill="${rMuted}">${approved.count} Active · ${esc(fmtMoneyShort(approved.value))}   ·   ${proposed.count} Proposed · ${esc(fmtMoneyShort(proposed.value))}   ·   Realized · ${esc(fmtMoneyShort(group.summary.realized))}</text>`;
+    svg+=`<rect x="0" y="${y}" width="${W}" height="${pillarH}" fill="${groupIndex%2?'#f8f8fa':'#f4f4f6'}"/>`;
+    svg+=`<text x="24" y="${y+22}" font-size="15" font-weight="700" fill="#1d1d1f">${esc(fitSvgText(group.p.name,W-48,15,700))}</text>`;
+    svg+=`<text x="24" y="${y+41}" font-size="11" fill="#6e6e73">${approved.count} Active · ${esc(fmtMoneyShort(approved.value))}   ·   ${proposed.count} Proposed · ${esc(fmtMoneyShort(proposed.value))}   ·   Realized · ${esc(fmtMoneyShort(group.summary.realized))}</text>`;
     y+=pillarH;
     APPROVAL_STATES.forEach(approval=>{
       const b=group.summary[approval], by=y+14, bh=30;
-      svg+=`<rect x="0" y="${y}" width="${W}" height="${laneH}" fill="${rBg}"/>`;
-      svg+=`<text x="24" y="${y+24}" font-size="10" font-weight="700" letter-spacing=".7" fill="${approval==='Approved'?(dark?'#93c5fd':'#33415c'):rMuted}">${approvalLabel(approval).toUpperCase()}</text>`;
-      svg+=`<text x="24" y="${y+42}" font-size="11" fill="${rMuted}">${b.count} · ${esc(fmtMoneyShort(b.value))}${b.undatedCount?` · ${b.undatedCount} undated ${esc(fmtMoneyShort(b.undated))}`:''}</text>`;
+      svg+=`<rect x="0" y="${y}" width="${W}" height="${laneH}" fill="#fff"/>`;
+      svg+=`<text x="24" y="${y+24}" font-size="10" font-weight="700" letter-spacing=".7" fill="${approval==='Approved'?'#0071e3':'#6e6e73'}">${approvalLabel(approval).toUpperCase()}</text>`;
+      svg+=`<text x="24" y="${y+42}" font-size="11" fill="#626268">${b.count} · ${esc(fmtMoneyShort(b.value))}${b.undatedCount?` · ${b.undatedCount} undated ${esc(fmtMoneyShort(b.undated))}`:''}</text>`;
       if(!b.count){
-        svg+=`<text x="${L+12}" y="${y+33}" font-size="11" fill="${rMuted}">No ${approvalLabel(approval).toLowerCase()} initiatives</text>`;
+        svg+=`<text x="${L+12}" y="${y+33}" font-size="11" fill="#aeaeb2">No ${approvalLabel(approval).toLowerCase()} initiatives</text>`;
       } else if(!b.start){
-        svg+=`<text x="${L+12}" y="${y+33}" font-size="12" fill="${rInk}">${esc(fmtMoneyShort(b.value))} unscheduled · ${countLabel(b.count,'initiative')}</text>`;
+        svg+=`<text x="${L+12}" y="${y+33}" font-size="12" fill="#515154">${esc(fmtMoneyShort(b.value))} unscheduled · ${countLabel(b.count,'initiative')}</text>`;
       } else {
         const sx=X(b.start), ex=X(addDays(b.end,1)), bw=Math.max(8,ex-sx);
-        const base=approval==='Approved'?'#33415c':'#e5e7eb', stroke=approval==='Approved'?(dark?'#64748b':'#33415c'):'#9ca3af';
-        const realizedFill=approval==='Approved'?'#1d1d1f':'#59595e';
+        const base=approval==='Approved'?'#0a84ff':'#e5e5ea', stroke=approval==='Approved'?'#0a84ff':'#aeaeb2';
         const names=b.items.map(it=>it.name).join(', ');
         const tip=`${group.p.name} · ${approvalLabel(approval)}\n${portfolioRollupFullLabel(b)}${b.undatedCount?`\n${b.undatedCount} undated · ${fmtMoneyShort(b.undated)} (not on the timeline)`:''}\nRealized ${fmtMoneyShort(b.realized)} · ${fmtPct(b.realizedPct)} of scheduled value\n${fmtDateRange(b.start,b.end)}\nContributors: ${names}`;
-        svg+=`<rect class="rollup-bar" data-pillar="${esc(group.p.id)}" data-approval="${approval}" data-count="${b.scheduledCount}" data-start-year="${b.start.getUTCFullYear()}" data-end-year="${b.end.getUTCFullYear()}" data-tip="${esc(tip)}" x="${sx}" y="${by}" width="${bw}" height="${bh}" rx="7" fill="${base}" stroke="${stroke}" stroke-width="1"><title>${esc(tip)}</title></rect>`;
+        svg+=`<rect class="rollup-bar" data-pillar="${esc(group.p.id)}" data-approval="${approval}" data-count="${b.scheduledCount}" data-start-year="${b.start.getUTCFullYear()}" data-end-year="${b.end.getUTCFullYear()}" x="${sx}" y="${by}" width="${bw}" height="${bh}" rx="7" fill="${base}" stroke="${stroke}" stroke-width="1"><title>${esc(tip)}</title></rect>`;
         const rw=b.realizedPct>0?Math.max(2,bw*b.realizedPct/100):0;
-        if(rw)svg+=`<rect class="rollup-realized" data-pillar="${esc(group.p.id)}" data-approval="${approval}" data-realized-pct="${b.realizedPct}" x="${sx}" y="${by}" width="${rw}" height="${bh}" rx="7" fill="${realizedFill}" pointer-events="none"/>`;
-        const showRealizedLabel=rw>=76&&bw-rw>=150;
+        if(rw)svg+=`<rect class="rollup-realized" data-pillar="${esc(group.p.id)}" data-approval="${approval}" data-realized-pct="${b.realizedPct}" x="${sx}" y="${by}" width="${rw}" height="${bh}" rx="7" fill="#30a46c" pointer-events="none"/>`;
+        const showRealizedLabel=rw>=72&&bw-rw>=260;
         if(showRealizedLabel)svg+=`<text x="${sx+rw/2}" y="${by+19}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" pointer-events="none">${esc(fmtMoneyShort(b.scheduledRealized))} realized</text>`;
-        // Ensure high WCAG contrast on Proposed light bars: place dark text after any partial realized sliver, or white only when realized fills the bar.
-        const fullRealizedProposed=approval!=='Approved'&&rw>=bw-14;
-        const tx=approval==='Approved'?(showRealizedLabel?sx+rw+10:sx+10):(fullRealizedProposed?sx+10:sx+rw+10);
-        const available=Math.max(0,bw-(tx-sx)-10);
+        const tx=showRealizedLabel?sx+rw+10:sx+10, available=Math.max(0,bw-(tx-sx)-10);
         const visibleLabel=portfolioRollupLabel(b,available);
-        const ink=approval==='Approved'||fullRealizedProposed?'#fff':'#1d1d1f';
+        const ink=approval==='Approved'||!showRealizedLabel&&rw>0?'#fff':'#1d1d1f';
         if(visibleLabel)svg+=`<text x="${tx}" y="${by+19}" font-size="10.5" font-weight="600" fill="${ink}" pointer-events="none">${esc(visibleLabel)}</text>`;
       }
-      svg+=`<line x1="0" y1="${y+laneH}" x2="${W}" y2="${y+laneH}" stroke="${rHair}"/>`;
+      svg+=`<line x1="0" y1="${y+laneH}" x2="${W}" y2="${y+laneH}" stroke="#f1f1f3"/>`;
       y+=laneH;
     });
     svg+=`</g>`;
   });
-  const asOf=reportingDate();
-  if(asOf>=data.axisStart&&asOf<data.axisEnd){
-    const ax=X(asOf), aLabel=`AS OF ${fmtDate(asOf).toUpperCase()}`, alw=measureTextPx(aLabel,9.5,650)+14;
-    svg+=`<line id="rollupAsOfLine" x1="${ax}" y1="36" x2="${ax}" y2="${H}" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-    svg+=`<rect x="${Math.max(L,Math.min(W-R-alw,ax-alw/2))}" y="38" width="${alw}" height="16" rx="8" fill="#0071e3"/>`;
-    svg+=`<text x="${Math.max(L+alw/2,Math.min(W-R-alw/2,ax))}" y="49" text-anchor="middle" font-size="9.5" font-weight="650" fill="#fff">${esc(aLabel)}</text>`;
-  }
   svg+=`</svg>`;
   $('rollupBody').innerHTML=svg;
-  const rollupSvg=$('rollupSvg'), tipEl=$('tip');
-  if(rollupSvg&&tipEl){
-    rollupSvg.addEventListener('pointermove',e=>{
-      const bar=e.target.closest('.rollup-bar[data-tip]');
-      if(!bar){tipEl.style.display='none';return;}
-      const lines=bar.dataset.tip.split('\n');
-      tipEl.innerHTML=`<b>${esc(lines[0]||'')}</b>${lines.slice(1).map((l,i)=>`<div${i===lines.length-2?' class="t2"':''}>${esc(l)}</div>`).join('')}`;
-      tipEl.style.display='block';
-      const r=tipEl.getBoundingClientRect(); let x=e.clientX+14,ty=e.clientY+14;
-      if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;
-      if(ty+r.height>innerHeight-8)ty=e.clientY-r.height-14;
-      tipEl.style.left=x+'px'; tipEl.style.top=ty+'px';
-    });
-    rollupSvg.addEventListener('pointerleave',()=>{tipEl.style.display='none';});
-  }
 }
 
 /* ---------- undo ----------
@@ -1917,26 +1643,12 @@ function pushUndo(){ S.history.push(snapshot()); if(S.history.length>50)S.histor
 function undo(){ if(!S.history.length)return; S.future.push(snapshot()); restore(S.history.pop()); }
 function redo(){ if(!S.future.length)return; S.history.push(snapshot()); restore(S.future.pop()); }
 $('undoBtn').onclick=undo; $('redoBtn').onclick=redo;
-document.addEventListener('keydown',e=>{
-  const m=e.metaKey||e.ctrlKey;
-  const inField=!!e.target.closest?.('input,select,textarea,[contenteditable="true"]');
-  const hasDialog=!!document.querySelector('dialog[open]');
-  if(m&&e.key.toLowerCase()==='s'&&S.view==='studio'){
-    e.preventDefault(); downloadProjectFile(); return;
-  }
-  if(m){
-    if(inField||S.drawerId||S.presenting||hasDialog)return;
-    const key=e.key.toLowerCase();
-    if(key==='z'){e.preventDefault();e.shiftKey?redo():undo();}
-    else if(key==='y'){e.preventDefault();redo();}
-    return;
-  }
-  if(e.key==='/'&&!e.altKey&&!inField&&!S.drawerId&&!S.presenting&&!hasDialog&&S.view==='studio'){
-    e.preventDefault();
-    if(S.tab!=='data')setTab('data');
-    if(S.workspace?.reviewOpen){S.workspace.reviewOpen=false;renderWorkspaceReview();renderGrid();}
-    const search=$('filterSearch'); if(search){search.focus();search.select();}
-  }
+document.addEventListener('keydown',e=>{ const m=e.metaKey||e.ctrlKey;
+  if(!m)return;
+  if(e.target.closest?.('input,select,textarea,[contenteditable="true"]'))return;
+  const key=e.key.toLowerCase();
+  if(key==='z'){e.preventDefault();e.shiftKey?redo():undo();}
+  else if(key==='y'){e.preventDefault();redo();}
 });
 
 /* ============ STRUCTURE OUTLINE ============ */
@@ -2106,25 +1818,10 @@ function healthSummary(){
 function renderHealthPanel(){
   const el=$('healthPanel'); if(!el)return;
   const h=healthSummary(),primary=['On Track','At Risk','Not Started','Complete'];
-  const active=S.roadmapStatusFilter||'';
   el.innerHTML=STATUSES.filter(st=>primary.includes(st)||h[st].count).map(st=>{
-    const row=h[st], isActive=active===st;
-    return`<button type="button" class="health-card${isActive?' active':''}" data-status="${esc(st)}" aria-pressed="${isActive}"><div class="hk"><i style="background:${STATUS_COLORS[st]}"></i>${esc(st)}</div><div class="hv">${row.count}</div><div class="hm">${esc(fmtMoneyShort(row.value))} ${st==='Cancelled'?'excluded':'impact'}</div></button>`;
+    const row=h[st];
+    return`<div class="health-card" data-status="${esc(st)}"><div class="hk"><i style="background:${STATUS_COLORS[st]}"></i>${esc(st)}</div><div class="hv">${row.count}</div><div class="hm">${esc(fmtMoneyShort(row.value))} ${st==='Cancelled'?'excluded':'impact'}</div></div>`;
   }).join('');
-  el.querySelectorAll('button.health-card').forEach(btn=>{
-    btn.onclick=()=>{
-      S.roadmapStatusFilter=S.roadmapStatusFilter===btn.dataset.status?'':btn.dataset.status;
-      renderTimeline();
-    };
-  });
-  const banner=$('roadFilterBanner');
-  if(banner){
-    if(active){
-      const matchCount=S.items.filter(it=>normStatus(it.status)===active&&it.start).length;
-      $('roadFilterText').textContent=`Highlighting “${active}” on the timeline (${countLabel(matchCount,'scheduled initiative')})`;
-      banner.hidden=false;
-    } else banner.hidden=true;
-  }
 }
 function roadmapLabel(it){ const money=fmtMoneyShort(itemValue(it)); const conf=parseConfidence(it.confidence);
   const base=money==='$0'?it.name:`${it.name} · ${money}`;
@@ -2160,9 +1857,7 @@ function timelineAxis(){
   else{axisStart=fyStartOf(asOf,S.fyStart);axisEnd=axisStart;for(let k=0;k<12;k++)axisEnd=nextQuarter(axisEnd);}
   const quarters=[];for(let d=axisStart;d<axisEnd;d=nextQuarter(d))quarters.push(d);
   const availW=Math.max(($('tlScroll').clientWidth||1000),760)-2;
-  const basePxq=Math.min(280,Math.max(116,Math.floor((availW-GUTTER)/quarters.length)));
-  const zoomScale=S.roadmapZoom==='compact'?0.72:S.roadmapZoom==='wide'?1.45:1;
-  const pxq=Math.min(380,Math.max(84,Math.round(basePxq*zoomScale)));
+  const pxq=Math.min(280,Math.max(116,Math.floor((availW-GUTTER)/quarters.length)));
   const pxDay=pxq/91.31;
   return{asOf,axisStart,axisEnd,quarters,pxq,pxDay,W:GUTTER+pxq*quarters.length,X:d=>GUTTER+(d-axisStart)/MS_DAY*pxDay};
 }
@@ -2179,7 +1874,7 @@ function timelineItemMarkup(it,y,P,X,W){
   // At the right edge of the timeline the pill moves inside the end of the bar instead of being clipped.
   const pillInside=sx+w+6+pw>W-4&&w>=pw+24,pillX=pillInside?sx+w-pw-4:Math.min(sx+w+6,W-pw-2),textRoom=w-pad*2-(pillInside?pw+6:0);
   const maxChars=Math.max(1,Math.floor(Math.max(4,textRoom)/(fontSize*.57))),displayLabel=fitSvgText(conciseRoadmapLabel(it,maxChars),textRoom,fontSize,500);
-  const value=itemValue(it),ratio=value?Math.min(1,Math.max(0,totalRealizedItemValue(it,reportingDate()))/value):0,rw=ratio>0?Math.max(4,w*ratio):0;
+  const value=itemValue(it),ratio=value?Math.min(1,Math.max(0,realizedItemValue(it,reportingDate()))/value):0,rw=ratio>0?Math.max(4,w*ratio):0;
   return`<g data-id="${esc(it.id)}"><rect class="bar-grab" data-id="${esc(it.id)}" data-kind="move" x="${sx}" y="${y}" width="${w}" height="${BAR_H}" rx="7" fill="${col[0]}"${style.stroke}/>`+
     (rw?`<rect class="bar-realized" data-id="${esc(it.id)}" x="${sx}" y="${y}" width="${rw}" height="${BAR_H}" rx="7" fill="${col[2]}"${style.stroke} pointer-events="none"/>`:'')+
     statusPillMarkup(it,pillX,cy)+
@@ -2190,11 +1885,9 @@ function renderTimeline(){
   renderHealthPanel();
   $('groupStruct').classList.toggle('on',S.roadmapGroup!=='owner');
   $('groupOwner').classList.toggle('on',S.roadmapGroup==='owner');
-  document.querySelectorAll('.road-zoom-bar [data-zoom]').forEach(b=>b.classList.toggle('on',b.dataset.zoom===(S.roadmapZoom||'standard')));
   const box=$('tlBox'); const P=pal();
   if(!S.structure.length){ box.innerHTML=`<div class="empty-note">Add a pillar in the Structure tab to begin.</div>`; TL_LAYOUT=null; return; }
   const axis=timelineAxis(),{quarters,pxq,W,X}=axis;
-  const statusFilter=S.roadmapStatusFilter||'';
 
   // layout: structure or owner swimlanes
   let H=AXIS_H; const lanes=[];
@@ -2225,24 +1918,6 @@ function renderTimeline(){
       }
       lanes.push({p,pTop,wlanes,bottom:H,collapsed,ft:portfolioTotals(S.items.filter(it=>it.pillarId===p.id))}); });
   }
-  const expandBtn=$('roadExpandToggle');
-  if(expandBtn){
-    const anyExpanded=lanes.some(l=>!l.collapsed);
-    expandBtn.textContent=anyExpanded?'Collapse all':'Expand all';
-    expandBtn.dataset.mode=anyExpanded?'collapse':'expand';
-  }
-  const unschedEl=$('roadUnscheduled'), unschedList=$('roadUnscheduledList');
-  if(unschedEl&&unschedList){
-    const unsched=S.items.filter(isUndated);
-    if(unsched.length){
-      unschedEl.hidden=false;
-      $('roadUnscheduledTitle').textContent=`Unscheduled (${unsched.length})`;
-      unschedList.innerHTML=unsched.map(it=>`<button type="button" class="unsched-chip" data-unsched-id="${esc(it.id)}"><span>${esc(it.name||'Untitled initiative')}</span><small>${esc(fmtMoneyShort(itemValue(it)))} · ${esc(normStatus(it.status))}</small></button>`).join('');
-      unschedList.querySelectorAll('[data-unsched-id]').forEach(btn=>{
-        btn.onclick=()=>{ openDrawer(btn.dataset.unschedId); $('dStart')?.focus(); };
-      });
-    } else { unschedEl.hidden=true; unschedList.innerHTML=''; }
-  }
 
   let svg=`<svg id="tlSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,sans-serif" role="group" aria-label="Roadmap">`;
   svg+=`<rect width="${W}" height="${H}" fill="${P.bg}"/>`;
@@ -2264,7 +1939,7 @@ function renderTimeline(){
     if(li>0)svg+=`<line x1="0" y1="${lane.pTop}" x2="${W}" y2="${lane.pTop}" stroke="${P.hair}"/>`;
     svg+=`<g class="pillar-toggle" data-pillar="${esc(lane.p.id)}" data-collapsed="${lane.collapsed?'true':'false'}" role="button" tabindex="0" aria-label="${esc(lane.p.name)}" aria-expanded="${!lane.collapsed}">`;
     svg+=`<rect x="0" y="${lane.pTop}" width="${W}" height="${PILLAR_H}" fill="${P.band}"/>`;
-    svg+=`<text x="20" y="${lane.pTop+21}" text-anchor="middle" font-size="13" font-weight="700" fill="${P.ink}">${lane.collapsed?'▸':'▾'}</text>`;
+    svg+=`<text x="20" y="${lane.pTop+21}" text-anchor="middle" font-size="14" font-weight="700" fill="${P.ink}">${lane.collapsed?'+':'-'}</text>`;
     svg+=`<text x="42" y="${lane.pTop+21}" font-size="13" font-weight="700" fill="${P.ink}"><title>${esc(lane.p.name)}</title>${esc(fitSvgText(lane.p.name.toUpperCase(),W-64,13,700))}</text>`;
     if(!lane.collapsed&&lane.ft){ const ft=lane.ft, fy=lane.pTop+42;
       svg+=`<text class="pillar-financials" x="42" y="${fy}" font-size="12" fill="${P.ink2}"><tspan>Savings </tspan><tspan font-weight="650" fill="${P.ink}">${esc(fmtMoneyShort(ft.Savings))}</tspan><tspan> · Avoidance </tspan><tspan font-weight="650" fill="${P.ink}">${esc(fmtMoneyShort(ft.Avoidance))}</tspan><tspan> · Realized </tspan><tspan font-weight="650" fill="${P.ink}">${esc(fmtMoneyShort(ft.Realized))}</tspan></text>`;
@@ -2274,9 +1949,8 @@ function renderTimeline(){
       svg+=`<text x="36" y="${wl.top+WS_PAD/2+ (wl.h-WS_PAD)/2 +4}" font-size="12" fill="${P.ink2}"><title>${esc(wl.w.name)}</title>${esc(fitSvgText(wl.w.name,GUTTER-48))}</text>`;
       wl.items.filter(i=>i.start).forEach(it=>{
         const y=wl.top+WS_PAD/2+(wl.lanes.get(it.id)||0)*ROW_H+(ROW_H-BAR_H)/2;
-        const dim=statusFilter&&normStatus(it.status)!==statusFilter;
         rows.set(it.id,y);
-        svg+=`<g class="tl-item${dim?' dimmed':''}" data-item="${esc(it.id)}">${timelineItemMarkup(it,y,P,X,W)}</g>`;
+        svg+=`<g class="tl-item" data-item="${esc(it.id)}">${timelineItemMarkup(it,y,P,X,W)}</g>`;
       });
     });
   });
@@ -2312,27 +1986,11 @@ function bindTimeline(){ const el=$('tlSvg'); if(!el)return; const tip=$('tip');
     if(x+r.width>innerWidth-8)x=e.clientX-r.width-14; if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;
     tip.style.left=x+'px';tip.style.top=y+'px'; });
   el.addEventListener('pointerleave',()=>{if(!drag){tip.style.display='none';hovered=null;}});
-  el.addEventListener('pointerdown',e=>{ if(S.presenting||!TL_LAYOUT||e.button!==0)return; const t=e.target.closest('[data-kind]'); if(!t)return;
+  el.addEventListener('pointerdown',e=>{ if(S.presenting||!TL_LAYOUT)return; const t=e.target.closest('[data-kind]'); if(!t)return;
     const it=byId.get(t.dataset.id); if(!it||!it.start)return; e.preventDefault(); tip.style.display='none';
     // An initiative without an end date can only be moved; its edges have no range to resize.
     drag={it,kind:it.end?t.dataset.kind:'move',x0:e.clientX,s0:it.start,e0:it.end,pxDay:TL_LAYOUT.pxDay,moved:false,id:it.id};
-    window.addEventListener('pointermove',onDrag);
-    window.addEventListener('pointerup',endDrag);
-    window.addEventListener('pointercancel',cancelDrag);
-    window.addEventListener('keydown',onDragKey); });
-}
-function hideDragHud(){ const h=$('dragHud'); if(h){h.style.display='none';h.textContent='';} }
-function detachDragListeners(){
-  window.removeEventListener('pointermove',onDrag);
-  window.removeEventListener('pointerup',endDrag);
-  window.removeEventListener('pointercancel',cancelDrag);
-  window.removeEventListener('keydown',onDragKey);
-  hideDragHud();
-}
-function onDragKey(e){ if(e.key==='Escape'&&drag){ e.preventDefault(); cancelDrag(); } }
-function cancelDrag(){
-  detachDragListeners();
-  if(drag){ drag.it.start=drag.s0; drag.it.end=drag.e0; drag=null; renderTimeline(); }
+    window.addEventListener('pointermove',onDrag); window.addEventListener('pointerup',endDrag,{once:true}); });
 }
 // While dragging only the dragged initiative is redrawn; the full timeline re-renders once on release.
 function onDrag(e){ if(!drag)return; const dd=Math.round((e.clientX-drag.x0)/drag.pxDay);
@@ -2342,18 +2000,8 @@ function onDrag(e){ if(!drag)return; const dd=Math.round((e.clientX-drag.x0)/dra
   else{const ne=addDays(end0,dd);if(ne>=it.start)it.end=ne;}
   const group=$('tlSvg')?.querySelector(`.tl-item[data-item="${CSS.escape(it.id)}"]`),L=TL_LAYOUT;
   if(group&&L)group.innerHTML=timelineItemMarkup(it,L.rows.get(it.id),L.P,L.X,L.W);
-  const hud=$('dragHud');
-  if(hud){
-    const delta=dd>0?`+${dd}d`:`${dd}d`;
-    const range=it.milestone?fmtDate(it.start):fmtDateRange(it.start,it.end);
-    hud.textContent=`${range} (${delta}) · Esc to cancel`;
-    hud.style.display='block';
-    const r=hud.getBoundingClientRect();
-    hud.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-r.width/2))+'px';
-    hud.style.top=Math.max(8,e.clientY-38)+'px';
-  }
 }
-function endDrag(){ detachDragListeners();
+function endDrag(){ window.removeEventListener('pointermove',onDrag);
   if(drag){
     if(drag.moved){ const it=drag.it,ns=it.start,ne=it.end;
       const inRange=d=>!d||(d.getUTCFullYear()>=1900&&d.getUTCFullYear()<=2200);
@@ -2429,7 +2077,7 @@ function gridRowHtml(it,ctx){
   const status=normStatus(it.status),flag=it.includeInTotals!==false;
   return`<tr data-id="${esc(it.id)}" class="${isIncludedInTotals(it)?'':'excluded-from-totals'}">
       <td class="rownum grid-select-col"><div class="ws-row-selector"><input type="checkbox" data-ws-select ${workspaceSelection.has(it.id)?'checked':''} aria-label="Select ${esc(it.name||'initiative')}"><span>${ctx.index.get(it.id)+1}</span></div></td>
-      <td class="sticky-col" style="${w('name')}"><div class="cell-name-wrap"><input class="cell-in" data-f="name"${cellValue('name',it.name)} title="${esc(draft.name??it.name)}" maxlength="240" aria-label="Initiative"><button type="button" class="cell-detail-btn" data-act="edit" title="Edit details" aria-label="Edit details for ${esc(it.name||'initiative')}">⋯</button></div></td>
+      <td class="sticky-col" style="${w('name')}"><input class="cell-in" data-f="name"${cellValue('name',it.name)} title="${esc(draft.name??it.name)}" maxlength="240" aria-label="Initiative"></td>
       <td style="${w('pillar')}"><select class="cell-in" data-f="pillarId" aria-label="Pillar">${selectOptions(ctx.pillarOptions,it.pillarId)}</select></td>
       <td style="${w('ws')}"><select class="cell-in" data-f="wsId" aria-label="Workstream">${selectOptions(ctx.wsOptions.get(it.pillarId)||'',it.wsId)}</select></td>
       <td style="${w('start')}"><input class="cell-in" type="date" min="1900-01-01" max="2200-12-31" data-f="start"${cellValue('start',isoDate(it.start))} aria-label="Start"></td>
@@ -2528,7 +2176,7 @@ function bindGridEvents(body){
   body.addEventListener('click',e=>{
     if(e.target.closest('#addRow'))return addRow();
     if(e.target.closest('#pasteRows'))return openPasteRows();
-    const b=e.target.closest('.row-tools button, .cell-detail-btn');if(!b||b.disabled)return;
+    const b=e.target.closest('.row-tools button');if(!b||b.disabled)return;
     const id=b.closest('tr').dataset.id; const i=S.items.findIndex(x=>x.id===id); if(i<0)return;
     if(b.dataset.act==='edit'){ openDrawer(id); return; }
     if(b.dataset.act==='del'&&!confirm(`Delete “${S.items[i].name||'this initiative'}”?`))return;
@@ -2563,7 +2211,7 @@ function commitGridCell(inp){
     if(it.milestone&&f==='start')it.end=it.start; }
   else if(f==='milestone'){ it.milestone=inp.checked; if(inp.checked){it.end=it.start;clearDraft(rowId,'end');} }
   else if(f==='includeInTotals')it.includeInTotals=inp.checked;
-  else if(f==='pillarId'){ it.pillarId=inp.value; const p=pillarOf(inp.value); if(p){ if(!p.workstreams.length)p.workstreams.push({id:uid('w'),name:'New workstream'}); it.wsId=p.workstreams[0].id; } }
+  else if(f==='pillarId'){ it.pillarId=inp.value; const p=pillarOf(inp.value); it.wsId=p.workstreams[0]?.id; }
   else if(f==='value')it.value=parseMoney(inp.value);
   else if(f==='realizedPct')it.realizedPct=parsePercent(inp.value);
   else if(f==='confidence')it.confidence=parseConfidence(inp.value);
@@ -2587,8 +2235,8 @@ function bindColumnResize(root){
         root.querySelectorAll(`th[data-col="${col}"]`).forEach(th=>{ th.style.width=S.colWidths[col]+'px'; th.style.minWidth=S.colWidths[col]+'px'; });
         if(idx>=0) root.querySelectorAll('tbody tr').forEach(tr=>{ const td=tr.children[idx]; if(td){ td.style.width=S.colWidths[col]+'px'; td.style.minWidth=S.colWidths[col]+'px'; }});
       };
-      const up=()=>{ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); scheduleSave(); };
-      window.addEventListener('pointermove',move); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
+      const up=()=>{ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); scheduleSave(); };
+      window.addEventListener('pointermove',move); window.addEventListener('pointerup',up,{once:true});
     });
   });
 }
@@ -2618,106 +2266,68 @@ window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFr
 
 /* ============ EDIT DRAWER ============ */
 const TEXT_LIMITS={name:240,owner:120,exclusionReason:500,notes:2000,nextStep:240,decisionNeeded:500};
-function drawerNavigationList(){
-  const list=S.tab==='data'?filteredItems():S.items;
-  return list.length?list:S.items;
-}
-function updateDrawerStepper(){
-  const prev=$('drawerPrev'), next=$('drawerNext'); if(!prev||!next)return;
-  const list=drawerNavigationList(), idx=list.findIndex(i=>i.id===S.drawerId);
-  prev.disabled=idx<=0; next.disabled=idx<0||idx>=list.length-1;
-  prev.dataset.target=idx>0?list[idx-1].id:'';
-  next.dataset.target=idx>=0&&idx<list.length-1?list[idx+1].id:'';
-}
 function openDrawer(id){
   const it=S.items.find(i=>i.id===id); if(!it||S.presenting)return;
   if(S.drawerId&&S.drawerDirty&&!closeDrawer())return;
   const recovered=S.drawerDraft?.id===id?S.drawerDraft:null;
-  S.drawerReturnFocus=S.drawerReturnFocus||document.activeElement; S.drawerId=id; S.drawerDirty=false;
+  S.drawerReturnFocus=document.activeElement; S.drawerId=id; S.drawerDirty=false;
   $('drawerTitle').textContent=it.name||'Edit initiative';
   const phases=recovered?.phases||normalizePhases(it.phases),conf=parseConfidence(it.confidence),status=normStatus(it.status);
-  const presetConf=CONFIDENCE_PRESETS.some(c=>c.pct===conf);
-  const rf=realizedPercentageField(it);
   $('drawerBody').innerHTML=`
-    <section class="drawer-section" aria-label="Core and timing">
-      <div class="drawer-section-title">Core &amp; Timing</div>
-      <div class="drawer-field"><label>Name</label><input id="dName" maxlength="${TEXT_LIMITS.name}" value="${esc(it.name)}"></div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Pillar</label><select id="dPillar">${S.structure.map(p=>`<option value="${esc(p.id)}" ${p.id===it.pillarId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
-        <div class="drawer-field"><label>Workstream</label><select id="dWs">${wsOptions(it.pillarId,it.wsId)}</select></div>
-      </div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Start</label><input type="date" min="1900-01-01" max="2200-12-31" id="dStart" value="${isoDate(it.start)}"></div>
-        <div class="drawer-field"><label>End</label><input type="date" min="1900-01-01" max="2200-12-31" id="dEnd" value="${isoDate(it.end)}" ${it.milestone?'disabled':''}></div>
-      </div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Status</label><select id="dStatus">${STATUSES.map(s=>`<option ${s===status?'selected':''}>${s}</option>`).join('')}</select></div>
-        <div class="drawer-field"><label>Milestone</label><select id="dMile"><option value="0" ${!it.milestone?'selected':''}>Range</option><option value="1" ${it.milestone?'selected':''}>Milestone</option></select></div>
-      </div>
-      ${it.importedStatus?`<p class="drawer-hint">Imported status “${esc(it.importedStatus)}” was not recognized and loaded as Not Started. Choose the correct status.</p>`:''}
-      <p class="drawer-hint" id="dStatusRule">${esc(STATUS_RULES[status])}</p>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Approval</label><select id="dApproval">${APPROVAL_STATES.map(v=>`<option value="${v}" ${v===approvalStatus(it)?'selected':''}>${approvalLabel(v)}</option>`).join('')}</select></div>
-        <div class="drawer-field"><label>Owner</label><input id="dOwner" list="ownerList" maxlength="${TEXT_LIMITS.owner}" value="${esc(it.owner||'')}"></div>
-      </div>
-    </section>
-
-    <section class="drawer-section" aria-label="Financials and realization">
-      <div class="drawer-section-title">Financials &amp; Realization</div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Type</label><select id="dType">${VALUE_TYPES.map(v=>`<option ${v===normValueType(it.valueType)?'selected':''}>${v}</option>`).join('')}</select></div>
-        <div class="drawer-field"><label>$ Value</label><input id="dValue" class="money-in" maxlength="40" value="${esc(fmtMoney(it.value))}" inputmode="decimal"></div>
-      </div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>% Realized (fallback)</label><input id="dRealized" maxlength="20" value="${esc(fmtPercent(it.realizedPct))}" inputmode="decimal"></div>
-        <div class="drawer-field"><label>Confidence</label><select id="dConf">${CONFIDENCE_PRESETS.map(c=>`<option value="${c.pct}" ${conf===c.pct?'selected':''}>${c.label} · ${c.pct}%</option>`).join('')}${!presetConf?`<option value="${conf}" selected>Custom ${fmtPercent(conf)}</option>`:''}<option value="custom">Custom…</option></select></div>
-      </div>
-      <p class="drawer-hint" id="dRealizedOverrideHint" ${rf.disabled?'':'hidden'}>${esc(rf.title)}</p>
-      <div class="drawer-field" id="dConfCustomWrap" hidden><label for="dConfCustom">Custom confidence (%)</label><input id="dConfCustom" maxlength="20" inputmode="decimal" placeholder="0–100%" value="${esc(fmtPercent(conf))}"></div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Recorded actual value</label><input id="dActual" inputmode="decimal" maxlength="40" value="${esc(fmtMoney(it.actualValue))}" placeholder="Not recorded"></div>
-        <div class="drawer-field"><label>Actuals as of</label><input type="date" min="1900-01-01" max="2200-12-31" id="dActualAsOf" value="${esc(it.actualAsOf||'')}"></div>
-      </div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Benefit type</label><select id="dBenefit"><option value="one-time" ${it.benefitKind!=='recurring'?'selected':''}>One-time</option><option value="recurring" ${it.benefitKind==='recurring'?'selected':''}>Recurring</option></select></div>
-        <div class="drawer-field"><label>Entered value covers</label><select id="dValueBasis" ${it.benefitKind!=='recurring'?'disabled':''}><option value="lifetime" ${it.valueBasis!=='annual'?'selected':''}>Full initiative</option><option value="annual" ${it.valueBasis==='annual'?'selected':''}>One year</option></select></div>
-      </div>
-      <div class="drawer-field"><label>Planned recognition</label><select id="dRecognition"><option value="linear">Across the date range</option><option value="completion" ${it.recognitionMethod==='completion'?'selected':''}>At completion</option><option value="upfront" ${it.recognitionMethod==='upfront'?'selected':''}>At start</option></select></div>
-      <div class="drawer-row">
-        <div class="drawer-field"><label>Implementation cost (total)</label><input id="dCost" inputmode="decimal" maxlength="40" value="${esc(fmtMoney(it.cost))}" placeholder="Not entered"></div>
-        <div class="drawer-field"><label for="dNet">Planned net benefit</label><output id="dNet" style="display:block;padding:8px 2px;font-weight:650;font-variant-numeric:tabular-nums">${esc(fmtMoney(netBenefit(it))||'$0')}</output></div>
-      </div>
-      <div class="drawer-field"><label>Run-rate &amp; Duration</label><div id="dRunRate" class="drawer-runrate">Annualized ${esc(fmtMoneyShort(annualizedValue(it)))} · Expected ${esc(fmtMoneyShort(expectedValue(it)))} · Duration ${initiativeDurationDays(it)} days</div></div>
-      <div class="drawer-toggle-row">
-        <label class="drawer-toggle-label" for="dInclude">Include in portfolio totals</label>
-        <label class="total-switch"><input type="checkbox" id="dInclude" ${it.includeInTotals!==false?'checked':''}><span aria-hidden="true"></span></label>
-      </div>
-      <div id="dExclusionFields" ${it.includeInTotals!==false?'hidden':''}>
-        <div class="drawer-field"><label>Value counted under</label><select id="dCredited"><option value="">Not linked</option>${S.items.filter(x=>x.id!==id&&isIncludedInTotals(x)).map(x=>`<option value="${esc(x.id)}" ${it.creditedToId===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
-        <div class="drawer-field"><label>Exclusion reason</label><input id="dExclusionReason" maxlength="${TEXT_LIMITS.exclusionReason}" value="${esc(it.exclusionReason||'')}"></div>
-      </div>
-    </section>
-
-    <section class="drawer-section" aria-label="Governance and decisions">
-      <div class="drawer-section-title">Governance &amp; Decisions</div>
-      <div class="drawer-field"><label>Next step</label><input id="dNextStep" maxlength="${TEXT_LIMITS.nextStep}" value="${esc(it.nextStep||'')}" placeholder="What happens next, and when"></div>
-      <div class="drawer-field"><label>Decision needed</label><input id="dDecision" maxlength="${TEXT_LIMITS.decisionNeeded}" value="${esc(it.decisionNeeded||'')}" placeholder="Leave blank when no decision is needed"></div>
-      <div class="drawer-field"><label>Notes</label><textarea id="dNotes" rows="3" maxlength="${TEXT_LIMITS.notes}">${esc(it.notes||'')}</textarea></div>
-    </section>
-
-    <section class="drawer-section" aria-label="Time-phased realization">
-      <div class="drawer-section-title">Time-Phased Realization</div>
-      <div class="drawer-field">
-        <div class="drawer-phases"><table><thead><tr><th>Date</th><th>Cumulative %</th><th></th></tr></thead>
-        <tbody id="dPhases">${phases.map((ph,i)=>`<tr data-i="${i}"><td><input type="date" min="1900-01-01" max="2200-12-31" data-ph="date" value="${esc(ph.date)}"></td><td><input data-ph="pct" maxlength="20" value="${esc(recovered?ph.pct:fmtPercent(ph.pct))}"></td><td><button type="button" data-phdel="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan="3" style="color:var(--ink3);font-size:12px;padding:10px">No phases — uses % Realized as a constant.</td></tr>'}</tbody></table>
-        <button type="button" class="phase-add" id="dAddPhase">+ Add phase</button></div>
-        <div style="font-size:11px;color:var(--ink3);margin-top:6px">Each phase sets cumulative realized % of full value on that date.</div>
-      </div>
-    </section>`;
+    <div class="drawer-field"><label>Name</label><input id="dName" maxlength="${TEXT_LIMITS.name}" value="${esc(it.name)}"></div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>Pillar</label><select id="dPillar">${S.structure.map(p=>`<option value="${esc(p.id)}" ${p.id===it.pillarId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+      <div class="drawer-field"><label>Workstream</label><select id="dWs">${wsOptions(it.pillarId,it.wsId)}</select></div>
+    </div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>Start</label><input type="date" min="1900-01-01" max="2200-12-31" id="dStart" value="${isoDate(it.start)}"></div>
+      <div class="drawer-field"><label>End</label><input type="date" min="1900-01-01" max="2200-12-31" id="dEnd" value="${isoDate(it.end)}" ${it.milestone?'disabled':''}></div>
+    </div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>Status</label><select id="dStatus">${STATUSES.map(s=>`<option ${s===status?'selected':''}>${s}</option>`).join('')}</select></div>
+      <div class="drawer-field"><label>Milestone</label><select id="dMile"><option value="0" ${!it.milestone?'selected':''}>Range</option><option value="1" ${it.milestone?'selected':''}>Milestone</option></select></div>
+    </div>
+    ${it.importedStatus?`<p class="drawer-hint">Imported status “${esc(it.importedStatus)}” was not recognized and loaded as Not Started. Choose the correct status.</p>`:''}
+    <p class="drawer-hint" id="dStatusRule">${esc(STATUS_RULES[status])}</p>
+    <div class="drawer-field"><label>Approval</label><select id="dApproval">${APPROVAL_STATES.map(v=>`<option value="${v}" ${v===approvalStatus(it)?'selected':''}>${approvalLabel(v)}</option>`).join('')}</select></div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>Type</label><select id="dType">${VALUE_TYPES.map(v=>`<option ${v===normValueType(it.valueType)?'selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="drawer-field"><label>$ Value</label><input id="dValue" class="money-in" maxlength="40" value="${esc(fmtMoney(it.value))}" inputmode="decimal"></div>
+    </div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>% Realized (fallback)</label><input id="dRealized" maxlength="20" value="${esc(fmtPercent(it.realizedPct))}" inputmode="decimal"></div>
+      <div class="drawer-field"><label>Confidence</label><select id="dConf">${CONFIDENCE_PRESETS.map(c=>`<option value="${c.pct}" ${conf===c.pct?'selected':''}>${c.label} · ${c.pct}%</option>`).join('')}${!CONFIDENCE_PRESETS.some(c=>c.pct===conf)?`<option value="${conf}" selected>Custom ${fmtPercent(conf)}</option>`:''}</select></div>
+    </div>
+    <div class="drawer-field"><label>Owner</label><input id="dOwner" list="ownerList" maxlength="${TEXT_LIMITS.owner}" value="${esc(it.owner||'')}"></div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>Recorded actual value</label><input id="dActual" inputmode="decimal" maxlength="40" value="${esc(fmtMoney(it.actualValue))}" placeholder="Not recorded"></div>
+      <div class="drawer-field"><label>Actuals as of</label><input type="date" min="1900-01-01" max="2200-12-31" id="dActualAsOf" value="${esc(it.actualAsOf||'')}"></div>
+    </div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>Benefit type</label><select id="dBenefit"><option value="one-time" ${it.benefitKind!=='recurring'?'selected':''}>One-time</option><option value="recurring" ${it.benefitKind==='recurring'?'selected':''}>Recurring</option></select></div>
+      <div class="drawer-field"><label>Entered value covers</label><select id="dValueBasis"><option value="lifetime" ${it.valueBasis!=='annual'?'selected':''}>Full initiative</option><option value="annual" ${it.valueBasis==='annual'?'selected':''}>One year</option></select></div>
+    </div>
+    <div class="drawer-field"><label>Planned recognition</label><select id="dRecognition"><option value="linear">Across the date range</option><option value="completion" ${it.recognitionMethod==='completion'?'selected':''}>At completion</option><option value="upfront" ${it.recognitionMethod==='upfront'?'selected':''}>At start</option></select></div>
+    <div class="drawer-row">
+      <div class="drawer-field"><label>Implementation cost (total)</label><input id="dCost" inputmode="decimal" maxlength="40" value="${esc(fmtMoney(it.cost))}" placeholder="Not entered"></div>
+      <div class="drawer-field"><label for="dNet">Planned net benefit</label><output id="dNet">${esc(fmtMoney(netBenefit(it)))}</output></div>
+    </div>
+    <div class="drawer-field"><label for="dInclude">Include in portfolio totals</label><input type="checkbox" id="dInclude" ${it.includeInTotals!==false?'checked':''}></div>
+    <div class="drawer-field"><label>Value counted under</label><select id="dCredited"><option value="">Not linked</option>${S.items.filter(x=>x.id!==id&&isIncludedInTotals(x)).map(x=>`<option value="${esc(x.id)}" ${it.creditedToId===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+    <div class="drawer-field"><label>Exclusion reason</label><input id="dExclusionReason" maxlength="${TEXT_LIMITS.exclusionReason}" value="${esc(it.exclusionReason||'')}"></div>
+    <div class="drawer-field"><label>Next step</label><input id="dNextStep" maxlength="${TEXT_LIMITS.nextStep}" value="${esc(it.nextStep||'')}" placeholder="What happens next, and when"></div>
+    <div class="drawer-field"><label>Decision needed</label><input id="dDecision" maxlength="${TEXT_LIMITS.decisionNeeded}" value="${esc(it.decisionNeeded||'')}" placeholder="Leave blank when no decision is needed"></div>
+    <div class="drawer-field"><label>Notes</label><textarea id="dNotes" rows="3" maxlength="${TEXT_LIMITS.notes}">${esc(it.notes||'')}</textarea></div>
+    <div class="drawer-field"><label>Run-rate</label><div style="font-size:13px;color:var(--ink2)">Annualized ${esc(fmtMoneyShort(annualizedValue(it)))} · Expected ${esc(fmtMoneyShort(expectedValue(it)))} · Duration ${initiativeDurationDays(it)} days</div></div>
+    <div class="drawer-field"><label>Time-phased realization</label>
+      <div class="drawer-phases"><table><thead><tr><th>Date</th><th>Cumulative %</th><th></th></tr></thead>
+      <tbody id="dPhases">${phases.map((ph,i)=>`<tr data-i="${i}"><td><input type="date" min="1900-01-01" max="2200-12-31" data-ph="date" value="${esc(ph.date)}"></td><td><input data-ph="pct" maxlength="20" value="${esc(recovered?ph.pct:fmtPercent(ph.pct))}"></td><td><button type="button" data-phdel="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan="3" style="color:var(--ink3);font-size:12px;padding:10px">No phases — uses % Realized as a constant.</td></tr>'}</tbody></table>
+      <button type="button" class="phase-add" id="dAddPhase">+ Add phase</button></div>
+      <div style="font-size:11px;color:var(--ink3);margin-top:6px">Each phase sets cumulative realized % of full value on that date.</div>
+    </div>`;
   $('itemDrawer').classList.add('on'); $('itemDrawer').setAttribute('aria-hidden','false');
   $('itemDrawer').setAttribute('aria-modal','true');
   $('drawerBackdrop').classList.add('on');
-  updateDrawerStepper();
   if(recovered){
     const values=recovered.values||{};
     // A recovered pillar choice needs that pillar's workstreams before the workstream value can be restored.
@@ -2725,34 +2335,13 @@ function openDrawer(id){
     Object.entries(values).forEach(([key,value])=>{if(key==='dPillar')return;const el=$(key);if(el&&$('drawerBody').contains(el)){if(el.type==='checkbox')el.checked=value===true;else el.value=value;}});
     if(!$('dWs').value)$('dWs').selectedIndex=0;
     $('dEnd').disabled=$('dMile').value==='1';
-    $('dValueBasis').disabled=$('dBenefit').value!=='recurring';
-    $('dExclusionFields').hidden=$('dInclude').checked;
-    $('dConfCustomWrap').hidden=$('dConf').value!=='custom';
     S.drawerDirty=true;
   }
   labelDrawerFields();
-  const syncDrawerConditionals=()=>{
-    $('dEnd').disabled=$('dMile').value==='1';
-    const rec=$('dBenefit').value==='recurring';
-    if(!rec)$('dValueBasis').value='lifetime';
-    $('dValueBasis').disabled=!rec;
-    $('dExclusionFields').hidden=$('dInclude').checked;
-    $('dConfCustomWrap').hidden=$('dConf').value!=='custom';
-    const hasActual=parseMoney($('dActual').value)!=='';
-    const hasPhases=[...$('dPhases').querySelectorAll('tr')].some(tr=>tr.querySelector('[data-ph=date]')?.value);
-    const hint=$('dRealizedOverrideHint');
-    if(hint){
-      hint.hidden=!(hasActual||hasPhases);
-      if(hasActual)hint.textContent='Overridden by recorded actual dollars while entered.';
-      else if(hasPhases)hint.textContent='Overridden by the dated realization schedule below.';
-    }
-  };
   $('dPillar').onchange=()=>{ const p=pillarOf($('dPillar').value); $('dWs').innerHTML=wsOptions(p.id,p.workstreams[0]?.id); };
-  $('dMile').onchange=syncDrawerConditionals;
+  $('dMile').onchange=()=>{ $('dEnd').disabled=$('dMile').value==='1'; };
   $('dStatus').onchange=()=>{ $('dStatusRule').textContent=STATUS_RULES[$('dStatus').value]||''; };
-  $('dBenefit').onchange=syncDrawerConditionals;
-  $('dInclude').onchange=syncDrawerConditionals;
-  $('dConf').onchange=()=>{ syncDrawerConditionals(); if($('dConf').value==='custom')$('dConfCustom')?.focus(); };
+  $('dBenefit').onchange=()=>{if($('dBenefit').value!=='recurring')$('dValueBasis').value='lifetime';};
   $('dAddPhase').onclick=()=>{
     S.drawerDirty=true;
     const tbody=$('dPhases');
@@ -2760,18 +2349,11 @@ function openDrawer(id){
     const tr=document.createElement('tr');
     tr.innerHTML=`<td><input type="date" min="1900-01-01" max="2200-12-31" data-ph="date" value="${isoDate(todayUtc())}"></td><td><input data-ph="pct" maxlength="20" value="25%"></td><td><button type="button" data-phdel>✕</button></td>`;
     tbody.appendChild(tr);
-    labelDrawerFields();syncDrawerConditionals();stashDrawerDraft();
-    tr.querySelector('[data-phdel]').onclick=()=>{ S.drawerDirty=true; tr.remove();syncDrawerConditionals();stashDrawerDraft(); };
+    labelDrawerFields();stashDrawerDraft();
+    tr.querySelector('[data-phdel]').onclick=()=>{ S.drawerDirty=true; tr.remove();stashDrawerDraft(); };
   };
-  $('dPhases').querySelectorAll('[data-phdel]').forEach(b=>b.onclick=()=>{ S.drawerDirty=true; b.closest('tr').remove();syncDrawerConditionals();stashDrawerDraft(); });
-  const updateDraft=()=>{
-    syncDrawerConditionals();
-    stashDrawerDraft();
-    const confRaw=$('dConf').value==='custom'?$('dConfCustom').value:$('dConf').value;
-    const preview={value:$('dValue').value,cost:$('dCost').value,benefitKind:$('dBenefit').value,valueBasis:$('dValueBasis').value,start:$('dStart').value,end:$('dEnd').value,milestone:$('dMile').value==='1',confidence:parseConfidence(confRaw)};
-    $('dNet').textContent=fmtMoney(netBenefit(preview))||'$0';
-    $('dRunRate').textContent=`Annualized ${fmtMoneyShort(annualizedValue(preview))} · Expected ${fmtMoneyShort(expectedValue(preview))} · Duration ${initiativeDurationDays(preview)} days`;
-  };
+  $('dPhases').querySelectorAll('[data-phdel]').forEach(b=>b.onclick=()=>{ S.drawerDirty=true; b.closest('tr').remove();stashDrawerDraft(); });
+  const updateDraft=()=>{stashDrawerDraft();$('dNet').textContent=fmtMoney(netBenefit({value:$('dValue').value,cost:$('dCost').value,benefitKind:$('dBenefit').value,valueBasis:$('dValueBasis').value,start:$('dStart').value,end:$('dEnd').value,milestone:$('dMile').value==='1'}));};
   $('drawerBody').oninput=updateDraft;$('drawerBody').onchange=updateDraft;
   enhanceDrawer();
   $('dName').focus();
@@ -2787,7 +2369,6 @@ function drawerDate(id,label,which){ const el=$(id); try{return checkedDate(el.v
 function commitDrawer(){
   const it=S.items.find(i=>i.id===S.drawerId); if(!it)return closeDrawer(true);
   if(!validateNumericInput($('dValue'))||!validateNumericInput($('dRealized'),true)||!validateNumericInput($('dActual'))||!validateNumericInput($('dCost')))return;
-  if($('dConf').value==='custom'&&!validateNumericInput($('dConfCustom'),true))return;
   const start=drawerDate('dStart','Start','start');if(start===null)return;
   const end=$('dMile').value==='1'?start:drawerDate('dEnd','End','end');if(end===null)return;
   const actualAsOf=drawerDate('dActualAsOf','Actuals as-of','end');if(actualAsOf===null)return;
@@ -2817,7 +2398,7 @@ function commitDrawer(){
   it.valueType=$('dType').value;
   it.value=parseMoney($('dValue').value);
   it.realizedPct=parsePercent($('dRealized').value);
-  it.confidence=parseConfidence($('dConf').value==='custom'?$('dConfCustom').value:$('dConf').value);
+  it.confidence=parseConfidence($('dConf').value);
   it.owner=text('dOwner','owner');
   it.actualValue=parseMoney($('dActual').value);it.actualAsOf=actualAsOf;it.cost=parseMoney($('dCost').value);
   it.benefitKind=$('dBenefit').value;it.valueBasis=$('dValueBasis').value;it.recognitionMethod=$('dRecognition').value;
@@ -2923,16 +2504,7 @@ function clearBaseline(){
   pushUndo(); S.baseline=null; renderAll();
 }
 function showToast(msg){
-  const t=$('toast');
-  // Never silently clobber an active Undo toast banner: keep its Undo button intact.
-  if(showToast._undoHandler&&t.classList.contains('on')){
-    t.innerHTML=`<span>${esc(msg)}</span><button type="button" data-toast-action="undo">Undo</button>`;
-    t.querySelector('[data-toast-action=undo]').onclick=showToast._undoHandler;
-    clearTimeout(showToast._t); showToast._t=setTimeout(()=>{ showToast._undoHandler=null; t.classList.remove('on'); },5500);
-    return;
-  }
-  showToast._undoHandler=null;
-  t.innerHTML=esc(msg); t.classList.add('on');
+  const t=$('toast'); t.innerHTML=esc(msg); t.classList.add('on');
   clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.classList.remove('on'),3200);
 }
 function structureIds(structure){ const ids=new Map(); structure.forEach((p,pi)=>{ids.set(p.id,{kind:'p',index:pi});p.workstreams.forEach((w,wi)=>ids.set(w.id,{kind:'w',pillarId:p.id,index:wi}));}); return ids; }
@@ -2943,8 +2515,10 @@ function showUndoToast(msg,operationUndo=null){
   const removedStructure=prior?[...structureIds(prior.structure).keys()].filter(id=>!afterStructure.has(id)):[];
   markDeleted(removed.map(i=>i.id),removedStructure);scheduleSave();
   const t=$('toast');
-  const handler=()=>{
-    clearTimeout(showToast._t);showToast._undoHandler=null;t.classList.remove('on');
+  t.innerHTML=`<span>${esc(msg)}</span><button type="button" data-toast-action="undo">Undo</button>`;
+  t.classList.add('on');
+  t.querySelector('[data-toast-action=undo]').onclick=()=>{
+    clearTimeout(showToast._t);t.classList.remove('on');
     if(!prior)return;
     pushUndo();
     if(operationUndo){operationUndo();refreshOwners();renderAll();return;}
@@ -2957,19 +2531,7 @@ function showUndoToast(msg,operationUndo=null){
     S.deletedIds=S.deletedIds.filter(id=>!restored.has(id));S.deletedStructureIds=S.deletedStructureIds.filter(id=>!restored.has(id));
     refreshOwners();renderAll();
   };
-  showToast._undoHandler=handler;
-  t.innerHTML=`<span>${esc(msg)}</span><button type="button" data-toast-action="undo">Undo</button>`;
-  t.classList.add('on');
-  t.querySelector('[data-toast-action=undo]').onclick=handler;
-  clearTimeout(showToast._t); showToast._t=setTimeout(()=>{ showToast._undoHandler=null; t.classList.remove('on'); },7000);
-}
-function stepPresentation(delta){
-  if(!S.presenting)return;
-  if(typeof stepPresentationView==='function'){stepPresentationView(delta);return;}
-  const idx=PRES_TABS.indexOf(S.tab);
-  const next=PRES_TABS[(idx<0?0:(idx+delta+PRES_TABS.length)%PRES_TABS.length)];
-  setTab(next);
-  if(typeof updatePresentationContext==='function')updatePresentationContext();
+  clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.classList.remove('on'),7000);
 }
 function bindScenarioControls(){
   if(bindScenarioControls.done)return;
@@ -2981,35 +2543,12 @@ function bindScenarioControls(){
   $('scenarioSelect').onchange=()=>{ if(!loadScenario($('scenarioSelect').value))renderScenarioUI(); };
   $('groupStruct').onclick=()=>{ S.roadmapGroup='structure'; renderAll(); };
   $('groupOwner').onclick=()=>{ S.roadmapGroup='owner'; renderAll(); };
-  document.querySelectorAll('.road-zoom-bar [data-zoom]').forEach(btn=>{
-    btn.onclick=()=>{ S.roadmapZoom=btn.dataset.zoom; renderTimeline(); };
-  });
-  $('roadExpandToggle').onclick=()=>{
-    const collapse=$('roadExpandToggle').dataset.mode==='collapse';
-    if(S.roadmapGroup==='owner'){
-      [...new Set(S.items.map(i=>'owner:'+(i.owner||'Unassigned')))].forEach(k=>{ if(collapse)S.collapsedPillars[k]=true; else delete S.collapsedPillars[k]; });
-    } else {
-      S.structure.forEach(p=>{ if(collapse)S.collapsedPillars[p.id]=true; else delete S.collapsedPillars[p.id]; });
-    }
-    renderAll();
-  };
-  $('roadFilterClear').onclick=()=>{ S.roadmapStatusFilter=''; renderTimeline(); };
   $('drawerClose').onclick=()=>closeDrawer();
   $('drawerBackdrop').onclick=()=>closeDrawer();
   $('drawerDone').onclick=commitDrawer;
   $('drawerDelete').onclick=deleteDrawerItem;
-  $('drawerPrev').onclick=()=>{ const id=$('drawerPrev').dataset.target; if(id)openDrawer(id); };
-  $('drawerNext').onclick=()=>{ const id=$('drawerNext').dataset.target; if(id)openDrawer(id); };
-  $('itemDrawer').addEventListener('keydown',e=>{
-    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&S.drawerId){ e.preventDefault(); commitDrawer(); }
-  });
-  $('presNav')?.querySelectorAll('[data-pres-tab]').forEach(btn=>{
-    btn.onclick=()=>{ if(S.presenting){ setTab(btn.dataset.presTab); if(typeof updatePresentationContext==='function')updatePresentationContext(); } };
-  });
-  $('presPrev')?.addEventListener('click',()=>stepPresentation(-1));
-  $('presNext')?.addEventListener('click',()=>stepPresentation(1));
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&S.drawerId&&!document.querySelector('dialog[open]')){ e.preventDefault(); closeDrawer(); }
+    if(e.key==='Escape'&&S.drawerId){ e.preventDefault(); closeDrawer(); }
   });
 }
 
@@ -3058,18 +2597,7 @@ function deserializeInto(raw,{sanitized=false}={}){
 let _saveT=null;
 function setSaveStatus(message){ $('saveStatus').textContent=message; }
 function megabytes(chars){ return `${(chars/1024/1024).toFixed(1)} MB`; }
-function showSaveWarning(message,stale=false){
-  $('saveWarningText').textContent=message;
-  $('saveWarning').hidden=false;
-  if($('staleReloadBtn'))$('staleReloadBtn').hidden=!stale;
-  setSaveStatus(stale?'Updated in another tab':'Not saved');
-}
-$('staleReloadBtn')?.addEventListener('click',()=>location.reload());
-window.addEventListener('storage',e=>{
-  if(e.key===LS_KEY&&S.view==='studio'){
-    showSaveWarning('This project was updated in another browser tab. Reload to get the latest version, or download a copy before editing.',true);
-  }
-});
+function showSaveWarning(message){ $('saveWarningText').textContent=message; $('saveWarning').hidden=false; setSaveStatus('Not saved'); }
 /* Autosave checks the project with the same validator the loader uses. A change that could not be reopened is
    never written over the last good save; the warning explains why and how to recover. */
 function autosave(){
@@ -3084,7 +2612,7 @@ function autosave(){
     while(versions.length&&!saved){versions.pop();try{localStorage.setItem(RECOVERY_KEY,JSON.stringify(versions));if(!versions.length)localStorage.removeItem(RECOVERY_KEY);write();saved=true;}catch{/* keep releasing */}}
     if(!saved){showSaveWarning(`Autosave failed: this project is ${megabytes(text.length)} and this browser keeps about 5 MB per site. Download a project file now to protect your work.`);return false;}
   }
-  $('saveWarning').hidden=true; if($('staleReloadBtn'))$('staleReloadBtn').hidden=true; setSaveStatus(Object.keys(S.editDrafts).length?'Draft saved locally':'Saved just now');
+  $('saveWarning').hidden=true; setSaveStatus(Object.keys(S.editDrafts).length?'Draft saved locally':'Saved just now');
   return true;
 }
 function scheduleSave(){ clearTimeout(_saveT); setSaveStatus('Saving…'); _saveT=setTimeout(()=>{_saveT=null;autosave();},400); }
@@ -3105,19 +2633,9 @@ function relTime(ts){ if(!ts)return''; const s=Math.floor((Date.now()-ts)/1000);
   if(s<60)return'just now'; const m=Math.floor(s/60); if(m<60)return m+' min ago';
   const h=Math.floor(m/60); if(h<24)return h+' hr ago'; const d=Math.floor(h/24); return d+(d===1?' day ago':' days ago'); }
 
-function renderStart(){ AUTOSAVE_CACHE=undefined; show('start'); const s=loadAutosave(); const b=$('btnResume'), meta=$('startSessionMeta');
-  if(s){
-    b.style.display='block'; b.textContent='Resume last session · saved '+relTime(s.savedAt); $('btnBlank').classList.remove('btn-primary');
-    if(meta){
-      const pCount=Array.isArray(s.structure)?s.structure.length:0, iCount=Array.isArray(s.items)?s.items.length:0;
-      meta.textContent=`${s.fileName||DEFAULT_PROJECT_NAME} · ${countLabel(pCount,'pillar')} · ${countLabel(iCount,'initiative')}`;
-      meta.style.display='block';
-    }
-  } else {
-    b.style.display='none'; $('btnBlank').classList.add('btn-primary');
-    if(meta){ meta.textContent=''; meta.style.display='none'; }
-  }
-}
+function renderStart(){ AUTOSAVE_CACHE=undefined; show('start'); const s=loadAutosave(); const b=$('btnResume');
+  if(s){ b.style.display='block'; b.textContent='Resume last session · saved '+relTime(s.savedAt); $('btnBlank').classList.remove('btn-primary'); }
+  else { b.style.display='none'; $('btnBlank').classList.add('btn-primary'); } }
 $('btnResume').onclick=()=>{ const s=loadAutosave(); if(s){try{deserializeInto(s);enterStudio();}catch(error){showErr('The saved project could not be opened. '+error.message);}} };
 $('brandHome').onclick=()=>{ clearErr(); renderStart(); };
 function downloadProjectFile(){
@@ -3133,22 +2651,14 @@ function openProjectText(text){
   if(!autosave())return;
   if(S.lastRecoveryNotice){showToast(S.lastRecoveryNotice);S.lastRecoveryNotice='';}
 }
-function handleProjectFile(f){
-  if(!f)return;
-  if(f.size>MAX_PROJECT_BYTES){const message=`Project exceeds the ${megabytes(MAX_PROJECT_BYTES)} import limit.`;showErr(message);showToast(message);return;}
-  const r=new FileReader(); r.onload=()=>{ try{ openProjectText(r.result); }
-  catch(err){ const message='That is not a valid Roadmap Studio project file. '+(err instanceof SyntaxError?'The JSON could not be read.':err.message);showErr(message);showToast(message); } }; r.readAsText(f);
-}
-$('projIn').onchange=e=>{ handleProjectFile(e.target.files[0]); e.target.value=''; };
-const startCard=$('startCard');
-if(startCard){
-  startCard.addEventListener('dragover',e=>{ e.preventDefault(); startCard.classList.add('drag-over'); });
-  startCard.addEventListener('dragleave',e=>{ if(!startCard.contains(e.relatedTarget))startCard.classList.remove('drag-over'); });
-  startCard.addEventListener('drop',e=>{ e.preventDefault(); startCard.classList.remove('drag-over'); const f=e.dataTransfer?.files?.[0]; if(f)handleProjectFile(f); });
-}
-function showRestoreToast(){ const t=$('toast'); showToast._undoHandler=null; t.innerHTML='Picked up where you left off. <button id="freshBtn">Start fresh</button>';
+$('projIn').onchange=e=>{ const f=e.target.files[0];
+  if(f){if(f.size>MAX_PROJECT_BYTES){const message=`Project exceeds the ${megabytes(MAX_PROJECT_BYTES)} import limit.`;showErr(message);showToast(message);e.target.value='';return;}
+    const r=new FileReader(); r.onload=()=>{ try{ openProjectText(r.result); }
+    catch(err){ const message='That is not a valid Roadmap Studio project file. '+(err instanceof SyntaxError?'The JSON could not be read.':err.message);showErr(message);showToast(message); } }; r.readAsText(f); }
+  e.target.value=''; };
+function showRestoreToast(){ const t=$('toast'); t.innerHTML='Picked up where you left off. <button id="freshBtn">Start fresh</button>';
   t.classList.add('on'); $('freshBtn').onclick=()=>{ t.classList.remove('on'); renderStart(); };
-  clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.classList.remove('on'),7000); }
+  clearTimeout(showRestoreToast._t); showRestoreToast._t=setTimeout(()=>t.classList.remove('on'),7000); }
 
 /* @include model.js */
 /* @include workspace.js */

@@ -32,7 +32,6 @@ function workspaceDefaults(){
   if(typeof raw.activeLayout!=='string')raw.activeLayout='all';
   if(!REVIEW_VIEWS.includes(raw.reviewView))raw.reviewView='exceptions';
   raw.reviewOpen=raw.reviewOpen===true;
-  raw.compareChangedOnly=raw.compareChangedOnly===true;
   workspaceNormalized=raw;
   return raw;
 }
@@ -246,10 +245,8 @@ function sinceReviewData(){
 function renderSinceReview(){
   const d=sinceReviewData();
   if(!d)return'<div class="ws-review-empty"><b>No baseline yet</b><span>Freeze a baseline after each review. This view then shows what was added, dropped, revalued, rescheduled, or changed status since.</span></div>';
-  const savedAtMs=Number(d.savedAt);
-  const baseLabel=Number.isFinite(savedAtMs)&&savedAtMs>0?`Baseline (${new Date(savedAtMs).toLocaleDateString('en-US',{dateStyle:'medium'})})`:'Baseline';
   const list=(title,rows,detail)=>`<section class="ws-review-group"><header><div><h4>${esc(title)}</h4></div><span>${rows.length}</span></header>${rows.length?rows.map(row=>`<button type="button" class="ws-review-row" ${S.items.some(i=>i.id===row.item.id)?`data-exception-id="${esc(row.item.id)}"`:'disabled'}><span><b>${esc(row.item.name||'Untitled initiative')}</b><small>${esc(detail(row))}</small></span></button>`).join(''):'<p class="ws-clear-state">None.</p>'}</section>`;
-  return`<div class="ws-compare-summary"><div><span>${esc(baseLabel)}</span><b>${esc(fmtMoneyShort(d.before))}</b></div><div><span>Now</span><b>${esc(fmtMoneyShort(d.after))}</b></div><div><span>Change in identified value</span><b>${d.delta>=0?'+':''}${esc(fmtMoneyShort(d.delta))}</b></div></div>
+  return`<div class="ws-compare-summary"><div><span>Baseline (${esc(new Date(d.savedAt||0).toLocaleDateString('en-US',{dateStyle:'medium'}))})</span><b>${esc(fmtMoneyShort(d.before))}</b></div><div><span>Now</span><b>${esc(fmtMoneyShort(d.after))}</b></div><div><span>Change in identified value</span><b>${d.delta>=0?'+':''}${esc(fmtMoneyShort(d.delta))}</b></div></div>
     <div class="ws-review-groups">${list('Added',d.added,r=>`${fmtMoneyShort(r.value)} identified`)}${list('Dropped',d.dropped,r=>`${fmtMoneyShort(r.value)} removed`)}${list('Value moved',d.valueMoved,r=>`${fmtMoneyShort(r.before)} → ${fmtMoneyShort(r.after)} (${r.delta>=0?'+':''}${fmtMoneyShort(r.delta)})`)}${list('Dates slipped',d.slipped,r=>r.after?`End ${fmtDate(r.before)} → ${fmtDate(r.after)} (+${r.days} days)`:`End ${fmtDate(r.before)} → not set`)}${list('Status changed',d.statusChanged,r=>`${r.before} → ${r.after}`)}</div>`;
 }
 
@@ -261,10 +258,6 @@ function scenarioRecord(id){
 function scenarioDateText(value,which){
   const date=workspaceDate(value,which);
   return date?fmtDate(date):'Undated';
-}
-function scenarioEndValue(item){
-  if(!item)return null;
-  return item.milestone?(item.end||item.start):item.end;
 }
 function renderComparison(){
   const scenarios=S.scenarios;
@@ -284,24 +277,17 @@ function renderComparison(){
   const delta=bTotal-aTotal,goalDelta=(bGoal||0)-(aGoal||0);
   const goalChange=aGoal===''&&bGoal===''?'No goal set':`${goalDelta>=0?'+':''}${fmtMoneyShort(goalDelta)}`;
   const goalNote=aGoal===''&&bGoal===''?'':`<small>${esc(aGoal===''?'No goal':fmtMoneyShort(aGoal))} → ${esc(bGoal===''?'No goal':fmtMoneyShort(bGoal))}</small>`;
-  const goalGap=bGoal===''?'No goal set':Math.abs(bGoal-bTotal)<0.005?'Goal reached':bGoal>bTotal?`${fmtMoneyShort(bGoal-bTotal)} short`:`${fmtMoneyShort(bTotal-bGoal)} above`;
-  const entries=idsUnion.map(id=>{
+  const goalGap=bGoal===''?'No goal set':bGoal>bTotal?`${fmtMoneyShort(bGoal-bTotal)} short`:`${fmtMoneyShort(bTotal-bGoal)} above`;
+  const rows=idsUnion.map(id=>{
     const left=aItems.get(id),right=bItems.get(id),name=right?.name||left?.name||S.items.find(item=>item.id===id)?.name||'Untitled initiative';
     const leftValue=rowValue(left),rightValue=rowValue(right),diff=rightValue-leftValue;
-    const leftStart=scenarioDateText(left?.start,'start'),rightStart=scenarioDateText(right?.start,'start');
-    const leftEnd=scenarioDateText(scenarioEndValue(left),'end'),rightEnd=scenarioDateText(scenarioEndValue(right),'end');
-    const leftApp=left?approvalLabel(approvalStatus(left)):'—',rightApp=right?approvalLabel(approvalStatus(right)):'—';
-    const changed=!left||!right||Math.abs(diff)>=0.005||leftStart!==rightStart||leftEnd!==rightEnd||leftApp!==rightApp||normStatus(left.status)!==normStatus(right.status);
-    const timing=left?.milestone&&right?.milestone
-      ?`<small>Milestone ${esc(leftStart)} &rarr; ${esc(rightStart)}</small>`
-      :`<small>Start ${esc(leftStart)} &rarr; ${esc(rightStart)}<br>End ${esc(leftEnd)} &rarr; ${esc(rightEnd)}</small>`;
-    return{changed,html:`<tr><th scope="row">${esc(name)}</th><td>${esc(left?fmtMoneyShort(leftValue):'—')}</td><td>${esc(right?fmtMoneyShort(rightValue):'—')}</td><td class="ws-delta ${diff<0?'down':''}">${diff>=0?'+':''}${esc(fmtMoneyShort(diff))}</td><td>${timing}</td><td>${esc(leftApp)} &rarr; ${esc(rightApp)}</td></tr>`};
-  });
-  const shown=ws.compareChangedOnly?entries.filter(e=>e.changed):entries;
-  const rows=shown.map(e=>e.html).join('');
-  return `<div class="ws-compare-controls"><label>From<select id="wsCompareA">${optionHtml(ws.compareA)}</select></label><span aria-hidden="true">&rarr;</span><label>To<select id="wsCompareB">${optionHtml(ws.compareB)}</select></label><label class="ws-compare-changed"><input type="checkbox" id="wsCompareChangedOnly" ${ws.compareChangedOnly?'checked':''}> Changed only</label></div>
+    return`<tr><th scope="row">${esc(name)}</th><td>${esc(left?fmtMoneyShort(leftValue):'—')}</td><td>${esc(right?fmtMoneyShort(rightValue):'—')}</td><td class="ws-delta ${diff<0?'down':''}">${diff>=0?'+':''}${esc(fmtMoneyShort(diff))}</td>
+      <td><small>Start ${esc(scenarioDateText(left?.start,'start'))} &rarr; ${esc(scenarioDateText(right?.start,'start'))}<br>End ${esc(scenarioDateText(left?.end,'end'))} &rarr; ${esc(scenarioDateText(right?.end,'end'))}</small></td>
+      <td>${esc(left?approvalLabel(approvalStatus(left)):'—')} &rarr; ${esc(right?approvalLabel(approvalStatus(right)):'—')}</td></tr>`;
+  }).join('');
+  return `<div class="ws-compare-controls"><label>From<select id="wsCompareA">${optionHtml(ws.compareA)}</select></label><span aria-hidden="true">&rarr;</span><label>To<select id="wsCompareB">${optionHtml(ws.compareB)}</select></label></div>
     <div class="ws-compare-summary"><div><span>Portfolio change</span><b>${delta>=0?'+':''}${esc(fmtMoneyShort(delta))}</b></div><div><span>Goal change</span><b>${esc(goalChange)}</b>${goalNote}</div><div><span>Goal gap (To)</span><b>${esc(goalGap)}</b></div></div>
-    <div class="ws-compare-table-wrap"><table class="ws-compare-table"><thead><tr><th>Initiative</th><th>From</th><th>To</th><th>Value delta</th><th>Timing</th><th>Approval</th></tr></thead><tbody>${rows||`<tr><td colspan="6">${ws.compareChangedOnly?'No differences between these scenarios.':'No initiatives in either scenario.'}</td></tr>`}</tbody></table></div>`;
+    <div class="ws-compare-table-wrap"><table class="ws-compare-table"><thead><tr><th>Initiative</th><th>From</th><th>To</th><th>Value delta</th><th>Timing</th><th>Approval</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No initiatives in either scenario.</td></tr>'}</tbody></table></div>`;
 }
 
 function renderRecovery(){
@@ -323,7 +309,6 @@ function renderWorkspaceReview(){
   $('workspaceTools').hidden=ws.reviewOpen;
   $('wsReviewToggle').classList.toggle('on',ws.reviewOpen);
   $('wsReviewToggle').setAttribute('aria-expanded',String(ws.reviewOpen));
-  renderReviewBadge();
   review.querySelectorAll('[data-review-view]').forEach(button=>{
     const active=button.dataset.reviewView===ws.reviewView;
     button.classList.toggle('on',active); button.setAttribute('aria-selected',String(active)); button.tabIndex=active?0:-1;
@@ -333,17 +318,10 @@ function renderWorkspaceReview(){
   body.querySelectorAll('[data-exception-id]').forEach(button=>button.onclick=()=>openDrawer(button.dataset.exceptionId));
   body.querySelectorAll('[data-jump-group]').forEach(button=>button.onclick=()=>document.getElementById(`wsGroup-${button.dataset.jumpGroup}`)?.scrollIntoView({block:'nearest',behavior:'smooth'}));
   ['wsCompareA','wsCompareB'].forEach(id=>{ const select=$(id); if(select)select.onchange=()=>{ ws[id==='wsCompareA'?'compareA':'compareB']=select.value; renderWorkspaceReview(); scheduleSave(); }; });
-  const changedOnly=$('wsCompareChangedOnly');
-  if(changedOnly)changedOnly.onchange=()=>{ ws.compareChangedOnly=changedOnly.checked; renderWorkspaceReview(); scheduleSave(); };
   body.querySelectorAll('[data-recovery-index]').forEach(button=>button.onclick=()=>restoreRecovery(Number(button.dataset.recoveryIndex)));
 }
 
 /* ---------- financial drilldown ---------- */
-function projectionHoverDate(target){
-  const raw=target?.dataset?.date||$('projectionInspect')?.dataset?.date||$('projectionInspect')?.querySelector('b')?.textContent||'';
-  const parsed=raw?parseAnyDate(raw,'end',S.fyStart):null;
-  return parsed&&Number.isFinite(parsed.getTime())?parsed:selectedProjectionEnd();
-}
 function financialTargetSpec(target){
   const id=target.id||'',weighted=S.weightConfidence!==false;
   const map={
@@ -360,19 +338,8 @@ function financialTargetSpec(target){
   if(map[id])return map[id];
   if(target.matches('.stack-segment'))return{title:'Pillar contribution',metric:'planned',pillarId:target.dataset.pillar,type:target.dataset.series==='savings'?'Savings':null};
   if(target.matches('.rollup-bar'))return{title:'Pillar contribution',metric:'planned',pillarId:target.dataset.pillar,approval:target.dataset.approval};
-  if(target.matches('.exec-segment')){
-    const stage=target.dataset.stage,type=target.dataset.type;
-    const stageTitle=stage==='realized'?'Realized within plan':stage==='approved'?'Active remaining':'Proposed remaining';
-    return{title:`${stageTitle} · ${type}`,metric:stage==='realized'?'actual':'planned',inPlan:true,approval:stage==='approved'?'Approved':stage==='proposed'?'Proposed':null,type};
-  }
-  if(target.matches('#projectionHoverCombined,#projectionHoverSavings,#projectionHoverRealized')){
-    const hoverDate=projectionHoverDate(target);
-    if(id.includes('Realized')){
-      const effDate=new Date(Math.min(hoverDate.getTime(),reportingDate().getTime()));
-      return{title:`Realized through ${fmtDate(effDate)}`,metric:'actual',date:effDate};
-    }
-    return{title:`Projection through ${fmtDate(hoverDate)}`,metric:'projected',weighted,date:hoverDate,type:id.includes('Savings')?'Savings':null};
-  }
+  if(target.matches('.exec-segment'))return{title:'Portfolio contribution',metric:target.dataset.stage==='realized'?'actual':'planned',inPlan:true,approval:target.dataset.stage==='approved'?'Approved':target.dataset.stage==='proposed'?'Proposed':null,type:target.dataset.type};
+  if(target.matches('#projectionHoverCombined,#projectionHoverSavings,#projectionHoverRealized'))return id.includes('Realized')?{title:'Realized at the projection end',metric:'actual'}:{title:'Projection at the selected end date',metric:'projected',weighted,type:id.includes('Savings')?'Savings':null};
   return null;
 }
 
@@ -384,20 +351,11 @@ function drilldownMatches(item,spec){
 }
 
 function drilldownValue(item,spec){
-  const date=spec.date||reportingDate();
-  if(spec.metric==='actual'){
-    const realized=totalRealizedItemValue(item,date);
-    return spec.inPlan?Math.min(itemValue(item),realized):realized;
-  }
+  if(spec.metric==='actual')return spec.inPlan?Math.min(itemValue(item),Math.max(0,realizedItemValue(item))):Math.max(0,realizedItemValue(item));
   if(spec.metric==='expected')return itemValue(item)*parseConfidence(item.confidence)/100;
   if(spec.metric==='annualized')return annualizedValue(item)*(spec.weighted?parseConfidence(item.confidence)/100:1);
-  if(spec.metric==='projected'){const fin=projectionFinancialItems([item],{weightConfidence:!!spec.weighted})[0];return fin?projectedValueAt(fin,spec.date||selectedProjectionEnd()):0;}
-  const value=itemValue(item);
-  if(spec.inPlan){
-    const inPlanRealized=Math.min(value,totalRealizedItemValue(item,date));
-    return Math.max(0,value-inPlanRealized);
-  }
-  return value;
+  if(spec.metric==='projected'){const fin=projectionFinancialItems([item],{weightConfidence:!!spec.weighted})[0];return fin?projectedValueAt(fin,selectedProjectionEnd()):0;}
+  return itemValue(item);
 }
 
 function drilldownFormula(item,spec){
@@ -406,8 +364,7 @@ function drilldownFormula(item,spec){
   if(spec.metric==='annualized')return`Recurring benefit normalized to a 365-day run rate${spec.weighted?', multiplied by confidence':''}`;
   const basis=item.valueBasis==='annual'?'annual input converted to initiative duration':'lifetime planned value';
   const recognition={linear:'recognized evenly across the date range',completion:'recognized at completion',upfront:'recognized at start'}[item.recognitionMethod]||'planned value';
-  if(spec.metric==='projected')return`${basis}; ${recognition}; counted through ${fmtDate(spec.date||selectedProjectionEnd())}${spec.weighted?'; multiplied by confidence':''}`;
-  if(spec.inPlan)return`${basis}; remaining after subtracting realized value within plan`;
+  if(spec.metric==='projected')return`${basis}; ${recognition}; counted through ${fmtDate(selectedProjectionEnd())}${spec.weighted?'; multiplied by confidence':''}`;
   return`${basis}; ${recognition}`;
 }
 
@@ -420,23 +377,17 @@ function drilldownRow(item,population,spec,showCosts=false){
 function openWorkspaceDrilldown(spec,trigger){
   const dialog=$('workspaceDrilldown'); if(!dialog||!spec)return;
   workspaceReturnFocus=trigger||document.activeElement;
-  const asOf=spec.date||reportingDate();
   const matched=S.items.filter(item=>drilldownMatches(item,spec));
   const counts=spec.metric==='actual'&&!spec.inPlan?hasReportableActuals:isIncludedInTotals;
   const included=matched.filter(counts),excluded=matched.filter(item=>!counts(item));
   const undated=included.filter(isUndated);
   const showCosts=matched.some(item=>(parseMoney(item.cost)||0)>0);
-  const reconciled=portfolioTotals(matched,asOf);
-  const total=spec.metric==='planned'&&!spec.inPlan?(spec.type?reconciled[spec.type]:spec.approval?reconciled[spec.approval]:reconciled.Total):spec.metric==='actual'&&!spec.inPlan?(spec.type?reconciled['Realized'+spec.type]:reconciled.Realized):included.reduce((sum,item)=>sum+drilldownValue(item,spec),0);
+  const reconciled=portfolioTotals(matched,reportingDate());
+  const total=spec.metric==='planned'?(spec.type?reconciled[spec.type]:spec.approval?reconciled[spec.approval]:reconciled.Total):spec.metric==='actual'&&!spec.inPlan?(spec.type?reconciled['Realized'+spec.type]:reconciled.Realized):included.reduce((sum,item)=>sum+drilldownValue(item,spec),0),asOf=reportingDate();
   $('workspaceDrilldownTitle').textContent=spec.title;
-  const renderGroup=(key,label,items)=>{
-    const inner=items.length?`<table><thead><tr><th>Initiative</th><th>Value</th>${showCosts?'<th>Implementation cost</th><th>Net benefit</th>':''}<th>Calculation</th></tr></thead><tbody>${items.map(item=>drilldownRow(item,key,spec,showCosts)).join('')}</tbody></table>`:'<p>No initiatives in this population.</p>';
-    if(key==='included')return `<section class="ws-drill-group"><header><h4>${label}</h4><span>${items.length}</span></header>${inner}</section>`;
-    return `<details class="ws-drill-group" ${items.length?'open':''}><summary><h4>${label}</h4><span>${items.length}</span></summary>${inner}</details>`;
-  };
   $('workspaceDrilldownBody').innerHTML=`<div class="ws-drill-summary"><div><span>Included total</span><b>${esc(fmtMoneyShort(total))}</b></div><p>As of ${esc(fmtDate(asOf))}</p></div>
-    <p class="ws-formula"><b>Formula</b> Planned values use lifetime economics. Realized values use recorded actuals where entered, otherwise the realization schedule, without confidence weighting. Excluded rows never count. Cancelled initiatives count only recorded actuals in realized totals.${spec.metric==='actual'&&spec.inPlan?' This bar segment shows realized value within the identified plan.':''}${spec.metric==='planned'&&spec.inPlan?' This bar segment shows remaining planned value after subtracting realized value within plan.':''}${spec.metric==='projected'?` Projected values count planned recognition through ${fmtDate(spec.date||selectedProjectionEnd())}; undated work cannot be projected.`:''}${showCosts?' Net benefit equals lifetime planned value minus implementation cost.':''}</p>
-    ${renderGroup('included','Included',included)}${renderGroup('excluded','Excluded',excluded)}${renderGroup('undated','Undated',undated)}`;
+    <p class="ws-formula"><b>Formula</b> Planned values use lifetime economics. Realized values use recorded actuals where entered, otherwise the realization schedule, without confidence weighting. Excluded rows never count. Cancelled initiatives count only recorded actuals in realized totals.${spec.metric==='actual'&&spec.inPlan?' This bar segment shows realized value within the identified plan.':''}${spec.metric==='projected'?' Projected values count planned recognition through the selected projection end date; undated work cannot be projected.':''}${showCosts?' Net benefit equals lifetime planned value minus implementation cost.':''}</p>
+    ${[['included','Included',included],['excluded','Excluded',excluded],['undated','Undated',undated]].map(([key,label,items])=>`<section class="ws-drill-group"><header><h4>${label}</h4><span>${items.length}</span></header>${items.length?`<table><thead><tr><th>Initiative</th><th>Value</th>${showCosts?'<th>Implementation cost</th><th>Net benefit</th>':''}<th>Calculation</th></tr></thead><tbody>${items.map(item=>drilldownRow(item,key,spec,showCosts)).join('')}</tbody></table>`:'<p>No initiatives in this population.</p>'}</section>`).join('')}`;
   dialog.querySelectorAll('[data-drill-item]').forEach(button=>button.onclick=()=>{ closeWorkspaceDrilldown(); openDrawer(button.dataset.drillItem); });
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
   $('workspaceDrilldownClose').focus();
@@ -520,15 +471,10 @@ function enhanceDrawer(){
 
 /* The Initiatives tab badge counts initiatives with at least one Review exception. */
 function renderReviewBadge(){
-  const count=S.view==='studio'?exceptionCount():0,tab=$('segData'),toggle=$('wsReviewToggle');
+  const count=S.view==='studio'?exceptionCount():0,tab=$('segData');
   if(count)tab.dataset.badge=String(count);else delete tab.dataset.badge;
   $('reviewBadgeText').textContent=count?`${countLabel(count,'initiative')} need review`:'';
-  if(toggle){
-    const open=workspaceDefaults().reviewOpen;
-    toggle.textContent=open?'← Back to Initiatives':(count?`Review (${count})`:'Review');
-    toggle.dataset.count=String(count);
-    toggle.setAttribute('aria-label',open?'Back to Initiatives':(count?`Review (${countLabel(count,'initiative')} with exceptions)`:'Review'));
-  }
+  $('wsReviewToggle')?.setAttribute('aria-label',count?`Review (${countLabel(count,'initiative')} with exceptions)`:'Review');
 }
 
 function refreshWorkspace(){
@@ -541,344 +487,98 @@ function refreshWorkspace(){
 }
 
 /* ---------- paste rows from a spreadsheet (clipboard only; no file import) ---------- */
-const PASTE_HEADERS={
-  id:['id','initiative id','record id'],
-  name:['initiative','name','initiative name','title'],
-  pillar:['pillar'],
-  ws:['workstream','work stream','stream'],
-  start:['start','start date'],
-  end:['end','end date','finish'],
-  status:['status'],
-  approval:['approval','active/proposed','stage'],
-  valueType:['type','value type','savings / avoidance','savings/avoidance'],
-  value:['value','$ value','amount','dollar value'],
-  owner:['owner'],
-  confidence:['confidence','conf','conf.'],
-  realizedPct:['% realized','realized %','realized'],
-  actualValue:['actuals','actual','actual value','recorded actual','recorded actuals'],
-  actualAsOf:['actuals as of','actual as of','actuals date'],
-  cost:['cost','implementation cost','impl cost'],
-  nextStep:['next step'],
-  decisionNeeded:['decision needed','decision'],
-  notes:['notes','note','comments']
-};
+const PASTE_HEADERS={name:['initiative','name','initiative name','title'],pillar:['pillar'],ws:['workstream','work stream','stream'],start:['start','start date'],end:['end','end date','finish'],
+  status:['status'],approval:['approval','active/proposed','stage'],valueType:['type','value type','savings / avoidance','savings/avoidance'],value:['value','$ value','amount','dollar value'],
+  owner:['owner'],confidence:['confidence','conf','conf.'],realizedPct:['% realized','realized %','realized'],nextStep:['next step'],decisionNeeded:['decision needed','decision'],notes:['notes','note','comments']};
 const PASTE_DEFAULT_ORDER=['name','pillar','ws','start','end','value','valueType','owner'];
-let pasteUpdatePref=true;
-
-/* RFC-4180 quote-aware TSV parser supporting multiline quoted cells and escaped double quotes (""). */
-function parseTsvMatrix(raw){
-  const text=String(raw||'').replace(/\r\n?/g,'\n');
-  const rows=[];let row=[],cell='',inQuotes=false,atStart=true;
-  for(let i=0;i<text.length;i++){
-    const ch=text[i];
-    if(inQuotes){
-      if(ch==='"'){
-        if(text[i+1]==='"'){cell+='"';i++;}
-        else inQuotes=false;
-      }else cell+=ch;
-      continue;
-    }
-    if(atStart&&ch==='"'){inQuotes=true;atStart=false;continue;}
-    if(ch==='\t'){row.push(cell.trim());cell='';atStart=true;continue;}
-    if(ch==='\n'){
-      row.push(cell.trim());
-      if(row.some(c=>c!==''))rows.push(row);
-      row=[];cell='';atStart=true;continue;
-    }
-    cell+=ch;atStart=false;
-  }
-  row.push(cell.trim());
-  if(row.some(c=>c!==''))rows.push(row);
-  return rows;
-}
-
 function parsePastedRows(text){
-  const cells=parseTsvMatrix(text);
-  if(!cells.length)return{rows:[],errors:['Paste rows copied from a spreadsheet (tab-separated cells).'],columns:[],hasHeader:false};
-  if(!cells.some(r=>r.length>1)&&cells.length>1&&cells[0][0].includes(','))return{rows:[],errors:['These rows are comma-separated. Copy the cells from a spreadsheet instead; cells arrive tab-separated.'],columns:[],hasHeader:false};
+  const lines=String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(line=>line.trim());
+  if(!lines.length)return{rows:[],errors:['Paste rows copied from a spreadsheet (tab-separated cells).'],columns:[]};
+  if(!lines.some(line=>line.includes('\t'))&&lines.length>1&&lines[0].includes(','))return{rows:[],errors:['These rows are comma-separated. Copy the cells from a spreadsheet instead; cells arrive tab-separated.'],columns:[]};
+  const cells=lines.map(line=>line.split('\t').map(cell=>cell.trim().replace(/^"(.*)"$/,'$1')));
   const lookup=new Map();Object.entries(PASTE_HEADERS).forEach(([key,names])=>names.forEach(name=>lookup.set(name,key)));
   const headerKeys=cells[0].map(cell=>lookup.get(cell.toLowerCase())||null);
   const hasHeader=headerKeys.filter(Boolean).length>=2;
-  const existingIds=new Set(S.items.map(it=>it.id));
-  const idFirst=!hasHeader&&cells.some(r=>existingIds.has(r[0]));
-  const defaultOrder=idFirst?['id',...PASTE_DEFAULT_ORDER]:PASTE_DEFAULT_ORDER;
-  const columns=hasHeader?headerKeys:defaultOrder.slice(0,Math.max(...cells.map(r=>r.length)));
+  const columns=hasHeader?headerKeys:PASTE_DEFAULT_ORDER.slice(0,cells[0].length);
   const body=hasHeader?cells.slice(1):cells,rows=[],errors=[];
-  if(!columns.includes('name')&&!columns.includes('id'))return{rows:[],errors:['Include an Initiative (or Name) column.'],columns,hasHeader};
+  if(!columns.includes('name'))return{rows:[],errors:['Include an Initiative (or Name) column.'],columns};
   body.forEach((row,index)=>{
     const line=index+(hasHeader?2:1),get=key=>{const i=columns.indexOf(key);return i>=0?(row[i]??'').trim():'';};
     try{
-      const id=projectText(get('id'),1000).trim();
-      const rawName=projectText(get('name'),240).trim();
-      if(!rawName&&!(id&&existingIds.has(id)))throw new Error('Initiative name is empty.');
+      const name=projectText(get('name'),240).trim();if(!name)throw new Error('Initiative name is empty.');
       const start=checkedDate(get('start'),'Start',S.fyStart,'start'),end=checkedDate(get('end'),'End',S.fyStart,'end');
       if(start&&end&&end<start)throw new Error('End must be on or after Start.');
       const statusText=get('status'),status=statusText?recognizeStatus(statusText):'Not Started';
-      const rawPct=get('realizedPct'),rawApproval=get('approval'),rawValueType=get('valueType'),rawConf=get('confidence');
-      const actualValue=checkedMoney(get('actualValue').replace(/\s/g,''),'Actual value');
-      const actualAsOf=checkedDate(get('actualAsOf'),'Actuals as-of',S.fyStart,'end');
-      const cost=checkedMoney(get('cost').replace(/\s/g,''),'Implementation cost');
-      const out={id,name:rawName,pillar:projectText(get('pillar'),240).trim(),ws:projectText(get('ws'),240).trim(),start,end,
-        status:status||'Not Started',rawStatus:statusText,importedStatus:statusText&&!status?projectText(statusText,60):'',
-        approval:rawApproval?normApproval(rawApproval,status||'Not Started'):normApproval('',status||'Not Started'),rawApproval,
-        valueType:normValueType(rawValueType),rawValueType,
-        value:checkedMoney(get('value').replace(/\s/g,''),'Value'),owner:projectText(get('owner'),120).trim(),
-        confidence:rawConf?(/^(high|med|medium|low)$/i.test(rawConf)?parseConfidence(rawConf):checkedTypedPercent(rawConf.replace(/\s/g,''),'Confidence')):100,rawConf,
-        realizedPct:checkedTypedPercent(rawPct,'% Realized'),actualValue,actualAsOf,cost,
+      const rawPct=get('realizedPct');
+      const out={name,pillar:projectText(get('pillar'),240).trim(),ws:projectText(get('ws'),240).trim(),start,end,
+        status:status||'Not Started',importedStatus:statusText&&!status?projectText(statusText,60):'',
+        approval:get('approval')?normApproval(get('approval'),status||'Not Started'):normApproval('',status||'Not Started'),
+        valueType:normValueType(get('valueType')),value:checkedMoney(get('value').replace(/\s/g,''),'Value'),owner:projectText(get('owner'),120).trim(),
+        confidence:get('confidence')?(/^(high|med|medium|low)$/i.test(get('confidence'))?parseConfidence(get('confidence')):checkedTypedPercent(get('confidence').replace(/\s/g,''),'Confidence')):100,
+        realizedPct:checkedTypedPercent(rawPct,'% Realized'),
         nextStep:projectText(get('nextStep'),240),decisionNeeded:projectText(get('decisionNeeded'),500),notes:projectText(get('notes'),2000)};
       rows.push(out);
     }catch(error){errors.push(`Row ${line}: ${error.message}`);}
   });
   return{rows,errors,columns,hasHeader};
 }
-
-function pastePlan(parsed,updateExisting=pasteUpdatePref){
+function pastePlan(parsed){
   const target=pillarOf(S.filters.pillarId)||S.structure[0];
-  const newPillars=new Map(),newWorkstreams=new Map(),wsByPillar=new Map();
+  const newPillars=new Map(),newWorkstreams=new Map();
   const findPillar=name=>name?S.structure.find(p=>p.name.toLowerCase()===name.toLowerCase()):target;
-  const byId=new Map(S.items.map(it=>[it.id,it]));
-  const byKey=new Map();
-  S.items.forEach(it=>{
-    const pName=(pillarOf(it.pillarId)?.name||'').toLowerCase(),key=`${pName}\u0000${textOf(it.name).trim().toLowerCase()}`;
-    if(!byKey.has(key))byKey.set(key,[]);
-    byKey.get(key).push(it);
-  });
-  const matchedIds=new Set(),rowMatches=[];
   parsed.rows.forEach(row=>{
-    let match=null,matchBy='';
-    if(row.id&&byId.has(row.id)&&!matchedIds.has(row.id)){match=byId.get(row.id);matchBy='id';}
-    else if(row.name){
-      const pName=(row.pillar||target?.name||'').toLowerCase(),candidates=byKey.get(`${pName}\u0000${row.name.toLowerCase()}`)||[];
-      const avail=candidates.find(c=>!matchedIds.has(c.id));
-      if(avail&&candidates.length===1){match=avail;matchBy='name';}
-    }
-    if(match)matchedIds.add(match.id);
-    const willUpdate=!!(match&&updateExisting);
-    rowMatches.push({row,match,matchBy,action:willUpdate?'update':'add'});
-    const effectivePillarName=row.pillar||(willUpdate?pillarOf(match.pillarId)?.name:target?.name)||'';
-    const p=row.pillar?findPillar(row.pillar):(willUpdate?pillarOf(match.pillarId):target);
+    const p=findPillar(row.pillar);
     if(!p&&row.pillar)newPillars.set(row.pillar.toLowerCase(),row.pillar);
-    const pKey=(p?.id||effectivePillarName.toLowerCase());
-    if(!wsByPillar.has(pKey))wsByPillar.set(pKey,{name:p?.name||effectivePillarName,existing:p?p.workstreams.length:0,added:new Set()});
-    const entry=wsByPillar.get(pKey);
     const wsName=row.ws;
-    if(wsName&&!(p&&p.workstreams.some(w=>w.name.toLowerCase()===wsName.toLowerCase()))){
-      newWorkstreams.set(`${effectivePillarName.toLowerCase()}\u0000${wsName.toLowerCase()}`,wsName);
-      entry.added.add(wsName.toLowerCase());
-    }else if(!wsName&&p&&!p.workstreams.length){
-      entry.added.add('new workstream');
-    }
+    if(wsName&&!(p&&p.workstreams.some(w=>w.name.toLowerCase()===wsName.toLowerCase())))newWorkstreams.set(`${(row.pillar||target?.name||'').toLowerCase()}\u0000${wsName.toLowerCase()}`,wsName);
   });
-  const wsOverflows=[];
-  wsByPillar.forEach(entry=>{if(entry.existing+entry.added.size>MAX_WORKSTREAMS)wsOverflows.push(entry.name||'Pillar');});
-  const matchCount=rowMatches.filter(m=>m.match).length;
-  const updateCount=rowMatches.filter(m=>m.action==='update').length;
-  const addCount=rowMatches.length-updateCount;
-  const limitErrors=[];
-  if(S.items.length+addCount>MAX_INITIATIVES)limitErrors.push(`A project can hold at most ${MAX_INITIATIVES} initiatives.`);
-  if(S.structure.length+newPillars.size>MAX_PILLARS)limitErrors.push(`A project can hold at most ${MAX_PILLARS} pillars.`);
-  if(wsOverflows.length)limitErrors.push(`Pillar “${wsOverflows[0]}” would exceed the ${MAX_WORKSTREAMS}-workstream limit.`);
-  if(!target&&rowMatches.some(m=>m.action==='add'&&!m.row.pillar))limitErrors.push('Add a pillar before pasting rows without a Pillar column.');
-  return{newPillars:[...newPillars.values()],newWorkstreams:[...newWorkstreams.values()],target,rowMatches,matchCount,updateCount,addCount,wsOverflows,limitErrors};
+  return{newPillars:[...newPillars.values()],newWorkstreams:[...newWorkstreams.values()],target};
 }
-
-function applyPastedRows(parsed,opts={}){
-  if(!parsed.rows.length)return null;
-  const updateExisting=opts.updateExisting!=null?!!opts.updateExisting:pasteUpdatePref;
-  const plan=pastePlan(parsed,updateExisting);
-  if(plan.limitErrors.length){showToast(plan.limitErrors[0]);return null;}
+function applyPastedRows(parsed){
+  if(!parsed.rows.length)return 0;
+  if(S.items.length+parsed.rows.length>MAX_INITIATIVES){showToast(`A project can hold at most ${MAX_INITIATIVES} initiatives.`);return 0;}
+  const plan=pastePlan(parsed);
+  if(S.structure.length+plan.newPillars.length>MAX_PILLARS){showToast(`A project can hold at most ${MAX_PILLARS} pillars.`);return 0;}
+  if(!plan.target&&!parsed.rows.every(row=>row.pillar)){showToast('Add a pillar before pasting rows without a Pillar column.');return 0;}
   pushUndo();
-  const presentCols=new Set((parsed.columns||[]).filter(Boolean));
-  const createdPillarIds=[],createdWs=[],addedIds=[],previousItems=[];
   const pillarFor=name=>{
     if(!name)return plan.target;
     let p=S.structure.find(x=>x.name.toLowerCase()===name.toLowerCase());
-    if(!p){p={id:uid('p'),name,workstreams:[]};S.structure.push(p);createdPillarIds.push(p.id);}
+    if(!p){p={id:uid('p'),name,workstreams:[]};S.structure.push(p);}
     return p;
   };
   const wsFor=(p,name)=>{
-    if(!name){
-      if(!p.workstreams.length){const w={id:uid('w'),name:'New workstream'};p.workstreams.push(w);createdWs.push({pillarId:p.id,wsId:w.id});}
-      return p.workstreams[0];
-    }
+    if(!name){if(!p.workstreams.length)p.workstreams.push({id:uid('w'),name:'New workstream'});return p.workstreams[0];}
     let w=p.workstreams.find(x=>x.name.toLowerCase()===name.toLowerCase());
-    if(!w){w={id:uid('w'),name};p.workstreams.push(w);createdWs.push({pillarId:p.id,wsId:w.id});}
-    return w;
+    if(!w&&p.workstreams.length<MAX_WORKSTREAMS){w={id:uid('w'),name};p.workstreams.push(w);}
+    return w||p.workstreams[0];
   };
-  plan.rowMatches.forEach(({row,match,action})=>{
-    if(action==='update'&&match){
-      previousItems.push({id:match.id,snapshot:{...match,phases:Array.isArray(match.phases)?match.phases.map(ph=>({...ph})):[]}});
-      if(presentCols.has('name')&&row.name)match.name=row.name;
-      if(presentCols.has('pillar')&&row.pillar){
-        const p=pillarFor(row.pillar);
-        match.pillarId=p.id;
-        if(presentCols.has('ws')&&row.ws)match.wsId=wsFor(p,row.ws).id;
-        else if(!p.workstreams.some(w=>w.id===match.wsId))match.wsId=wsFor(p,'').id;
-      }else if(presentCols.has('ws')&&row.ws){
-        const p=pillarOf(match.pillarId)||plan.target;
-        if(p)match.wsId=wsFor(p,row.ws).id;
-      }
-      if(presentCols.has('start')){
-        match.start=row.start?parseAnyDate(row.start,'start',S.fyStart):null;
-        if(match.milestone)match.end=match.start;
-      }
-      if(presentCols.has('end')&&!match.milestone){
-        match.end=row.end?parseAnyDate(row.end,'end',S.fyStart):null;
-      }
-      if(!match.milestone&&match.start&&match.end&&match.end<match.start)match.end=match.start;
-      if(presentCols.has('status')&&row.rawStatus!==''){
-        match.status=row.status;
-        if(row.importedStatus)match.importedStatus=row.importedStatus;else delete match.importedStatus;
-      }
-      if(presentCols.has('approval')&&row.rawApproval!=='')match.approval=row.approval;
-      if(presentCols.has('valueType')&&row.rawValueType!=='')match.valueType=row.valueType;
-      if(presentCols.has('value'))match.value=row.value;
-      if(presentCols.has('owner'))match.owner=row.owner;
-      if(presentCols.has('confidence')&&row.rawConf!=='')match.confidence=row.confidence;
-      if(presentCols.has('realizedPct'))match.realizedPct=row.realizedPct;
-      if(presentCols.has('actualValue'))match.actualValue=row.actualValue;
-      if(presentCols.has('actualAsOf'))match.actualAsOf=row.actualAsOf;
-      if(presentCols.has('cost'))match.cost=row.cost;
-      if(presentCols.has('nextStep'))match.nextStep=row.nextStep;
-      if(presentCols.has('decisionNeeded'))match.decisionNeeded=row.decisionNeeded;
-      if(presentCols.has('notes'))match.notes=row.notes;
-      return;
-    }
+  parsed.rows.forEach(row=>{
     const p=pillarFor(row.pillar),w=wsFor(p,row.ws);
-    const id=uid('i');
-    const item={id,pillarId:p.id,wsId:w.id,name:row.name,start:row.start?parseAnyDate(row.start,'start',S.fyStart):null,end:row.end?parseAnyDate(row.end,'end',S.fyStart):null,
+    const item={id:uid('i'),pillarId:p.id,wsId:w.id,name:row.name,start:row.start?parseAnyDate(row.start,'start',S.fyStart):null,end:row.end?parseAnyDate(row.end,'end',S.fyStart):null,
       milestone:false,status:row.status,approval:row.approval,owner:row.owner,valueType:row.valueType,value:row.value,includeInTotals:true,realizedPct:row.realizedPct,confidence:row.confidence,phases:[],
-      actualValue:row.actualValue,actualAsOf:row.actualAsOf,cost:row.cost,
       benefitKind:'one-time',valueBasis:'lifetime',recognitionMethod:'linear',nextStep:row.nextStep,decisionNeeded:row.decisionNeeded,notes:row.notes};
     if(row.importedStatus)item.importedStatus=row.importedStatus;
-    S.items.push(item);addedIds.push(id);
+    S.items.push(item);
   });
   refreshOwners();renderAll();
-  const undoOp=()=>{
-    if(addedIds.length){const addedSet=new Set(addedIds);S.items=S.items.filter(it=>!addedSet.has(it.id));}
-    previousItems.forEach(({id,snapshot})=>{
-      const target=S.items.find(it=>it.id===id);
-      if(!target)return;
-      Object.keys(target).forEach(k=>{if(!(k in snapshot))delete target[k];});
-      Object.assign(target,snapshot,{phases:snapshot.phases.map(ph=>({...ph}))});
-    });
-    createdWs.forEach(({pillarId,wsId})=>{
-      const p=pillarOf(pillarId);
-      if(p&&!S.items.some(it=>it.wsId===wsId)&&p.workstreams.length>1)p.workstreams=p.workstreams.filter(w=>w.id!==wsId);
-    });
-    if(createdPillarIds.length){
-      const pSet=new Set(createdPillarIds);
-      S.structure=S.structure.filter(p=>!(pSet.has(p.id)&&!S.items.some(it=>it.pillarId===p.id))||S.structure.length<=1);
-    }
-  };
-  return{added:addedIds.length,updated:previousItems.length,total:addedIds.length+previousItems.length,undoOp};
+  return parsed.rows.length;
 }
-
 function openPasteRows(){
   const dialog=$('pasteDialog');if(!dialog)return;
-  pasteUpdatePref=true;
-  $('pasteText').value='';$('pastePreview').innerHTML='<p>Copy cells from Excel, Numbers, or Google Sheets and paste them here. A header row (ID, Initiative, Pillar, Workstream, Start, End, Value, Type, Owner, Status…) maps columns by name; matching IDs or Pillar + Name rows can update existing initiatives.</p>';
-  $('pasteApply').disabled=true;$('pasteApply').textContent='Add initiatives';
+  $('pasteText').value='';$('pastePreview').innerHTML='<p>Copy cells from Excel, Numbers, or Google Sheets and paste them here. A header row (Initiative, Pillar, Workstream, Start, End, Value, Type, Owner, Status…) maps columns by name; without one, columns are read in that order.</p>';
+  $('pasteApply').disabled=true;
   workspaceReturnFocus=document.activeElement;
   dialog.showModal();$('pasteText').focus();
 }
 function previewPastedRows(){
-  const parsed=parsePastedRows($('pasteText').value),plan=pastePlan(parsed,pasteUpdatePref);
+  const parsed=parsePastedRows($('pasteText').value),plan=pastePlan(parsed);
   const created=[plan.newPillars.length?`Creates ${countLabel(plan.newPillars.length,'pillar')}: ${plan.newPillars.join(', ')}`:'',plan.newWorkstreams.length?`Creates ${countLabel(plan.newWorkstreams.length,'workstream')}: ${plan.newWorkstreams.join(', ')}`:''].filter(Boolean);
   const value=parsed.rows.reduce((sum,row)=>sum+(row.value||0),0);
-  const splitText=plan.updateCount?` (${countLabel(plan.updateCount,'update')}, ${countLabel(plan.addCount,'new')})`:'';
-  const toggleHtml=plan.matchCount?`<p><label class="paste-upsert-toggle"><input type="checkbox" id="pasteUpdateMatches" ${pasteUpdatePref?'checked':''}> Update ${countLabel(plan.matchCount,'existing match')} (matched by ID or Pillar + Name)</label></p>`:'';
-  const matchPreview=plan.matchCount?`<ul class="paste-match-list">${plan.rowMatches.slice(0,8).map(m=>`<li><span class="paste-badge paste-badge-${m.action}">${m.action==='update'?'Update':'Add'}</span> ${esc(m.row.name||m.match?.name||'Untitled')}</li>`).join('')}${plan.rowMatches.length>8?`<li>+${plan.rowMatches.length-8} more rows</li>`:''}</ul>`:'';
-  const allErrors=[...plan.limitErrors,...parsed.errors];
-  $('pastePreview').innerHTML=`<p><b>${countLabel(parsed.rows.length,'initiative')} ready</b>${esc(splitText)}${parsed.rows.length?` · ${esc(fmtMoneyShort(value))} entered value`:''}${parsed.hasHeader?' · columns matched by header':''}</p>${toggleHtml}${matchPreview}${created.map(line=>`<p>${esc(line)}</p>`).join('')}${allErrors.length?`<ul class="paste-errors">${allErrors.slice(0,12).map(e=>`<li>${esc(e)}</li>`).join('')}${allErrors.length>12?`<li>${allErrors.length-12} more rows skipped</li>`:''}</ul>`:''}`;
-  const toggle=$('pasteUpdateMatches');
-  if(toggle)toggle.onchange=()=>{pasteUpdatePref=toggle.checked;previewPastedRows();};
-  $('pasteApply').disabled=!parsed.rows.length||plan.limitErrors.length>0;
-  $('pasteApply').textContent=!parsed.rows.length?'Add initiatives':plan.updateCount&&plan.addCount?`Update ${plan.updateCount} & add ${plan.addCount}`:plan.updateCount?`Update ${countLabel(plan.updateCount,'initiative')}`:`Add ${countLabel(plan.addCount,'initiative')}`;
+  $('pastePreview').innerHTML=`<p><b>${countLabel(parsed.rows.length,'initiative')} ready</b>${parsed.rows.length?` · ${esc(fmtMoneyShort(value))} entered value`:''}${parsed.hasHeader?' · columns matched by header':''}</p>${created.map(line=>`<p>${esc(line)}</p>`).join('')}${parsed.errors.length?`<ul class="paste-errors">${parsed.errors.slice(0,12).map(e=>`<li>${esc(e)}</li>`).join('')}${parsed.errors.length>12?`<li>${parsed.errors.length-12} more rows skipped</li>`:''}</ul>`:''}`;
+  $('pasteApply').disabled=!parsed.rows.length;
+  $('pasteApply').textContent=parsed.rows.length?`Add ${countLabel(parsed.rows.length,'initiative')}`:'Add initiatives';
   return parsed;
-}
-
-/* ---------- clipboard exports: round-trip TSV & executive Markdown brief ---------- */
-function copyTextToClipboard(text){
-  if(navigator.clipboard?.writeText){
-    return navigator.clipboard.writeText(text).catch(()=>fallbackCopyText(text));
-  }
-  return Promise.resolve(fallbackCopyText(text));
-}
-function fallbackCopyText(text){
-  const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
-  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-  let ok=false;try{ok=document.execCommand('copy');}finally{ta.remove();}
-  if(!ok)throw new Error('Clipboard copy was blocked by this browser.');
-}
-function tsvCell(value){
-  const s=String(value??'');
-  return /[\t\n\r"]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;
-}
-function buildFilteredTsv(items=filteredItems()){
-  const headers=['ID','Initiative','Pillar','Workstream','Start','End','Status','Approval','Type','Value','% Realized','Confidence','Owner','Actuals','Actuals As Of','Cost','Next Step','Decision Needed','Notes'];
-  const lines=[headers.join('\t')];
-  items.forEach(it=>{
-    const p=pillarOf(it.pillarId)?.name||'',w=wsOf(it.pillarId,it.wsId)?.name||'';
-    const row=[
-      it.id,it.name||'',p,w,isoDate(it.start),it.milestone?isoDate(it.start):isoDate(it.end),
-      normStatus(it.status),approvalLabel(approvalStatus(it)),normValueType(it.valueType),
-      parseMoney(it.value)!==''?String(parseMoney(it.value)):'',
-      it.realizedPct!==''&&it.realizedPct!=null?`${it.realizedPct}%`:'',
-      `${parseConfidence(it.confidence)}%`,it.owner||'',
-      parseMoney(it.actualValue)!==''?String(parseMoney(it.actualValue)):'',it.actualAsOf||'',
-      parseMoney(it.cost)!==''?String(parseMoney(it.cost)):'',
-      it.nextStep||'',it.decisionNeeded||'',it.notes||''
-    ];
-    lines.push(row.map(tsvCell).join('\t'));
-  });
-  return lines.join('\n');
-}
-function buildExecutiveBriefMarkdown(){
-  const asOf=reportingDate(),t=portfolioTotals(S.items,asOf),gs=goalStatus(t);
-  const health=typeof portfolioHealthSummary==='function'?portfolioHealthSummary(S.items,asOf):null;
-  const phasing=typeof fiscalYearPhasing==='function'?fiscalYearPhasing(S.items,S.fyStart):[];
-  const review=sinceReviewData();
-  const lines=[
-    `# ${S.fileName||DEFAULT_PROJECT_NAME} — Executive Brief`,
-    `**Scenario:** ${exportScenarioName()} | **As of:** ${fmtDate(asOf)}`,
-    '',
-    `## Headline`,
-    `- **Goal position:** ${goalHeadline(gs)}`,
-    `- **Identified value:** ${fmtMoneyShort(t.Total)} (${fmtMoneyShort(t.Savings)} Savings · ${fmtMoneyShort(t.Avoidance)} Avoidance; ${fmtMoneyShort(t.Approved)} Active · ${fmtMoneyShort(t.Proposed)} Proposed)`,
-    `- **Realized to date:** ${fmtMoneyShort(t.Realized)}${gs.set?` (${fmtGoalProgress(t.Realized,gs.goal)} of goal)`:''}${actualsOutsidePlanText(t)?` — ${actualsOutsidePlanText(t)}`:''}`,
-    `- **Confidence-weighted expected:** ${fmtMoneyShort(t.Expected)}`
-  ];
-  if(health){
-    if(health.cost>0)lines.push(`- **Implementation cost / Net benefit:** ${fmtMoneyShort(health.cost)} cost · ${fmtMoneyShort(health.net)} net${health.roi!=null?` (${health.roi.toFixed(1)}x ROI)`:''}`);
-    if(health.annualizedRunRate>0)lines.push(`- **Recurring annual run-rate:** ${fmtMoneyShort(health.annualizedRunRate)}/yr`);
-    lines.push('',`## Execution Health & Risk Exposure`);
-    lines.push(`- **Risk exposure (At Risk + Blocked):** ${countLabel(health.exposureCount,'initiative')} · ${fmtMoneyShort(health.exposureValue)} (${health.blockedCount} Blocked: ${fmtMoneyShort(health.blockedValue)}; ${health.atRiskCount} At Risk: ${fmtMoneyShort(health.atRiskValue)})`);
-    lines.push(`- **On Track / Complete:** ${health.byStatus['On Track'].count} On Track (${fmtMoneyShort(health.byStatus['On Track'].value)}) · ${health.byStatus['Complete'].count} Complete (${fmtMoneyShort(health.byStatus['Complete'].value)})`);
-    if(health.onHoldCount)lines.push(`- **On Hold:** ${countLabel(health.onHoldCount,'initiative')} (${fmtMoneyShort(health.onHoldValue)})`);
-  }
-  if(phasing.length){
-    lines.push('',`## In-Year Fiscal Phasing`,'| Period | Savings | Avoidance | Total | Realized | Net |','| --- | ---: | ---: | ---: | ---: | ---: |');
-    phasing.forEach(r=>lines.push(`| ${r.label} | ${fmtMoneyShort(r.savings)} | ${fmtMoneyShort(r.avoidance)} | ${fmtMoneyShort(r.total)} | ${fmtMoneyShort(r.realized)} | ${fmtMoneyShort(r.net)} |`));
-  }
-  if(review){
-    const whenMs=Number(review.savedAt),when=Number.isFinite(whenMs)&&whenMs>0?new Date(whenMs).toLocaleDateString('en-US',{dateStyle:'medium'}):'baseline';
-    lines.push('',`## Since Last Review (${when})`);
-    lines.push(`- **Portfolio delta:** ${review.delta>=0?'+':''}${fmtMoneyShort(review.delta)} (${fmtMoneyShort(review.before)} → ${fmtMoneyShort(review.after)}) · ${review.added.length} added, ${review.dropped.length} dropped, ${review.slipped.length} slipped`);
-    review.valueMoved.slice(0,3).forEach(m=>lines.push(`  - Revalued: **${m.item.name}** (${m.delta>=0?'+':''}${fmtMoneyShort(m.delta)})`));
-    review.slipped.slice(0,3).forEach(s=>lines.push(`  - Slipped: **${s.item.name}** (${s.days!=null?`+${s.days}d`:'end cleared'})`));
-  }
-  const decisions=S.items
-    .filter(it=>it.decisionNeeded||['Blocked','At Risk','On Hold'].includes(normStatus(it.status)))
-    .sort((a,b)=>{
-      const rank=s=>s==='Blocked'?0:s==='At Risk'?1:s==='On Hold'?2:3;
-      return rank(normStatus(a.status))-rank(normStatus(b.status))||itemValue(b)-itemValue(a);
-    }).slice(0,8);
-  if(decisions.length){
-    lines.push('',`## Decisions Needed & Key Risks`);
-    decisions.forEach(it=>lines.push(`- **${it.name}** (${normStatus(it.status)} · ${fmtMoneyShort(itemValue(it))} · ${it.owner||'Unassigned'}): ${it.decisionNeeded||it.nextStep||'Action required'}`));
-  }
-  return lines.join('\n');
 }
 
 function initWorkspace(){
@@ -893,19 +593,12 @@ function initWorkspace(){
   const review=document.createElement('button'); review.type='button'; review.id='wsReviewToggle'; review.className='btn btn-quiet ws-review-toggle'; review.setAttribute('aria-expanded','false'); review.textContent='Review';
   toolbar.appendChild(review);
   const tools=document.createElement('div'); tools.id='workspaceTools'; tools.className='workspace-tools'; tools.setAttribute('aria-label','Initiative workspace tools');
-  tools.innerHTML=`<div class="ws-layout-tools"><label>Layout<select id="wsLayout">${workspaceLayoutOptions()}</select></label><details class="ws-columns" id="wsColumns"><summary>Columns</summary><div id="wsColumnOptions">${workspaceColumnOptions()}</div></details><button type="button" class="btn btn-quiet" id="wsSaveLayout">Save layout</button><button type="button" class="btn btn-quiet" id="wsCopyTsvBtn" title="Copy filtered initiatives as TSV (with IDs for round-trip paste)">Copy TSV</button><button type="button" class="btn btn-quiet" id="wsExecBriefBtn" title="Copy a senior-leadership Markdown brief to clipboard">Copy brief</button><label class="ws-asof">As of<input type="date" min="1900-01-01" max="2200-12-31" id="wsAsOfDate" value="${esc(isoDate(reportingDate()))}"></label><span id="workspaceVersion" class="ws-version">v${esc(APP_VERSION)}</span></div>
+  tools.innerHTML=`<div class="ws-layout-tools"><label>Layout<select id="wsLayout">${workspaceLayoutOptions()}</select></label><details class="ws-columns" id="wsColumns"><summary>Columns</summary><div id="wsColumnOptions">${workspaceColumnOptions()}</div></details><button type="button" class="btn btn-quiet" id="wsSaveLayout">Save layout</button><label class="ws-asof">As of<input type="date" min="1900-01-01" max="2200-12-31" id="wsAsOfDate" value="${esc(isoDate(reportingDate()))}"></label><span id="workspaceVersion" class="ws-version">v${esc(APP_VERSION)}</span></div>
     <div class="ws-bulk-tools"><span id="wsSelectionCount">Select rows to edit</span><label class="sr-only" for="wsBulkField">Bulk field</label><select id="wsBulkField"><option value="status">Status</option><option value="approval">Approval</option><option value="owner">Owner</option></select><label class="sr-only" for="wsBulkValue">Bulk value</label><select id="wsBulkValue"></select><label class="sr-only" for="wsBulkOwner">Owner name</label><input id="wsBulkOwner" list="ownerList" placeholder="Owner" maxlength="120" hidden><button type="button" class="btn" id="wsBulkApply" disabled>Apply</button></div>`;
   toolbar.insertAdjacentElement('afterend',tools);
   review.onclick=()=>{ S.workspace.reviewOpen=!S.workspace.reviewOpen; renderWorkspaceReview(); if(!S.workspace.reviewOpen)renderGrid(); scheduleSave(); };
   $('wsLayout').onchange=()=>{ if($('wsLayout').value!=='custom')workspaceApplyLayout($('wsLayout').value); };
   $('wsSaveLayout').onclick=()=>{ const name=prompt('Layout name'); if(name)workspaceSaveLayout(name); };
-  $('wsCopyTsvBtn').onclick=()=>{
-    const items=filteredItems();
-    copyTextToClipboard(buildFilteredTsv(items)).then(()=>showToast(`Copied ${countLabel(items.length,'initiative')} as TSV`)).catch(err=>showToast(err.message));
-  };
-  $('wsExecBriefBtn').onclick=()=>{
-    copyTextToClipboard(buildExecutiveBriefMarkdown()).then(()=>showToast('Executive brief copied to clipboard')).catch(err=>showToast(err.message));
-  };
   $('wsColumnOptions').addEventListener('change',event=>{
     const input=event.target.closest('input');if(!input)return;
     const checked=[...$('wsColumnOptions').querySelectorAll('input:checked')].map(control=>control.value);
@@ -944,17 +637,7 @@ function initWorkspace(){
   $('pasteClose').onclick=closePaste;$('pasteCancel').onclick=closePaste;
   paste.addEventListener('close',()=>{ if(workspaceReturnFocus?.isConnected)workspaceReturnFocus.focus(); workspaceReturnFocus=null; });
   $('pasteText').addEventListener('input',previewPastedRows);
-  $('pasteApply').onclick=()=>{
-    const parsed=parsePastedRows($('pasteText').value),result=applyPastedRows(parsed,{updateExisting:pasteUpdatePref});
-    if(result&&result.total){
-      closePaste();
-      const parts=[];
-      if(result.updated)parts.push(`${countLabel(result.updated,'initiative')} updated`);
-      if(result.added)parts.push(`${countLabel(result.added,'initiative')} added`);
-      const skipped=parsed.errors.length?` · ${parsed.errors.length} rows skipped`:'';
-      showUndoToast(`${parts.join(', ')}${skipped}`,result.undoOp);
-    }
-  };
+  $('pasteApply').onclick=()=>{const parsed=parsePastedRows($('pasteText').value),added=applyPastedRows(parsed);if(added){closePaste();showUndoToast(`${countLabel(added,'initiative')} added${parsed.errors.length?` · ${parsed.errors.length} rows skipped`:''}`);}};
 
   return refreshWorkspace();
 }

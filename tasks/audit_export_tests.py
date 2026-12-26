@@ -413,10 +413,8 @@ def test_legacy_export_contracts(browser):
     projection = min(shape["slide"] for shape in shapes if shape["text"] == "Savings only")
     contribution = min(shape["slide"] for shape in shapes if shape["object_name"].startswith("contribution-dollar:"))
     roadmap = min(shape["slide"] for shape in shapes if shape["object_name"] == "initiative-label:i1")
-    health = min(shape["slide"] for shape in shapes if shape["text"].startswith("PORTFOLIO HEALTH"))
-    # 1.8.0 story (full preset): cover, summary, health and economics, decisions/review, bridge, timing, projection, contribution, roadmaps.
-    assert executive == 2 and health == 3 and bridge > health
-    assert executive < health < bridge < rollup < projection < contribution < roadmap
+    assert executive == 2 and bridge == 3 and rollup == 4
+    assert executive < bridge < rollup < projection < contribution < roadmap
     context.close()
 
     context, page = new_page(browser, ppt_same_workstream_state())

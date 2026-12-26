@@ -5,45 +5,6 @@ Roadmap Studio releases are offline packages. They contain exactly the generated
 `SHA256SUMS`. Project files, test artifacts, source files, tasks, browser storage,
 credentials, and other user-entered data are never packaged.
 
-## 1.8.0 Executive Studio Upgrade
-
-Elevates Roadmap Studio for senior-leadership reviews across the financial model,
-web workspace, and PowerPoint deck while keeping the v3 project format backward
-compatible with 1.6.7 and 1.7.x files:
-
-- **Shared Executive Intelligence (`finance.js`):** Adds `portfolioHealthSummary()`
-  (RAG counts/values, At Risk + Blocked exposure, expected value, implementation
-  cost, net benefit, ROI, recurring vs. one-time split, annualized run-rate) and
-  `fiscalYearPhasing()` (exact fiscal-year proration of Savings, Avoidance,
-  Realized, Cost, and Net Benefit).
-- **Executive Summary & View Upgrades (`app.html`, `workspace.css`, `register.css`):**
-  Single-row desktop toolbar grouping Author vs. Executive Views; WCAG AA contrast
-  tokens; two-block centered Executive Summary hero above the six-segment bar with
-  multi-row marker collision packing and an Executive Health & Economics strip;
-  Portfolio Rollup harmonized palette, Proposed bar contrast fix, As-of line, and
-  hover tooltips; Projection In-Year Fiscal Phasing table and clickable Top Drivers;
-  Pillar Contribution cross-highlighting; interactive Roadmap zoom presets,
-  clickable status chips, live drag HUD (`Esc` to cancel), and Unscheduled tray;
-  520 px sectioned detail drawer with Prev/Next navigation and `⌘Enter` save; and
-  full-story Light/Dark Present mode across all executive views.
-- **Workflow & Clipboard Round-Tripping (`workspace.js`, `model.js`):** Upsert
-  Paste matching by ID or Pillar + Name with RFC-4180 multiline TSV parsing and
-  full Undo; **Copy TSV** and **Copy brief** (Markdown); Review count badge with
-  `← Back to Initiatives`; Scenario Compare **Changed only** filter; collapsible
-  empty Drilldown sections; and multi-tab stale-storage warnings.
-- **Boardroom PowerPoint Architecture (`exports.js`, `register.js`):** Audience
-  presets (`Board / C-Suite Brief`, `Executive SteerCo`, `Operating Review (Full)`),
-  cover/footer metadata, Pyramid Principle ordering, new **Portfolio Health,
-  Economics & Risk** and **Scenario Comparison** slides, branded appendix dividers,
-  structured Presenter Talking Points in notes, transparent Bridge waterfall bases,
-  As-of-bounded Projection realized curves, baseline slip badges (`+Nd`), and
-  filtered-baseline export scoping.
-- **Reliability & Data-Integrity Fixes:** Leading-dot malformed percentage
-  rejection, UTC-safe date/serial and trillion (`T`) money parsing, Cancelled /
-  Excluded realized suppression across timeline/PPTX/register, remaining-segment
-  drilldown reconciliation, drawer-guarded Undo shortcuts, UTF-8 build I/O, and
-  24 new regression tests in `tasks/audit_upgrade_tests.py`.
-
 ## 1.7.2 Row Dividers and Web Stretch Scale
 
 Initiative row dividers continue through the pinned selection and name columns.

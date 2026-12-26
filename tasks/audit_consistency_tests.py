@@ -121,8 +121,7 @@ class ConsistencyTests(AppCase):
         texts = slide_texts(self.pptx())
         weighted = [i for i, t in enumerate(texts) if 'Confidence-weighted' in t]
         projection = [i for i, t in enumerate(texts) if 'projected by' in t]
-        # Every projection slide states its weighting; the bridge and health slides also disclose the confidence-weighted Expected value (1.8.0).
-        self.assertTrue(set(projection) <= set(weighted) and projection)
+        self.assertEqual(weighted, projection)
         notes = ' '.join(' '.join(n) for n in notes_texts(self.pptx()))
         self.assertIn('Baseline comparison off', notes)
         self.assertNotIn('Baseline comparison on', notes)
@@ -307,16 +306,16 @@ class FeatureTests(AppCase):
         self.assertIn('Dates slipped', body)
         self.assertIn('+90 days', body)
         texts = slide_texts(self.pptx())
-        self.assertTrue(any('SINCE LAST REVIEW' in t and 'Since ' in t and '+$500K' in t for t in texts))
+        self.assertTrue(any(t.startswith('Since ') and '+$500K' in t for t in texts))
 
     def test_G4_since_last_review_default_and_absent_without_baseline(self):
         self.open_project(project())
         self.assertTrue(self.js('exportPrefs().sinceReview'))
-        self.assertFalse(any('SINCE LAST REVIEW' in t for t in slide_texts(self.pptx())))
+        self.assertFalse(any(t.startswith('Since ') for t in slide_texts(self.pptx())))
         self.page.click('#baselineBtn')
-        self.assertTrue(any('SINCE LAST REVIEW' in t for t in slide_texts(self.pptx())))
+        self.assertTrue(any(t.startswith('Since ') for t in slide_texts(self.pptx())))
         self.js("S.exportPrefs.sinceReview=false")
-        self.assertFalse(any('SINCE LAST REVIEW' in t for t in slide_texts(self.pptx())))
+        self.assertFalse(any(t.startswith('Since ') for t in slide_texts(self.pptx())))
 
     def test_owner_marks_and_keys_match_web_and_slides(self):
         """Owner decision (1.7.0): type colour plus status pill everywhere; one six-segment summary bar and key."""
@@ -329,15 +328,11 @@ class FeatureTests(AppCase):
         web_exec = [t.strip() for t in self.page.locator('.exec-key span').all_text_contents()]
         texts = slide_texts(self.pptx())
         roadmap_slide = next(t for t in texts if 'Item n' in t and 'Pill = status' in t)
-        summary_slide = next(t for t in texts if 'EXECUTIVE SUMMARY' in t and 'IDENTIFIED OPPORTUNITY' in t)
-        # 1.8.0: the web legend is condensed to one row (totals double as the type key); slides keep the full key.
+        summary_slide = next(t for t in texts if 'IDENTIFIED OPPORTUNITY' in t)
         for label in ['Savings planned', 'Savings realized', 'Avoidance planned', 'Avoidance realized', 'Amber outline = at risk or blocked']:
+            self.assertIn(label, web_road)
             self.assertIn(label, roadmap_slide)
-        self.assertIn('At risk / Blocked', ' '.join(web_road))
-        self.assertIn('Status pill', ' '.join(web_road))
-        web_totals = self.page.inner_text('.legend .impact-stack[data-impact=savings]') + self.page.inner_text('.legend .impact-stack[data-impact=avoidance]')
-        self.assertIn('Savings', web_totals)
-        self.assertIn('Avoidance', web_totals)
+        self.assertIn('Pill = status', ' '.join(web_road))
         for label in web_exec:
             self.assertIn(label, summary_slide)
         self.assertEqual(self.js("executiveSummaryData().segments.map(s=>s.stage+':'+s.type)"),
@@ -385,7 +380,7 @@ class FeatureTests(AppCase):
         self.assertTrue(any('Item cancelled' in row and '$125K' in row for row in included), included)
         self.assertFalse(any('Item excluded' in row for row in included), included)
         self.js('closeWorkspaceDrilldown()')
-        summary = next(s for s in slide_texts(self.pptx()) if 'EXECUTIVE SUMMARY' in s and 'IDENTIFIED OPPORTUNITY' in s)
+        summary = next(s for s in slide_texts(self.pptx()) if 'IDENTIFIED OPPORTUNITY' in s)
         self.assertIn('$250K realized to date', summary)
         self.assertIn('$150K of actuals outside the identified plan', summary)
 

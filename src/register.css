@@ -1,23 +1,23 @@
 #registerStage{max-width:1500px;margin:0 auto}
 .register-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
 .register-header h2{font-size:24px;font-weight:650}
-.register-header p{color:var(--ink2);margin-top:6px;overflow-wrap:anywhere}
+.register-header p{color:#555960;margin-top:6px;overflow-wrap:anywhere}
 .register-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .register-actions label{display:flex;gap:7px;align-items:center;font-size:13px}
 .register-actions input{width:16px;height:16px;accent-color:var(--accent)}
 #registerSummary{padding:14px 0;border-top:1px solid var(--hairline);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.register-note{color:var(--ink2);font-size:12px;margin-bottom:20px}
+.register-note{color:#555960;font-size:12px;margin-bottom:20px}
 .register-group{margin:0 0 30px}
 .register-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;background:var(--surface);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
 .register-table th,.register-table td{padding:13px 12px;vertical-align:top;overflow-wrap:anywhere;white-space:normal;text-overflow:clip;letter-spacing:0}
-.register-pillar th{background:var(--surface-muted,#f1f2f4);border-top:1px solid var(--hairline)}
-.register-pillar h3{font-size:18px;font-weight:600;line-height:1.4}
-.register-pillar p{font-size:12px;font-weight:400;color:var(--ink2);margin-top:5px}
-.register-columns th{font-size:12px;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--hairline)}
+.register-pillar th{background:#f1f2f4;border-top:1px solid var(--hairline)}
+.register-pillar h3{font-size:18px;font-weight:650;line-height:1.4}
+.register-pillar p{font-size:12px;font-weight:400;color:#555960;margin-top:5px}
+.register-columns th{font-size:12px;color:#555960;font-weight:600;border-bottom:1px solid var(--hairline)}
 .register-row th{font-weight:600}
 .register-row th,.register-row td{border-bottom:1px solid var(--hairline)}
-.register-excluded{display:block;font-size:12px;font-weight:500;color:var(--risk,#9a3412);margin-top:6px}
-.register-empty{padding:32px 0;color:var(--ink2)}
+.register-excluded{display:block;font-size:12px;font-weight:500;color:#815018;margin-top:6px}
+.register-empty{padding:32px 0;color:#555960}
 .register-repeat-context{display:none}
 @media screen and (max-width:700px){
   .register-table,.register-table thead,.register-table tbody{display:block}
@@ -26,7 +26,7 @@
   .register-row{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-bottom:1px solid var(--hairline)}
   .register-row th,.register-row td{display:block;min-width:0;border:0;padding:7px 12px}
   .register-row th{grid-column:1/-1;font-size:16px}
-  .register-row td:before{content:attr(data-label);display:block;font-size:11px;color:var(--ink2);font-weight:500;margin-bottom:3px}
+  .register-row td:before{content:attr(data-label);display:block;font-size:11px;color:#555960;font-weight:500;margin-bottom:3px}
 }
 /* Landscape applies only to the register's printed pages, not to printing from other views. */
 @page register{size:A4 landscape;margin:12mm}
